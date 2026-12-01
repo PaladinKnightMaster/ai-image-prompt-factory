@@ -704,6 +704,52 @@ python -m pytest -q tests/test_creative_recipe_library.py
 
 None in `1.0.0` — single baseline embroidery hanging-panel framing only.
 
+## Locate and validate CR-019
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-019-threshold-lantern/1.0.0.json` |
+| `recipe_id` | `cr-019-threshold-lantern` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered; owner visual acceptance complete; not gallery-admitted; landscape presentation remediation pending |
+
+Original fictional cinematic environmental still (Threshold Lantern / Illuminated
+Threshold): [CR_019_THRESHOLD_LANTERN.md](CR_019_THRESHOLD_LANTERN.md). Uses
+`new_generation` + `fantasy_hybrid` + empty EraPacks + null ArtMethod/form/state;
+no TransformationPack; no reference images; no StylePack; director-led 16:9
+landscape environment. Fairytale Noir is author-supplied exploratory aesthetic
+direction only — not an installed production StylePack. Filesystem SHA-256
+`37f76a69b1517a066a52e40e0566ff517d876ce5fc3d6d54a1322c47f4d21e28`;
+canonical SHA-256 `7b5a33e00a04bc3290f2b1dcc549308c08ef81e1b55c419e65592bdd3b019657`.
+Frozen historical generation prompt SHA-256
+`c56310747ed4dce700684f04ce6d3690944a6b71918a1380970249ee9c73e26b` (4329 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion and landscape thumbnail
+remediation remain separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-019-threshold-lantern/1.0.0.json
+aipf recipe compile recipes/cr-019-threshold-lantern/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-019
+
+- Original environmental request and locks (environment as principal subject; no human protagonist)
+- Route `new_generation` (no TransformationPack; no references; no StylePack)
+- Historical strictness `fantasy_hybrid` with empty EraPacks
+- ArtMethod / form / state all `null`
+- Identity `identity_unlocked`; body `presentation_only` (no figure anatomy)
+- Aspect fixed at `16:9`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no Fairytale Noir StylePack, no gallery admission via this
+  registration, no complete provider execution attestation
+
+### Supported variations (CR-019)
+
+None in `1.0.0` — single baseline landscape environmental framing only.
+
 ## Packaging note
 
 `recipes/` is a **worktree** library. It is not added to

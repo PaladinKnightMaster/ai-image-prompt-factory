@@ -1,0 +1,104 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-019-threshold-lantern",
+  "recipe_version": "1.0.0",
+  "title": "CR-019 Threshold Lantern",
+  "description": "Original cinematic environmental still: a moonlit rose-garden labyrinth approach with one lantern-illuminated Gothic-inspired stone threshold as the sole principal narrative focal region. Uses new_generation with fantasy_hybrid fiction locks, empty EraPack/ArtMethod/form/state, no TransformationPack, no references, no StylePack. Fairytale Noir is author-supplied aesthetic direction only (exploratory FN-01 Romantic with restrained FN-03 Gothic architectural influence). Aspect 16:9 landscape. Private creative candidate only; not production-registered; no gallery image attached.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-019-threshold-lantern",
+    "request": "Create an original cinematic environmental photograph of a fictional moonlit rose-garden labyrinth. The environment itself is the principal subject filling a 16:9 landscape field—no human protagonist, no portrait figure, no fashion editorial, no museum product shot of a model garden, and no StylePack or named historical-period reconstruction. Place the viewer inside the maze: foreground geometrically clipped yew-like hedges and climbing roses partially conceal the path; midground holds one restrained Gothic-inspired weathered limestone pointed arch threshold with selective wrought-iron detail; a single dominant antique amber lantern beside that threshold forms one combined narrative focal region with the shadowed opening; background hedge-lined pathways recede into a partially concealed, psychologically unresolved destination. Cool directional silver-blue moonlight grazes upper foliage, stone edges, and occasional petals while the warm lantern practical spills locally onto nearby masonry, leaves, metal, and glass with believable falloff. Keep low-key chiaroscuro with readable shadow detail, tonal separation, and silhouette clarity—mysterious rather than horrific. Use a Moonlit Rose tonal family (cool midnight and moon-blue darkness, restrained oxblood rose accents, silver highlights, concentrated amber lantern light) with muted garden greens and neutral limestone as subordinates. Restrained ground mist only where it separates depth layers. Do not invent additional competing light sources, heavy fog, bloom storms, glowing particles, plastic vegetation, oversaturated HDR grading, castle interiors, monumental palaces, monsters, gore, logos, or text.",
+    "route": "new_generation",
+    "locks": {
+      "environment_is_principal_subject": true,
+      "primary_subject": "fictional moonlit rose-garden labyrinth with one lantern-illuminated stone threshold",
+      "no_human_protagonist": true,
+      "no_living_fashion_figure": true,
+      "lantern_and_threshold_are_one_principal_focal_region": true,
+      "single_dominant_warm_practical_lantern": true,
+      "fictional_cinematic_environment_not_historical_reconstruction": true,
+      "fairytale_noir_author_descriptive_only_no_stylepack": true,
+      "no_era_pack": true,
+      "no_art_method": true,
+      "no_transformation": true,
+      "no_reference_images": true,
+      "mysterious_not_horrific": true,
+      "no_monsters_gore_or_explicit_horror": true,
+      "no_castle_interior_or_palace_spectacle": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "no human body present; do not invent a figure, silhouette protagonist, face, hands, or fashion anatomy",
+      "pose_change": "none; environmental stillness only",
+      "camera_presentation": "eye-level viewer-within-garden cinematic 16:9 landscape framing with midground threshold hierarchy; not an aerial maze diagram and not a beauty close-up",
+      "garment_shaping": "none; no wardrobe subject",
+      "artistic_stylization": "none; keep cinematic photographic environmental realism with Fairytale Noir author-descriptive lighting and mood—not illustration filter, not painterly StylePack emission, not artifact-medium simulation"
+    },
+    "historical": {
+      "strictness": "fantasy_hybrid",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "nocturnal threshold invitation within a fictional enchanted garden",
+      "intentional_hybrids": [
+        "invented cinematic Fairytale Noir rose-garden labyrinth presented as fiction, not as documentary reconstruction of a named historical garden, estate, or architectural monument",
+        "Gothic-inspired threshold geometry and antique lantern are atmospheric design cues only—not Victorian, medieval, or any EraPack claim",
+        "if compiler historical-integrity language appears with empty packs, treat it as fiction-boundary guidance and do not invent historical costume, living courtiers, or period documentary anchors"
+      ]
+    },
+    "art": {
+      "method": null,
+      "artifact_form": null,
+      "artifact_state": null,
+      "variant": null
+    },
+    "requested_elements": [
+      "16:9 cinematic landscape environmental still with viewer positioned inside the garden",
+      "foreground partial concealment by geometrically organized hedges and climbing roses",
+      "midground weathered limestone pointed-arch threshold with selective wrought-iron detailing",
+      "one dominant warm amber lantern at the threshold forming a single principal focal region with the shadowed opening",
+      "receding hedge-lined pathways toward a partially unresolved destination",
+      "cool silver-blue moonlight grazing highlights plus localized lantern spill with coherent falloff",
+      "low-key chiaroscuro retaining readable shadow detail and silhouette separation",
+      "Moonlit Rose cool-dark / warm-lantern / restrained oxblood rose tonal relationship",
+      "material differentiation among damp limestone, deep foliage, rose petals, wrought iron, and lantern glass",
+      "restrained depth mist only; no human figures, no StylePack, no EraPack, no ArtMethod object semantics"
+    ],
+    "director": {
+      "moment": "a held nocturnal pause at the illuminated threshold before an unresolved path continues beyond",
+      "action": "still environment only—no walking figure, no hand reaching, no narrative action beyond light falling and foliage holding still",
+      "gaze": "no portrait gaze; the viewer's implied attention is drawn to the lantern-lit threshold opening",
+      "body_weight": "pictorial weight belongs to the midground threshold-and-lantern focal region; hedges and path support without competing",
+      "hand_logic": "no hands; no handheld props beyond the fixed lantern as architectural practical",
+      "fabric_response": "no garments; rose petals and climbing vines show naturalistic soft mass and thorn structure, not cloth fashion physics",
+      "prop_interaction": "the lantern is a fixed practical light source at the threshold—not a second hero object and not multiplied into a lantern field",
+      "foreground": "partially concealing geometric hedge walls and climbing oxblood roses framing the approach",
+      "midground": "one stone threshold and its single warm lantern as the continuous principal narrative region",
+      "background": "hedge-lined path continuing into cooler darker unresolved depth beyond the arch",
+      "camera": "eye-level cinematic 16:9 landscape frame from within the maze approach, slight controlled asymmetry, clear midground threshold hierarchy; not aerial plan view",
+      "light_source": "dual motivated system only: cool directional moonlight as environmental key with selective silver-blue grazing highlights, plus one dominant warm amber lantern practical at the threshold with localized spill and believable spatial falloff; preserve low-key chiaroscuro, tonal separation, and readable shadows—no beauty rim stack, no competing practicals, no god-rays, no crushed unreadable blacks",
+      "material_response": "weathered matte and damp limestone; deep green hedge foliage; naturalistic rose petal texture; wrought-iron framework; lantern glass with controlled localized speculars; restrained dew or moisture where motivated; environmental weathering only—not artwork-support deterioration theater; avoid plastic vegetation, stone, or metal",
+      "micro_story": "light invites across a beautiful threshold while the destination remains uncertain—enchantment under uncertainty"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "16:9",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}
