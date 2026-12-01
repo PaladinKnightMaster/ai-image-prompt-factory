@@ -1,0 +1,108 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-018-needlelight-vigil",
+  "recipe_version": "1.0.0",
+  "title": "CR-018 Needlelight Vigil",
+  "description": "Original Ming-informed silk embroidery hanging panel as the principal image: one solitary adult court attendant constructed entirely through directional silk stitches on deep indigo woven silk, with sparse couched metallic-thread accents and a newly completed finish. Uses new_generation + EraPack ming + ArtMethod embroidery_textile + artifact form scroll + newly_created. No TransformationPack, no reference images, no StylePack, no APCC. Embroidery-as-principal-image in a 4:5 field; historically_informed creative authorship (not reconstruction of a named masterpiece). Private creative candidate only; not production-registered; no gallery image attached.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-018-needlelight-vigil",
+    "request": "Create an original historically informed Ming silk embroidery as a vertical hanging textile panel. The embroidered textile itself is the principal image filling a 4:5 field—not a studio photograph of a living fashion model, not a person wearing embroidered clothing, not a painting with a fabric filter, not a printed pattern, and not a museum-room product shot of a distant mounted object. Depict one solitary adult court attendant as a half-to-three-quarter embroidered figure on deep indigo woven silk: calm composed posture, quiet vigilance, restrained gesture, and Ming-informed layered robe silhouette with readable collar and sleeve hierarchy. Build the entire figure, face, hair, and garments from visible silk-thread decisions—satin stitch and long-and-short shaded stitch fields, purposeful stitch-direction changes that model form, tonal modulation through thread color and orientation, and controlled silk sheen that shifts with stitch angle. Keep the indigo woven ground legible between denser stitch zones so the textile support remains materially continuous with the image. Add only sparse couched metallic-thread accents (for example a thin collar edge, a short hair-ornament line, or a narrow robe border)—metallic material must read as stitched or couched thread following fiber orientation, never glitter, spray particles, foil stickers, or painted yellow metal. Prefer decorative flatness with stitch-modeled volume over photographic depth of field. Keep any secondary cloud or floral stitch motifs minimal and subordinate in the negative indigo ground. The artwork is newly created and freshly finished: intact threads, clean completed surface, no fraying, fading, thread loss, dirt, creases-as-damage, tarnish theater, foxing, or invented antiquity. If ArtMethod aging vocabulary mentions wear, treat it as generic method language for other states and obey artifact state newly_created instead. Do not invent calligraphy, seals, signatures, collector marks, dynasty inscriptions, logos, Qing queue hairstyle, Edo geisha styling, Tang court defaults, wuxia theatrical costume, double-sided embroidery display apparatus, or named-workshop provenance claims.",
+    "route": "new_generation",
+    "locks": {
+      "adult_subject": true,
+      "primary_subject": "Ming-informed silk embroidery hanging panel with one solitary embroidered court attendant",
+      "embroidery_is_principal_image": true,
+      "figure_is_embroidered_representation_not_living_model": true,
+      "vertical_hanging_textile_panel_scroll_logic": true,
+      "historically_informed_not_reconstruction": true,
+      "newly_created_overrides_generic_method_aging_language": true,
+      "intact_fresh_finish_no_deterioration_theater": true,
+      "single_attendant_not_multi_figure_scene": true,
+      "indigo_woven_ground_must_remain_legible": true,
+      "metallic_accents_couched_or_stitched_only_if_present": true,
+      "no_photographic_skin_or_beauty_editorial": true,
+      "no_printed_fabric_or_cross_stitch_pixelation": true,
+      "no_qing_queue_edo_geisha_or_wuxia_defaults": true,
+      "no_calligraphy_seals_signatures_or_attribution": true,
+      "no_studio_photograph_of_distant_mounted_object": true,
+      "no_workshop_unfinished_margin_requirement": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "artistic_stylization",
+      "anatomy_change": "translate one adult attendant into embroidered figure proportions with stitch-constructed facial planes and textile-compatible garment masses; no photographic skin pores, no living cosmetic rendering, no fashion-model anatomy dominance",
+      "pose_change": "quiet composed half-to-three-quarter presence with restrained gesture; no runway stance and no multi-figure narrative choreography",
+      "camera_presentation": "artwork-dominant vertical 4:5 field: the embroidered hanging textile fills the frame as the artwork itself; a thin mounting edge or border may appear only as a natural textile-field margin—not museum-mount product photography with rollers, knobs, deep gallery rooms, or display stands",
+      "garment_shaping": "Ming-informed layered robes rendered as stitch fields with readable collar and sleeve hierarchy; cloth identity belongs to thread direction and density, not photographic satin physics; avoid Qing horse-hoof cuffs, modern evening-gown construction, and theatrical wuxia robes",
+      "artistic_stylization": "Ming-informed silk embroidery grammar: visible thread paths, stitch-direction modeling, silk sheen by angle, weave legibility between dense areas—forbid living photographic portraiture, printed fabric texture, cross-stitch pixel grids, glitter metal, and painting-with-filter substitution"
+    },
+    "historical": {
+      "strictness": "historically_informed",
+      "packs": [
+        "ming"
+      ],
+      "subperiod": "Ming-informed court-attendant embroidery conventions as creative guidance; not a dated reconstruction of a specific year, workshop, or surviving masterpiece",
+      "region": "China; Ming material-culture visual language as creative inspiration without claiming a named museum textile",
+      "role": "solitary adult court attendant",
+      "occasion": "quiet private vigil / composed attention",
+      "intentional_hybrids": [
+        "original invented attendant composition presented as historically informed Ming silk embroidery, not as documentary reconstruction of a named museum object",
+        "if selective Ming living anchors (architecture, furniture, porcelain, weapons) appear in compilation, treat them as non-applicable to this textile-principal image—or omit them—never as a living corridor fashion editorial or room staging behind a photographic person"
+      ]
+    },
+    "art": {
+      "method": "embroidery_textile",
+      "artifact_form": "scroll",
+      "artifact_state": "newly_created",
+      "variant": "vertical hanging embroidery panel on deep indigo silk using scroll-format textile logic; principal image is the embroidered surface in a 4:5 field; newly completed digital simulation without fraying, fading, dirt, or collector marks; not a folding-screen multi-panel object; not a photographed distant mount"
+    },
+    "requested_elements": [
+      "vertical hanging silk-embroidery composition filling a 4:5 field as the textile artwork itself",
+      "one solitary adult court attendant as half-to-three-quarter embroidered figure",
+      "deep indigo woven silk ground remaining legible between denser stitch zones",
+      "satin stitch and long-and-short shaded stitch fields with purposeful stitch-direction modeling",
+      "controlled silk-thread sheen that changes with stitch orientation",
+      "Ming-informed layered robe silhouette with readable collar and sleeve hierarchy rendered in thread",
+      "composed adult coiffure without Qing queue",
+      "sparse couched metallic-thread accents only, structurally stitched",
+      "optional minimal subordinate cloud or floral stitch motifs in negative ground",
+      "newly_created fresh finish: intact completed embroidery, no deterioration theater",
+      "no calligraphy, seals, logos, living photographic skin, printed fabric, glitter metal, or distant museum-display staging"
+    ],
+    "director": {
+      "moment": "a freshly completed indigo silk embroidery at rest, holding one attendant in quiet vigilance",
+      "action": "the embroidered attendant remains composed with a restrained gesture; no living motion in front of the textile",
+      "gaze": "calm embroidered gaze constructed from stitch planes—not a photographic camera-stare beauty editorial",
+      "body_weight": "pictorial weight belongs to the embroidered attendant mass on the indigo ground; secondary motifs stay lightest",
+      "hand_logic": "simple embroidered hands close to the torso or lightly indicating a small non-competing prop; no extra fingers and no photographic nail/skin detail",
+      "fabric_response": "robe and ground are one embroidery system: stitch direction, density, and silk sheen define drapery—not photographic cloth physics layered on a living body",
+      "prop_interaction": "textile only as principal object; no second narrative furniture set; no handheld spectacle that competes with the attendant",
+      "foreground": "lower textile field and denser stitch accents establishing the attendant's lower torso or sleeve weight against indigo ground",
+      "midground": "the solitary embroidered attendant as the continuous principal program",
+      "background": "continuation of deep indigo woven silk with sparse subordinate stitch motifs; no timber corridor, garden photography, or museum room",
+      "camera": "artwork-dominant vertical hanging textile field, 4:5, embroidered surface edge-to-edge as the artwork itself; slight asymmetry allowed; not an eye-level living fashion editorial frame and not a distant museum-object product shot",
+      "light_source": "soft directional illumination that reveals stitch-angle silk sheen and woven ground without softbox glamour, rim-light beauty lighting, or cinematic multi-source noir",
+      "material_response": "newly completed silk embroidery on indigo woven ground: individual thread paths, stitch-direction modeling, raised stitch relief where dense, weave legible between fills, sparse couched metallic thread with directional highlights; ignore generic method aging vocabulary; no printed fabric, no photographic skin, no glitter, no cross-stitch pixels, no acrylic paint film",
+      "micro_story": "needlelight—quiet concentration held in directional silk on indigo cloth"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "4:5",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}
