@@ -1,0 +1,102 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-020-the-unspoken-reflection",
+  "recipe_version": "1.0.0",
+  "title": "CR-020 The Unspoken Reflection",
+  "description": "Original contemporary luxury couture fashion editorial: one adult figure in a restrained psychologically ambiguous interior with a partial subordinate mirror reflection. Uses new_generation with fantasy_hybrid fiction locks, empty EraPack/ArtMethod/form/state, no TransformationPack, no references, no StylePack. Couture Fairytale Noir (FN-05 application) is author-supplied aesthetic direction only. Aspect 4:5 portrait. Private creative candidate only; not production-registered; no gallery image attached.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-020-the-unspoken-reflection",
+    "request": "Create an original contemporary luxury fashion editorial photograph in a Couture Fairytale Noir aesthetic—author-descriptive mood only, not an installed StylePack—of one adult woman as the sole physical subject filling a 4:5 portrait field. Thesis: beauty becomes a form of concealment; enchantment under uncertainty. She wears a fictional contemporary couture-inspired evening gown with a structured corsetry-informed bodice, clean architectural princess seams, and one asymmetric drapery panel falling from the left shoulder across the torso into a controlled column skirt of restrained volume. Principal textile is silk duchesse satin in deep obsidian-to-plum darkness with sculptural folds and refined directional sheen; a selective deep-plum velvet panel at the bodice side provides matte light absorption; a narrow silk-organza edge at the asymmetric shoulder drapery adds crisp translucency only there—do not turn the gown into a veil costume. Hair is a sculptural low chignon with at most one or two controlled face-framing strands; makeup is soft charcoal-to-deep-plum eyes, restrained lip, satin-finish complexion with naturalistic skin texture; no jewelry. Place her in a restrained contemporary interior—quiet dark plaster plane and shallow architectural depth, psychologically ambiguous but not a castle, palace, rose garden, Gothic archway, lanterned threshold, or hedge labyrinth. A single tall wall mirror stands at camera-right, slightly behind her shoulder line; it shows only a partial optical reflection of this same person—cropped by frame edge, angle, and selective shadow—never a second physically present person, never a different face, pose, garment, or identity. Soft directional key light from camera-left reveals facial planes and satin fold crowns while negative fill on the mirror side keeps the reflection tonally subordinate. Keep low-key chiaroscuro with readable shadow detail in skin and dark textiles. Use an Obsidian Reflection tonal family (obsidian darks, deep plum nuance, pewter cool accents, ivory skin highlights, restrained champagne warm detail)—not Moonlit Rose blue-and-amber garden night. Mysterious rather than horrific. No StylePack, EraPack, ArtMethod object semantics, logos, text, monsters, gore, beauty-rim stacks, crushed unreadable blacks, plastic textiles, or competing second portrait-light system inside the mirror.",
+    "route": "new_generation",
+    "locks": {
+      "adult_subject": true,
+      "primary_subject": "single adult couture figure as sole physical person",
+      "one_physical_person_only": true,
+      "mirror_is_optical_reflection_not_second_person": true,
+      "reflection_visually_subordinate": true,
+      "prefer_material_fidelity_over_beauty_hype": true,
+      "fictional_couture_inspired_not_named_fashion_house": true,
+      "couture_fairytale_noir_author_descriptive_only_no_stylepack": true,
+      "no_era_pack": true,
+      "no_art_method": true,
+      "no_transformation": true,
+      "no_reference_images": true,
+      "mysterious_not_horrific": true,
+      "no_monsters_gore_or_explicit_horror": true,
+      "no_rose_garden_gothic_arch_lantern_or_labyrinth": true,
+      "no_moonlit_rose_blue_amber_dual_lighting": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "none; preserve natural adult proportions without idealizing measurements; naturalistic hands, neck, and facial structure",
+      "pose_change": "allowed as director-specified composed editorial stillness",
+      "camera_presentation": "allowed for 4:5 asymmetric three-quarter editorial framing that keeps gown construction and supporting mirror readable",
+      "garment_shaping": "structured corsetry-informed bodice with architectural princess seams and internal support implied by clean vertical panel logic; one asymmetric drapery panel from left shoulder across torso; controlled column skirt with restrained volume and gravity-true folds; selective deep-plum velvet inset at bodice side; narrow silk-organza edge only on the asymmetric shoulder drapery; no floating panels, no theatrical cape costume, no random seams",
+      "artistic_stylization": "none; keep cinematic photographic editorial realism with Couture Fairytale Noir as author-descriptive lighting and mood only—not illustration filter, not StylePack emission, not artifact-medium simulation"
+    },
+    "historical": {
+      "strictness": "fantasy_hybrid",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "contemporary couture editorial pause in a fictional psychologically ambiguous interior",
+      "intentional_hybrids": [
+        "invented Couture Fairytale Noir fashion editorial presented as fiction, not as documentary reconstruction of a named historical period, atelier, or fashion house",
+        "contemporary eveningwear construction cues and antique-or-modern mirror geometry are atmospheric design choices only—not Victorian Gothic costume claims and not any EraPack claim",
+        "if compiler historical-integrity language appears with empty packs, treat it as fiction-boundary guidance and do not invent historical costume pageantry, court attendants, or period documentary anchors"
+      ]
+    },
+    "art": {
+      "method": null,
+      "artifact_form": null,
+      "artifact_state": null,
+      "variant": null
+    },
+    "requested_elements": [
+      "4:5 portrait editorial with one adult couture figure as sole physical subject",
+      "structured asymmetric contemporary evening gown in silk duchesse satin with selective velvet panel and limited organza edge",
+      "sculptural low chignon and restrained editorial makeup with naturalistic skin texture",
+      "single supporting wall mirror showing only a partial optical reflection of the same person",
+      "soft directional camera-left key with negative fill keeping reflection subordinate",
+      "Obsidian Reflection tonal relationship without Moonlit Rose blue-amber garden lighting",
+      "restrained contemporary interior free of rose gardens, Gothic arches, lanterns, and labyrinths"
+    ],
+    "director": {
+      "moment": "a held introspective pause where composed beauty withholds certainty rather than performing glamour for the viewer",
+      "action": "standing in recoverable stillness, torso quietly upright within the bodice architecture, weight settled; no walking, no theatrical gesture, no reaching into the mirror",
+      "gaze": "composed introspective gaze slightly off-camera toward the key-light side—aware, unresolved, unsmiling; not terror and not campaign charm",
+      "body_weight": "front foot carries primary weight with a slight three-quarter angle toward camera; rear foot lightly grounded; shoulders relaxed into structured bodice",
+      "hand_logic": "near hand rests lightly along a satin skirt fold without pinching; far hand stays quiet at the hip seam; no handheld props; hands do not touch the mirror",
+      "fabric_response": "duchesse satin shows sculptural folds and continuous directional specular ribbons along fold crowns; velvet side panel absorbs light into deeper matte plum; organza shoulder edge holds a crisp translucent plane without dissolving the gown into veil theater; cloth hangs with gravity, not plastic float",
+      "prop_interaction": "the tall wall mirror is a fixed supporting optical device only—one mirror, not multiplied; it returns a partial reflection of this same figure and must not be treated as a second character or interactive handheld prop",
+      "foreground": "controlled negative space and the nearer satin skirt/hand plane establishing depth without clutter",
+      "midground": "principal couture figure as continuous primary narrative subject—face, bodice architecture, and asymmetric drapery reading together",
+      "background": "restrained dark contemporary interior plane with shallow ambiguous depth; tall mirror plane at camera-right slightly behind the shoulder line; no garden, arch, lantern, or labyrinth motifs",
+      "camera": "eye-level three-quarter medium-full 4:5 editorial frame with slight subject offset from center, enough length to read gown construction and the supporting mirror edge; not a tight beauty close-up that sacrifices silhouette; not an aerial or wide environmental landscape",
+      "light_source": "one dominant soft-directional portrait key from camera-left at upper-chest height with controlled falloff; negative fill toward camera-right so the mirror reflection stays darker and subordinate; preserve low-key chiaroscuro with readable midtones in skin and dark textiles—selective satin highlights, velvet absorption, organza edge translucency; no beauty-rim stack, no second portrait key inside the mirror, no moonlight-plus-lantern dual system, no god-rays, no bloom storm, no crushed unreadable blacks",
+      "material_response": "duchesse satin: substantial weight with refined directional sheen following fold geometry; velvet: matte deeper absorption at the selective bodice-side panel; organza: crisp limited translucency at the asymmetric shoulder edge only; skin and hair absorb light differently from cloth; dark garment remains separable from darker background via restrained edge separation; avoid plastic sheen, metallic skin, and random seam noise",
+      "micro_story": "beauty invites attention while a partial unspoken reflection and withheld expression keep the inner narrative unresolved—enchantment under uncertainty"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "4:5",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}

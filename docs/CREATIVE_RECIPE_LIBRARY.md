@@ -750,6 +750,52 @@ python -m pytest -q tests/test_creative_recipe_library.py
 
 None in `1.0.0` — single baseline landscape environmental framing only.
 
+## Locate and validate CR-020
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-020-the-unspoken-reflection/1.0.0.json` |
+| `recipe_id` | `cr-020-the-unspoken-reflection` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered; owner visual acceptance complete; not gallery-admitted |
+
+Original contemporary luxury couture fashion editorial (The Unspoken Reflection /
+Mirror Reflection): [CR_020_THE_UNSPOKEN_REFLECTION.md](CR_020_THE_UNSPOKEN_REFLECTION.md).
+Uses `new_generation` + `fantasy_hybrid` + empty EraPacks + null ArtMethod/form/state;
+no TransformationPack; no reference images; no StylePack; director-led 4:5 figurative
+portrait with subordinate mirror. Couture Fairytale Noir (FN-05) is author-supplied
+exploratory application direction only — not an installed production StylePack.
+Filesystem SHA-256
+`1d784a1dcd188827415169a7b82c6e501772fbff07dab640f7b907b004f7bae9`;
+canonical SHA-256 `a05fdefbc66ffc366e73ee855bc3b5f48d46e32d50f42bdc15e0c573e090b4cc`.
+Frozen historical generation prompt SHA-256
+`e7dcdafc92bb45a663cbcbe25336eb804b938e06f06f20771e14a5e1eed82047` (6036 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion remains separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-020-the-unspoken-reflection/1.0.0.json
+aipf recipe compile recipes/cr-020-the-unspoken-reflection/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-020
+
+- Original figurative couture request and locks (one physical person; subordinate optical mirror reflection)
+- Route `new_generation` (no TransformationPack; no references; no StylePack)
+- Historical strictness `fantasy_hybrid` with empty EraPacks
+- ArtMethod / form / state all `null`
+- Identity `identity_unlocked`; body `presentation_only` with couture garment shaping
+- Aspect fixed at `4:5`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no Fairytale Noir StylePack, no gallery admission via this
+  registration, no complete provider execution attestation
+
+### Supported variations (CR-020)
+
+None in `1.0.0` — single baseline 4:5 figurative editorial framing only.
+
 ## Packaging note
 
 `recipes/` is a **worktree** library. It is not added to

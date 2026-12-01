@@ -49,6 +49,7 @@ Duplicate `(recipe_id, recipe_version)` pairs across this tree are rejected by
 | `cr-017-pigment-beneath-plaster` | `1.0.0` | CR-017 Pigment Beneath the Plaster (recipe draft; generation pending) | `1.1` |
 | `cr-018-needlelight-vigil` | `1.0.0` | CR-018 Needlelight Vigil (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
 | `cr-019-threshold-lantern` | `1.0.0` | CR-019 Threshold Lantern (owner-accepted; production recipe registered; not gallery-admitted; landscape presentation remediation pending) | `1.1` |
+| `cr-020-the-unspoken-reflection` | `1.0.0` | CR-020 The Unspoken Reflection (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
 
 ## Validate and compile CR-001
 
