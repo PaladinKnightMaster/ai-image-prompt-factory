@@ -660,6 +660,50 @@ python -m pytest -q tests/test_creative_recipe_library.py
 
 None in `1.0.0` — single baseline mural-as-principal-image framing only.
 
+## Locate and validate CR-018
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-018-needlelight-vigil/1.0.0.json` |
+| `recipe_id` | `cr-018-needlelight-vigil` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered; owner visual acceptance complete; not gallery-admitted |
+
+Original Ming-informed silk embroidery hanging panel on deep indigo woven silk:
+[CR_018_NEEDLELIGHT_VIGIL.md](CR_018_NEEDLELIGHT_VIGIL.md). Uses installed
+`new_generation` + EraPack `ming` + `embroidery_textile` + `scroll` +
+`newly_created`; no TransformationPack; no reference images; legacy emission;
+does **not** reopen CR-017 and is not a living-fashion or CR-012/013/014 afterimage.
+Filesystem SHA-256 `99139968451374b10bf077c060f360f648d0c1f434d49ca6755e98b0bfc4be19`;
+canonical SHA-256 `3a61ad00d31534ea7faa66197024baa228026d3780acf702beb45b94f9f52348`.
+Frozen historical generation prompt SHA-256
+`29e21eb648e47893ebb70c35b922587cc1a52ecba88cadaf7bddfb3e11774fc6` (7615 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion remains separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-018-needlelight-vigil/1.0.0.json
+aipf recipe compile recipes/cr-018-needlelight-vigil/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-018
+
+- Original embroidery-panel request and locks (textile as principal image)
+- Route `new_generation` (no TransformationPack; no references)
+- ArtMethod `embroidery_textile`; form `scroll`; state `newly_created`
+- EraPack `ming` with Ming-informed attendant scope; `historically_informed`
+- Identity `identity_unlocked`; body `artistic_stylization` for stitch grammar
+- Aspect fixed at `4:5`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no authenticated Ming museum textile, no photographic living
+  model, no glitter metallic substitution, no gallery admission via this registration
+
+### Supported variations (CR-018)
+
+None in `1.0.0` — single baseline embroidery hanging-panel framing only.
+
 ## Packaging note
 
 `recipes/` is a **worktree** library. It is not added to
