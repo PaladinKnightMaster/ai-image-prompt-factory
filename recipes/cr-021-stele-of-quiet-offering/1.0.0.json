@@ -1,0 +1,111 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-021-stele-of-quiet-offering",
+  "recipe_version": "1.0.0",
+  "title": "CR-021 Stele of Quiet Offering",
+  "description": "Original Classical Attic votive relief as the principal image: one solitary adult worshiper carved in low-to-moderate relief on a continuous marble backing plane, performing a restrained phiale libation at a low altar. Uses new_generation + EraPack classical_greek + ArtMethod carved_stone_relief + artifact form relief + museum_conserved. No TransformationPack, no references, no StylePack. Historically informed fictional artwork (not reconstruction of a named surviving object); not a funerary stele, not a freestanding statue, not an architectural frieze. Aspect 4:5. Private creative candidate only; not production-registered; no gallery image attached.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-021-stele-of-quiet-offering",
+    "request": "Create an original historically informed Classical Attic marble votive relief as a physical carved stone artwork filling a 4:5 field. Philosophy: devotion preserved in stone. Aesthetic principle: emotional restraint through carved form. The principal image is the relief slab itself—not a living human portrait, not a freestanding statue photographed against a wall, not a stone-textured painting, not an embossed photograph filter, not plaster ornament, and not a distant museum-room product shot. Depict one solitary adult worshiper carved in low-to-moderate relief and inseparably integrated with a continuous marble backing plane: standing in calm profile-to-mild three-quarter orientation, Classical proportions, peplos or chiton-with-himation drapery translated into carved stone folds, composed unsmiling face, restrained offering gesture holding a shallow phiale for libation toward a low rectangular altar block at the figure's side. Keep the altar and phiale subordinate carved props of the same continuous stone as the figure and slab. Show simple architectural edge moldings that confirm the upright rectangular relief panel boundary without converting the object into a funerary naiskos family stele or a continuous architectural frieze. Depth must remain compressed: readable raised contours and internal modeling, restrained projection from the slab, coherent figure-to-ground transitions, and no fully detached limbs or free-standing silhouette. Material is pale fine-grained marble with subtle crystalline or mica variation, museum-conserved stone-primary surface—cleaned and stabilized, controlled carved finish, faint tool facets only in recesses if present, limited credible high-point softening, coherent stone response to light. Do not assert that historical Greek reliefs were originally unpainted; this is a stone-primary contemporary interpretation that defers assertive polychromy reconstruction. Illuminate with a single controlled raking directional light that reveals actual carved depth, chisel facets, and fold crowns while keeping shadow detail readable—not beauty-editorial wrap light, not cinematic multi-source noir, not heavy theatrical darkness. No second worshiper, no deity or hero recipient, no sacrificial animal spectacle, no dexiosis funerary handshake scene, no readable Greek inscription, no pseudo-Greek lettering, no invented museum accession numbers, no logos, no living skin pores, no living cloth physics, no plastic/resin/porcelain gloss, no excavated mud coat, no exaggerated cracks or dirt theater.",
+    "route": "new_generation",
+    "locks": {
+      "adult_subject": true,
+      "primary_subject": "Classical Attic marble votive relief panel with one solitary carved worshiper",
+      "relief_slab_is_principal_image": true,
+      "continuous_backing_plane_mandatory": true,
+      "low_to_moderate_relief_not_freestanding_statue": true,
+      "votive_dedication_not_funerary_stele": true,
+      "not_architectural_frieze": true,
+      "historically_informed_fictional_not_named_object_reconstruction": true,
+      "single_worshiper_only": true,
+      "no_deity_hero_or_second_worshiper": true,
+      "phiale_libation_gesture_required": true,
+      "low_altar_subordinate_prop": true,
+      "carved_stone_anatomy_and_drapery_not_living_flesh_or_fabric": true,
+      "stone_primary_museum_conserved_surface": true,
+      "no_assertive_polychromy_reconstruction": true,
+      "no_readable_or_pseudo_greek_inscription": true,
+      "no_invented_accession_numbers_or_provenance_claims": true,
+      "no_elaborate_modern_museum_gallery_environment": true,
+      "no_excavated_dirt_or_fracture_theater": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "artistic_stylization",
+      "anatomy_change": "translate one adult worshiper into carved low-to-moderate relief anatomy with stone-continuous facial planes, hands, and drapery masses bound to the backing plane; no photographic skin pores, no living cosmetic rendering, no freestanding statue silhouette",
+      "pose_change": "calm standing profile-to-mild three-quarter Classical stillness with a restrained phiale-offering gesture; no runway pose, no cinematic action, no multi-figure choreography",
+      "camera_presentation": "object-led 4:5 framing of the upright rectangular relief panel so slab edges, backing plane, and carved depth remain legible; avoid portrait close-crop that conceals slab integration; avoid distant museum-plinth product photography with deep gallery rooms",
+      "garment_shaping": "Classical peplos or chiton-with-himation rendered as carved stone fold systems with readable weight and edge turns; cloth identity belongs to carved planes, not living textile physics; avoid modern fashion construction and romantic fantasy costume",
+      "artistic_stylization": "Classical Attic carved stone relief grammar: continuous backing plane, compressed depth hierarchy, raking-light chisel readability, stone-primary marble—forbid living portraiture, freestanding sculpture, embossed-photo filters, plaster panels, and architectural-frieze continuity"
+    },
+    "historical": {
+      "strictness": "historically_informed",
+      "packs": [
+        "classical_greek"
+      ],
+      "subperiod": "Late 5th–4th century BCE Classical Attic votive-relief conventions as creative guidance; not a dated reconstruction of a specific year, sanctuary, or surviving museum object",
+      "region": "Attica / Classical Greek sanctuary visual language as creative inspiration without claiming a named excavation find",
+      "role": "solitary adult worshiper performing a quiet votive libation",
+      "occasion": "sanctuary dedication / thank-offering context expressed as quiet devotion",
+      "intentional_hybrids": [
+        "original invented votive-relief composition presented as historically informed Classical Attic carved marble, not as documentary reconstruction of a named archaeological object",
+        "museum_conserved describes cleaned/stabilized stone-primary surface condition only—not a requirement to invent an elaborate modern museum gallery interior",
+        "stone-primary appearance is a contemporary interpretive choice and must not be asserted as proof that ancient Greek reliefs were originally unpainted"
+      ]
+    },
+    "art": {
+      "method": "carved_stone_relief",
+      "artifact_form": "relief",
+      "artifact_state": "museum_conserved",
+      "variant": "upright rectangular Classical Attic votive relief panel in a 4:5 field; one solitary worshiper in low-to-moderate relief on a continuous marble backing plane with subordinate low altar and phiale; museum-conserved stone-primary marble finish without assertive polychromy; not funerary_stele form; not free_standing_statue; not architectural_frieze"
+    },
+    "requested_elements": [
+      "upright rectangular marble votive relief panel filling a 4:5 field as the carved artwork itself",
+      "continuous marble backing plane unmistakably present behind all carved forms",
+      "one solitary adult worshiper carved in low-to-moderate relief",
+      "Classical peplos or chiton-with-himation as carved stone drapery",
+      "restrained phiale held for quiet libation",
+      "low rectangular altar block as subordinate carved prop",
+      "simple architectural edge moldings confirming panel boundary without funerary family-scene naiskos narrative",
+      "pale fine-grained marble with subtle crystalline or mica variation",
+      "museum-conserved cleaned/stabilized stone-primary surface with restrained tool facets in recesses only if present",
+      "single controlled raking directional light revealing carved depth",
+      "no deity, second worshiper, freestanding statue silhouette, readable inscription, pseudo-Greek text, living skin, living fabric, plastic gloss, excavated dirt theater, or elaborate museum gallery room"
+    ],
+    "director": {
+      "moment": "a museum-conserved marble votive relief at rest, holding one worshiper in quiet devotion",
+      "action": "the carved worshiper stands in composed stillness while offering a restrained phiale libation toward the low altar; no living motion in front of the slab",
+      "gaze": "calm carved gaze constructed from stone facial planes—profile or mild three-quarter—not a photographic camera-stare beauty editorial",
+      "body_weight": "pictorial and sculptural weight belongs to the raised worshiper mass remaining attached to the backing plane; altar and vessel stay subordinate",
+      "hand_logic": "simple carved hands with historically coherent phiale hold; fingers remain plane-bound stone forms without photographic nail/skin detail and without detached free limbs",
+      "fabric_response": "drapery is carved stone fold systems continuous with the same marble as flesh, hair, altar, and slab—not living cloth physics layered on a person",
+      "prop_interaction": "phiale and low altar only as subordinate carved ritual props of the same continuous stone; no second narrative furniture set and no spectacle sacrifice",
+      "foreground": "lower panel field, altar block, and lower drapery folds establishing slab continuity and compressed depth",
+      "midground": "the solitary carved worshiper as the continuous principal relief program",
+      "background": "recessed continuous marble backing plane with restrained tool-facet readability; no garden photography, corridor editorial, or deep museum gallery interior",
+      "camera": "object-led upright rectangular relief framing, 4:5, showing slab edges and carved depth hierarchy; slight asymmetry allowed; not an eye-level living portrait crop and not a distant museum-object product shot",
+      "light_source": "single controlled raking directional light across the slab that reveals chisel facets, raised contours, and fold crowns while preserving readable shadow detail—no softbox glamour, rim-light beauty stacks, or cinematic multi-source noir",
+      "material_response": "museum-conserved pale marble relief: crystalline stone grain, controlled carved finish, continuous slab material across figure and ground, faint recessed tool marks if present, limited credible high-point softening only; no living skin, no living textile, no plastic/resin/porcelain, no excavated mud, no assertive polychromy reconstruction",
+      "micro_story": "quiet offering—devotion held in compressed carved stone"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "4:5",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}
