@@ -796,6 +796,54 @@ python -m pytest -q tests/test_creative_recipe_library.py
 
 None in `1.0.0` — single baseline 4:5 figurative editorial framing only.
 
+## Locate and validate CR-021
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-021-stele-of-quiet-offering/1.0.0.json` |
+| `recipe_id` | `cr-021-stele-of-quiet-offering` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered; owner visual acceptance complete; not gallery-admitted |
+
+Original historically informed Classical Attic votive relief (Stele of Quiet Offering /
+The Solitary Offering): [CR_021_STELE_OF_QUIET_OFFERING.md](CR_021_STELE_OF_QUIET_OFFERING.md).
+Uses `new_generation` + EraPack `classical_greek` v1.1.0 + ArtMethod `carved_stone_relief`
+v1.0.0 + form `relief` + state `museum_conserved` under `historically_informed` with
+legacy ArtMethod emission; no TransformationPack; no reference images; no StylePack;
+object-led 4:5 upright relief panel. This is a successful candidate-specific creative
+application of existing packs — not archaeological authentication, not a controlled
+experiment, and not proof of universal ArtMethod/EraPack reliability. Filesystem
+SHA-256 `ebe9e39161c74e06191dec0a1871a7f4f9dfac10bef817537e3386bcf0717a7b`;
+canonical SHA-256 `1e412d3e5a0edb0f3035703fe9fb56e18d3f8fa98b339661e2a17c8cce8e01c6`.
+Frozen historical generation prompt SHA-256
+`5a81af791786ae9e6dacb778d2192ad5978276cefe741932345ce38ce0c3e13a` (8566 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion remains separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-021-stele-of-quiet-offering/1.0.0.json
+aipf recipe compile recipes/cr-021-stele-of-quiet-offering/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-021
+
+- Original votive-relief request and locks (relief slab as principal image; continuous backing plane; votive not funerary)
+- Route `new_generation` (no TransformationPack; no references; no StylePack)
+- EraPack `classical_greek`; ArtMethod `carved_stone_relief`; form `relief`; state `museum_conserved`
+- Historical strictness `historically_informed`; legacy ArtMethod emission (not state-aware)
+- Identity `identity_unlocked`; body `artistic_stylization` for carved relief grammar
+- Aspect fixed at `4:5`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no archaeological authentication, no gallery admission via this
+  registration, no universal pack-effectiveness claim from one candidate
+
+### Supported variations (CR-021)
+
+None in `1.0.0` — single baseline 4:5 upright votive-relief framing only.
+
+
 ## Packaging note
 
 `recipes/` is a **worktree** library. It is not added to
