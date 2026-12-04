@@ -843,6 +843,53 @@ python -m pytest -q tests/test_creative_recipe_library.py
 
 None in `1.0.0` — single baseline 4:5 upright votive-relief framing only.
 
+## Locate and validate CR-022
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-022-the-moth-at-the-veil/1.0.0.json` |
+| `recipe_id` | `cr-022-the-moth-at-the-veil` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered; owner visual acceptance complete; not gallery-admitted |
+
+Original intimate fine-art moth-and-veil still (The Moth at the Veil):
+[CR_022_THE_MOTH_AT_THE_VEIL.md](CR_022_THE_MOTH_AT_THE_VEIL.md).
+Uses `new_generation` + `fantasy_hybrid` + empty EraPacks + null ArtMethod/form/state;
+body `presentation_only`; no TransformationPack; no reference images; no StylePack;
+exact square `1:1` composition with one solitary clearwing-inspired fictional moth and
+a distinct translucent veil. Ethereal Fairytale Noir (FN-04) is author-supplied
+exploratory aesthetic emphasis only — not an installed production StylePack and not a
+scientifically validated aesthetic family. Filesystem SHA-256
+`1c0eeaf0d7c7a6dadeef530d1e97bf2694c9c1e0656316bae5bd890196a551ba`;
+canonical SHA-256 `2737361abe135b010a711835f93924653ea9cd297bb71cc87e01a9f2135b6e25`.
+Frozen historical generation prompt SHA-256
+`b2014038d3d4ca6c2194df1313aa7829724b1b5caeb50677da18d03188155eb3` (5743 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion remains separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-022-the-moth-at-the-veil/1.0.0.json
+aipf recipe compile recipes/cr-022-the-moth-at-the-veil/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-022
+
+- Original moth-and-veil request and locks (one solitary fictional moth; distinct veil threshold; no human protagonist)
+- Route `new_generation` (no TransformationPack; no references; no StylePack)
+- Historical strictness `fantasy_hybrid` with empty EraPacks
+- ArtMethod / form / state all `null`
+- Identity `identity_unlocked`; body `presentation_only` (moth anatomy only; no human wardrobe)
+- Aspect fixed at `1:1`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no Fairytale Noir StylePack, no gallery admission via this
+  registration, no species reconstruction, no scientific FN-04 validation
+
+### Supported variations (CR-022)
+
+None in `1.0.0` — single baseline exact-square moth-and-veil framing only.
+
 
 ## Packaging note
 
