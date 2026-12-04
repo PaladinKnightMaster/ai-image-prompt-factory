@@ -1,0 +1,106 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-022-the-moth-at-the-veil",
+  "recipe_version": "1.0.0",
+  "title": "CR-022 The Moth at the Veil",
+  "description": "Original Ethereal Fairytale Noir still: one solitary clearwing-inspired fictional moth at the boundary of a delicate translucent silk-gauze veil as a symbolic threshold between visibility and disappearance. Uses new_generation with fantasy_hybrid fiction locks, empty EraPack/ArtMethod/form/state, no TransformationPack, no references, no StylePack. Fairytale Noir is author-supplied aesthetic direction only (exploratory FN-04 Ethereal). Aspect 1:1 square. Private creative candidate only; not production-registered; no gallery image attached.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-022-the-moth-at-the-veil",
+    "request": "Create an original intimate fine-art photograph of Ethereal Fairytale Noir centered on one solitary clearwing-inspired fictional moth at the boundary of a delicate translucent silk-gauze veil inside a 1:1 square composition. The moth is the sole principal living subject; the veil is a separate material object and symbolic threshold between visibility and disappearance. Exclude any human protagonist, human face, hands, fashion figure, clothing on a body, or fairy-human hybrid; exclude StylePack claims and named historical-period reconstruction. Prefer a physically plausible resting posture with a credible contact point where the moth clings to or rests against the veil, rather than unsupported free-floating anatomy unless coherent flight is clearly shown. Preserve coherent moth organization: head, thorax, abdomen, two antennae, six legs where visible with credible attachment, two wing pairs with coherent attachment and bilateral wing structure, visible wing venation, selectively translucent wing regions, defined margins, and restrained opaque scale-bearing areas with credible body-to-wing proportions; natural occlusion may hide some parts. Keep moth wings and veil visually and physically distinguishable as two material systems—fine biological membrane with venation and selective translucency versus continuous silk-gauze textile with folds, drape, tension, and subtle weave cues—without wing-to-fabric fusion or textile transforming into extra wings. Use fragile luminosity through selective transmitted and partially reflected illumination inside substantial dark tonal masses of charcoal and smoke-gray negative space; allow pearl and muted silver accents with optional restrained cool spectral notes. Keep selective clarity on the moth-and-veil focal region, restrained atmospheric diffusion, subtle tonal transitions, and controlled edge dissolution. Do not rely on pastel saturation, strong bloom, fog blankets, glowing particle showers, neon self-luminescence, heavy glamour lighting, flat product-advertising light, Gothic ornament theater, couture conventions, Romantic garden scenery, surreal anatomy, butterfly-mascot spectacle, or a generic insect-macro catalog look. Express enchantment under uncertainty: wonder coexists with isolation, concealment, and impermanence. Mysterious rather than horrific. Exclude logos, watermarks, readable branding, and text.",
+    "route": "new_generation",
+    "locks": {
+      "moth_is_principal_living_subject": true,
+      "primary_subject": "one solitary clearwing-inspired fictional moth at a translucent veil boundary",
+      "veil_is_separate_material_threshold": true,
+      "no_human_protagonist": true,
+      "no_human_face_hands_or_clothing": true,
+      "no_fairy_human_hybrid": true,
+      "no_living_fashion_figure": true,
+      "square_1x1_composition": true,
+      "ethereal_fairytale_noir_fn04_author_descriptive_only_no_stylepack": true,
+      "biologically_informed_fictional_moth_not_species_reconstruction": true,
+      "wing_and_veil_material_separation_required": true,
+      "fragile_luminosity_not_pastel_bloom_fog_or_particles": true,
+      "mysterious_not_horrific": true,
+      "no_era_pack": true,
+      "no_art_method": true,
+      "no_transformation": true,
+      "no_reference_images": true,
+      "no_romantic_garden_or_couture_grammar": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "no human body present; do not invent a human figure, face, hands, clothing silhouette, or fairy-human hybrid; moth anatomy only with coherent insect organization",
+      "pose_change": "physically plausible moth resting or clinging posture with credible veil contact; avoid unsupported floating unless coherent flight is explicit",
+      "camera_presentation": "intimate fine-art 1:1 square framing with readable overall moth silhouette and distinct veil structure; not extreme scientific macro crop and not beauty-editorial portrait framing",
+      "garment_shaping": "none; no human wardrobe; veil is an independent textile object, not clothing on a body",
+      "artistic_stylization": "none; keep photographic fine-art realism with Ethereal Fairytale Noir author-descriptive lighting and mood—not illustration filter, not StylePack emission, not artifact-medium simulation"
+    },
+    "historical": {
+      "strictness": "fantasy_hybrid",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "nocturnal liminal encounter of a fragile moth at a veiled threshold of visibility and concealment",
+      "intentional_hybrids": [
+        "clearwing-inspired fictional moth presented as biologically informed artistic invention, not as documentary reconstruction of a named natural species",
+        "Ethereal Fairytale Noir (FN-04) is author-descriptive aesthetic direction only—not a StylePack, EraPack, or ArtMethod claim",
+        "if compiler historical-integrity language appears with empty packs, treat it as fiction-boundary guidance and do not invent human costume, historical wardrobe, or period documentary anchors"
+      ]
+    },
+    "art": {
+      "method": null,
+      "artifact_form": null,
+      "artifact_state": null,
+      "variant": null
+    },
+    "requested_elements": [
+      "1:1 square intimate fine-art still with one solitary moth as principal living subject",
+      "delicate translucent silk-gauze veil as a separate material threshold object",
+      "clearwing-inspired selectively translucent wings with visible venation and restrained scale-bearing margins",
+      "coherent moth head, thorax, abdomen, antennae, and legs where visible",
+      "physically plausible resting or clinging contact with the veil",
+      "visual separation between biological wing membrane and textile veil",
+      "substantial dark charcoal and smoke-gray negative space with selective fragile luminosity",
+      "pearl and muted silver tonal accents with optional restrained cool spectral notes",
+      "Fairytale Noir enchantment under uncertainty without human figures, StylePack, EraPack, or ArtMethod object semantics"
+    ],
+    "director": {
+      "moment": "a fragile held pause where a solitary moth meets a translucent veil at the edge of visibility before darkness reclaims certainty",
+      "action": "still moth presence only, without human gesture; moth rests or lightly clings at the veil with credible contact rather than chaotic flight thrash",
+      "gaze": "no human portrait gaze and no facial-expression direction; viewer attention is drawn to the moth-and-veil threshold relationship",
+      "body_weight": "pictorial weight belongs to the moth as principal living subject; the veil supports as separate threshold plane without becoming a second equal protagonist or fashion garment",
+      "hand_logic": "no human hands; if moth legs are visible, show insect legs with credible attachment and contact on the veil rather than fingers, gloves, or handheld fashion props",
+      "fabric_response": "veil behaves as fine continuous silk-gauze textile with believable folds, drape, tension, and subtle weave cues; moth wings remain biological membrane with venation and selective translucency, remaining separate from the textile rather than fusing into fabric or growing extra wings from cloth",
+      "prop_interaction": "the veil is the sole major non-living object and symbolic threshold; exclude perfume-bottle, crown, jewelry-display, lantern-field, or luxury-product staging",
+      "foreground": "dark negative space and/or soft partial veil edge establishing concealment without erasing the moth silhouette",
+      "midground": "one unmistakable moth at the veil boundary as the continuous principal focal region; wing and veil planes remain separable where they overlap",
+      "background": "substantial unresolved darkness with restrained detail—concealment without crushing all readable structure on the moth",
+      "camera": "intimate fine-art 1:1 square framing with restrained asymmetry, readable overall moth silhouette, distinct veil structure, and clear focal hierarchy; not an extreme scientific macro crop, not clipped principal wings, and not a beauty-editorial portrait crop",
+      "light_source": "one selective transmitted/directional illumination system creating fragile luminosity through wing membrane and veil while leaving large dark tonal masses; restrained reflected accents only; preserve readable moth structure—avoid multi-key glamour stacks, neon emission, god-rays, particle showers, heavy bloom, fog blankets, and flat product-catalog lighting",
+      "material_response": "biological wing membrane with venation, selective transparency/translucency, and restrained scale-bearing margins; moth body with credible texture; silk-gauze veil with textile continuity and soft scattering; pearl/muted-silver/smoke-gray/charcoal tonal family with optional restrained cool spectral accents—avoid plastic wings, chrome luxury styling, and decorative glitter overload",
+      "micro_story": "enchantment at the edge of disappearance—fragile luminosity within structural darkness; wonder coexists with uncertainty as the veil withholds what lies beyond"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "1:1",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}

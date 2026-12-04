@@ -51,6 +51,7 @@ Duplicate `(recipe_id, recipe_version)` pairs across this tree are rejected by
 | `cr-019-threshold-lantern` | `1.0.0` | CR-019 Threshold Lantern (owner-accepted; production recipe registered; not gallery-admitted; landscape presentation remediation pending) | `1.1` |
 | `cr-020-the-unspoken-reflection` | `1.0.0` | CR-020 The Unspoken Reflection (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
 | `cr-021-stele-of-quiet-offering` | `1.0.0` | CR-021 Stele of Quiet Offering (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
+| `cr-022-the-moth-at-the-veil` | `1.0.0` | CR-022 The Moth at the Veil (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
 
 ## Validate and compile CR-001
 
