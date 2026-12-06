@@ -891,6 +891,55 @@ python -m pytest -q tests/test_creative_recipe_library.py
 None in `1.0.0` — single baseline exact-square moth-and-veil framing only.
 
 
+## Locate and validate CR-023
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-023-layered-dawn-behind-the-blind/1.0.2.json` |
+| `recipe_id` | `cr-023-layered-dawn-behind-the-blind` |
+| `recipe_version` | `1.0.2` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered (local commit); owner visual acceptance complete; not gallery-admitted |
+
+Original historically informed Heian court-interior still (Layered Dawn Behind the Blind):
+[CR_023_LAYERED_DAWN_BEHIND_THE_BLIND.md](CR_023_LAYERED_DAWN_BEHIND_THE_BLIND.md).
+Uses `new_generation` + `historically_informed` + EraPack `heian` + null ArtMethod/form/state;
+body `presentation_only`; no TransformationPack; no reference images; no StylePack;
+landscape `16:9` composition with nested garment-edge layering revealed through a bamboo
+blind. Philosophy: presence revealed through restraint. Aesthetic: chromatic harmony
+through layered concealment. Filesystem SHA-256
+`59b17411920ae59dafddb20d17f5b9bdeb0d066938ec4976e974297993c1422c`;
+canonical SHA-256 `9ed54584cad38568b03f41d7b900bc5c3b14a190cb743f0ba72045304bc79b42`.
+Frozen historical generation prompt SHA-256
+`c6c2e1fa03ee966cfa71ccf93a6a42aab8445536f855c2cd168ff506b585dcb2` (4960 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion remains separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-023-layered-dawn-behind-the-blind/1.0.2.json
+aipf recipe compile recipes/cr-023-layered-dawn-behind-the-blind/1.0.2.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-023
+
+- Original nested garment-edge + bamboo-blind request and locks (textile-led hierarchy; face secondary)
+- Route `new_generation` (no TransformationPack; no references; no StylePack)
+- EraPack `heian`; ArtMethod / form / state all `null`
+- Historical strictness `historically_informed`
+- Identity `identity_unlocked`; body `presentation_only`
+- Aspect fixed at `16:9`; empty `variables` (single embedded baseline)
+- Recovery version `@1.0.2` is the owner-accepted production recipe; `@1.0.0`/`@1.0.1` are not registered as successful production applications
+- Explicit non-claims: no documentary historical authentication, no gallery admission via this
+  registration, no PFR implementation claim
+
+### Supported variations (CR-023)
+
+None in `1.0.2` — single baseline 16:9 landscape nested-garment / bamboo-blind framing only.
+
+
+
 ## Packaging note
 
 `recipes/` is a **worktree** library. It is not added to

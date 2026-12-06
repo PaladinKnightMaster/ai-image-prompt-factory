@@ -52,6 +52,7 @@ Duplicate `(recipe_id, recipe_version)` pairs across this tree are rejected by
 | `cr-020-the-unspoken-reflection` | `1.0.0` | CR-020 The Unspoken Reflection (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
 | `cr-021-stele-of-quiet-offering` | `1.0.0` | CR-021 Stele of Quiet Offering (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
 | `cr-022-the-moth-at-the-veil` | `1.0.0` | CR-022 The Moth at the Veil (owner-accepted; production recipe registered; not gallery-admitted) | `1.1` |
+| `cr-023-layered-dawn-behind-the-blind` | `1.0.2` | CR-023 Layered Dawn Behind the Blind (owner-accepted recovery; production recipe registered locally; not gallery-admitted) | `1.1` |
 
 ## Validate and compile CR-001
 
