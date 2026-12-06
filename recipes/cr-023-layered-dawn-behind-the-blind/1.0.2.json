@@ -1,0 +1,107 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-023-layered-dawn-behind-the-blind",
+  "recipe_version": "1.0.2",
+  "title": "CR-023 Layered Dawn Behind the Blind — CQA Recovery",
+  "description": "CQA-authoring recovery candidate prepared under CR-023-CQA-CREATIVE-RECOVERY-01. Uses existing compiler 3.2.0 and production architecture; no PFR implementation. Private preparation only; generation not requested in this gate.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-023-layered-dawn-behind-the-blind",
+    "request": "Create an original historically informed fine-art photograph of a mid–late Heian aristocratic women's court interior filling a 16:9 landscape field. Philosophy: presence revealed through restraint. Aesthetic principle: chromatic harmony through layered concealment. The principal artistic mechanism is nested silk garment-edge layering revealed through a partially raised bamboo blind (misu/sudare-class) functioning as an active spatial boundary. Depict one fictional adult court woman in composed restrained seated presence behind the blind so garment construction remains clearly readable in the reveal gap. Preserve an itsutsuginu-class multilayer silk silhouette as historically informed guidance: at least three distinguishable rose/blush/ivory chromatic garment-edge bands must arise from actual nested overlapping robe geometry at sleeves and/or collar and/or hem, not painted stripes, decorative borders, or unrelated fabric piles. Keep soft silk reflectance, credible cloth weight/thickness, and gravity-consistent folds. Long flowing hair and cosmetics remain restrained. Face may be visible or partially screened but must remain secondary to garment edges and partition grammar. Illuminate with quiet filtered natural daylight through the blind with calm interior falloff. No modern kimono silhouette, no conspicuous modern obi styling, no geisha/maiko styling, no anime or generic fantasy Asia costume, no couture bias-cut construction, no plastic/wetlook sheen, no logos, no watermarks, no QR codes, no invented branding, and no unwanted readable text.",
+    "route": "new_generation",
+    "locks": {
+      "adult_subject": true,
+      "primary_subject": "historically informed Heian court interior with nested silk garment edges revealed through a bamboo blind",
+      "photographic_living_scene": true,
+      "historically_informed_not_reconstruction": true,
+      "garment_edge_layering_is_principal_mechanism": true,
+      "minimum_three_chromatic_garment_edge_bands": true,
+      "bamboo_blind_partition_is_active_boundary": true,
+      "concealment_must_preserve_garment_readability": true,
+      "face_secondary_to_garment_and_partition": true,
+      "no_modern_kimono_silhouette": true,
+      "no_conspicuous_modern_obi_styling": true,
+      "no_geisha_or_maiko_iconography": true,
+      "no_anime_or_generic_fantasy_asia_costume": true,
+      "no_western_couture_construction": true,
+      "no_literal_twelve_layer_count_mandate": true,
+      "no_named_kasane_chart_authentication_claim": true,
+      "no_art_method_or_pictorial_medium_claim": true,
+      "no_logo_or_brand_text": true,
+      "no_unwanted_text_watermark_qr_or_invented_branding": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "none; natural adult proportions",
+      "pose_change": "composed restrained seated presence; limited gesture",
+      "camera_presentation": "16:9 interior framing keeping blind, garment edges, and negative space jointly legible",
+      "garment_shaping": "itsutsuginu-class nested multilayer silk with ≥3 chromatic edge bands from true layered geometry",
+      "artistic_stylization": "none; fine-art photographic living scene"
+    },
+    "historical": {
+      "strictness": "historically_informed",
+      "packs": [
+        "heian"
+      ],
+      "subperiod": "mid–late Heian aristocratic women's court-interior conventions as creative guidance; not a dated reconstruction of a specific year, rank appointment, or named historical individual",
+      "region": "Japan; Heian-kyō court residential interior visual language as creative inspiration",
+      "role": "court woman",
+      "occasion": "quiet court interior presence behind a screened partition",
+      "intentional_hybrids": [
+        "original invented historically informed photographic interpretation of Heian court interior dress and partition grammar—not documentary reconstruction of a named person, surviving garment set, or authenticated kasane chart",
+        "bamboo-blind (misu/sudare-class) partial revelation is used as historically supported spatial grammar; do not convert it into a generic decorative sheer veil or unrelated interior prop",
+        "chromatic edge sequence is interpretive historically informed harmony inspired by layered color culture; do not present any named kasane combination as authenticated fact"
+      ]
+    },
+    "art": {
+      "method": null,
+      "artifact_form": null,
+      "artifact_state": null,
+      "variant": null
+    },
+    "requested_elements": [
+      "16:9 landscape historically informed photographic court interior",
+      "one adult aristocratic court woman in restrained seated presence",
+      "partially raised bamboo blind (misu/sudare-class) as active spatial boundary",
+      "itsutsuginu-class nested multilayer silk robes with readable overlapping garment edges",
+      "at least three distinguishable chromatic garment-edge bands at sleeves and/or collar and/or hem from true nested geometry",
+      "soft filtered natural daylight through the blind with calm interior falloff",
+      "credible soft silk reflectance, cloth weight, and gravity-consistent folds",
+      "face-secondary hierarchy and restrained composition",
+      "no modern kimono/obi, geisha/maiko, anime/fantasy costume, couture construction, pictorial ArtMethod claim, logos, watermarks, QR codes, invented branding, or unwanted text"
+    ],
+    "director": {
+      "moment": "a held quiet pause where layered silk edges become visible through a partially raised bamboo blind",
+      "action": "seated stillness with minimal gesture; blind and nested robes carry the narrative",
+      "gaze": "averted or softly downcast/sideways—face secondary; forbid hard beauty-camera stare as principal attraction",
+      "body_weight": "pictorial weight shared by bamboo-blind boundary and nested garment-edge reveal",
+      "hand_logic": "hands quiet, largely screened or resting with restrained economy",
+      "fabric_response": "nested silk planes with soft sheen along fold crowns, distinct edge lips between layers, credible thickness, gravity-consistent pooling; no plastic wetlook",
+      "prop_interaction": "bamboo blind is the primary architectural prop and sightline regulator",
+      "foreground": "bamboo-blind edge and immediate textile planes establishing concealment and reveal",
+      "midground": "nested sleeve/collar/hem chromatic edge bands and restrained seated presence",
+      "background": "calm court-interior depth beyond the partition with controlled negative space",
+      "camera": "eye-level 16:9 horizontal interior frame; keep partition + garment-edge hierarchy jointly readable",
+      "light_source": "quiet filtered natural daylight through the bamboo blind as key, with calmer interior fill",
+      "material_response": "soft silk layering with restrained reflectance; bamboo blind as matte natural material; photographic living scene",
+      "micro_story": "presence arrives through restraint—color and cloth speak before the face"
+    },
+    "output": {
+      "aspect_ratio": "16:9",
+      "profile": "standard",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  }
+}
