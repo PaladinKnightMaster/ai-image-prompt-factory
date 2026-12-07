@@ -939,6 +939,54 @@ python -m pytest -q tests/test_creative_recipe_library.py
 None in `1.0.2` — single baseline 16:9 landscape nested-garment / bamboo-blind framing only.
 
 
+## Locate and validate CR-024
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-024-cast-quietude/1.0.0.json` |
+| `recipe_id` | `cr-024-cast-quietude` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered (local commit); owner visual acceptance complete; not gallery-admitted |
+
+Original contemporary cast bronze portrait bust (Cast Quietude):
+[CR_024_CAST_QUIETUDE.md](CR_024_CAST_QUIETUDE.md).
+Uses `new_generation` + ArtMethod `bronze_sculpture` v1.2.0 + form `bust` + state
+`newly_created` under legacy ArtMethod emission (compiler `3.2.0`); empty EraPacks;
+body `artistic_stylization`; identity `identity_unlocked`; no TransformationPack; no
+reference images; no StylePack; no APCC; object-led 4:5 bust framing. Philosophy:
+stillness made permanent. Aesthetic: human presence preserved through cast-metal
+objecthood. This is a successful candidate-specific creative application of an
+existing ArtMethod — not alloy/casting authentication, not a CR-001 transformation,
+and not proof of universal ArtMethod reliability. Filesystem SHA-256
+`0787d98eeb294dc69f029ce44aa89e1877ab210bf359b98287377cca82683273`;
+canonical SHA-256 `349e31918e9ee13189c4a1e00afee55d8d4f5999b89080d6de1af62163dab407`.
+Frozen historical generation prompt SHA-256
+`329678d07a94f685933b2e37940205a09895efcea5aaef085c450f0af7dd87f9` (5488 UTF-8 bytes;
+compiler `3.2.0`). Authoritative accepted image remains in private custody and is
+not part of this Git tree. Private gallery promotion remains separately authorized.
+
+```bash
+aipf recipe validate recipes/cr-024-cast-quietude/1.0.0.json
+aipf recipe compile recipes/cr-024-cast-quietude/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-024
+
+- Original bronze portrait-bust request and locks (sculptural objecthood; continuous metal; intentional finished surface; bust termination/mount)
+- Route `new_generation` (no TransformationPack; no references; no StylePack; no APCC)
+- ArtMethod `bronze_sculpture`; form `bust`; state `newly_created`; legacy emission
+- Historical strictness `historically_informed` with empty EraPacks
+- Identity `identity_unlocked`; body `artistic_stylization`
+- Aspect fixed at `4:5`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no metallurgical authentication, no CR-001 reuse, no gallery admission via this registration, no resolution of legacy aged-patina emission wording, no universal pack-effectiveness claim from one candidate
+
+### Supported variations (CR-024)
+
+None in `1.0.0` — single baseline 4:5 object-led bronze bust framing only.
+
 
 ## Packaging note
 
