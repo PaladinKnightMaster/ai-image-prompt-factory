@@ -1,0 +1,98 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-024-cast-quietude",
+  "recipe_version": "1.0.0",
+  "title": "CR-024 Cast Quietude",
+  "description": "Original contemporary cast bronze portrait bust as the principal image: one fictional adult human presence translated into continuous copper-alloy sculptural objecthood with intentional warm dark-brown finished surface, deliberate bust termination, and credible mount. Uses new_generation + ArtMethod bronze_sculpture@1.2.0 + artifact form bust + newly_created. No TransformationPack, no references, no EraPack, no StylePack, no APCC. Aspect 4:5. Private creative candidate only; not production-registered; generation not requested in this delivery.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-024-cast-quietude",
+    "request": "Create an original contemporary cast bronze portrait bust as a physical sculptural object filling a 4:5 field. Philosophy: stillness made permanent. Aesthetic principle: human presence preserved through cast-metal objecthood. The principal image is the bronze bust itself—not a living beauty portrait, not a person coated in metallic skin or body paint, not chrome fashion metal, not marble recolored as bronze, and not an excavated archaeological wreck. Depict one fictional adult human presence fully translated into volumetric cast copper-alloy sculpture: deliberately modeled facial planes, coherent sculptural mass, quiet unsmiling expression, controlled silhouette, hair treated as chased or modeled metal masses continuous with the head, and any collar or upper drapery treated as cast metal volumes continuous with the same bronze. Terminate the form deliberately at the chest or shoulders as a true bust, resting on a credible pedestal or mount with stable contact. Prefer an intentional warm dark-brown finished bronze surface with restrained copper-alloy metallic response: controlled specular highlights on raised planes, subtle tonal deepening in recesses, fine surface texture where appropriate, and continuous material behavior across face, hair, neck, shoulders, and any drapery. Present the object as newly finished workshop sculpture in quiet museum light—museum-quality presentation without claiming antiquity, conservation history, or archaeological provenance. No second figure, no unrelated costume narrative, no historical identity claim, no logos, no readable text, no watermarks, no QR codes, and no invented branding.",
+    "route": "new_generation",
+    "locks": {
+      "adult_subject": true,
+      "primary_subject": "original contemporary cast bronze portrait bust of one fictional adult",
+      "sculptural_object_not_living_metallic_skin": true,
+      "continuous_bronze_material_across_visible_forms": true,
+      "intentional_warm_dark_brown_finished_surface": true,
+      "bust_termination_and_mount_mandatory": true,
+      "no_reference_images": true,
+      "no_transformation_route": true,
+      "no_erapack_or_stylepack": true,
+      "no_named_historical_bronze_reconstruction": true,
+      "no_excavated_corrosion_theater": true,
+      "no_chrome_plastic_or_gold_decorative_metal": true,
+      "no_fashion_editorial_living_portrait": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "artistic_stylization",
+      "anatomy_change": "translate one fictional adult presence into continuous cast bronze bust volumes with metal-safe facial planes, neck, shoulders, and hair masses; no photographic living skin pores, no living eyes inside metal, no body-paint bronze skin",
+      "pose_change": "quiet sculptural stillness with stable head-neck-shoulder relationships; no runway pose, no fashion-session gesture, no living motion",
+      "camera_presentation": "object-led 4:5 framing that keeps bust termination and mount/plinth contact readable; refined three-quarter view allowed to reveal volume; avoid living portrait close-crop that hides object support",
+      "garment_shaping": "if collar or upper drapery appears, render it as cast bronze mass continuous with the bust—not cloth physics, satin fashion, or separately textured fabric layered on metal",
+      "artistic_stylization": "contemporary bronze portrait-bust grammar: continuous copper-alloy objecthood, deliberate termination, credible mount, intentional finished surface—forbid living metallic skin, chrome fashion metal, marble-tint swaps, and excavated corrosion theater"
+    },
+    "historical": {
+      "strictness": "historically_informed",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "contemporary museum or quiet gallery presentation of a newly finished bronze bust",
+      "intentional_hybrids": []
+    },
+    "art": {
+      "method": "bronze_sculpture",
+      "artifact_form": "bust",
+      "artifact_state": "newly_created",
+      "variant": "contemporary portrait bust in a 4:5 field with intentional warm dark-brown finished copper-alloy surface, deliberate chest/shoulder termination, and credible pedestal or mount; newly created workshop finish rather than excavated or aged archaeological condition"
+    },
+    "requested_elements": [
+      "one original cast bronze portrait bust as the principal sculptural object",
+      "deliberately modeled facial planes and coherent sculptural volume",
+      "quiet expression and controlled silhouette",
+      "hair as cast or chased metal masses continuous with the bronze head",
+      "continuous copper-alloy material across face, hair, neck, shoulders, and any drapery",
+      "intentional warm dark-brown finished bronze surface with restrained specular highlights and subtle recess toning",
+      "deliberate bust termination at chest or shoulders",
+      "credible pedestal or mount with stable contact",
+      "quiet object-led 4:5 museum presentation",
+      "no living metallic skin, chrome fashion metal, orange plastic, uniform green corrosion, marble recolor, logos, readable text, watermarks, QR codes, or invented branding"
+    ],
+    "director": {
+      "moment": "a newly finished bronze portrait bust at rest under quiet museum light",
+      "action": "the bust remains still on its mount; no living motion, breath, or fashion posing",
+      "gaze": "quiet sculpted gaze constructed from metal facial planes—not a living camera-stare beauty editorial",
+      "body_weight": "sculptural mass settles through head, neck, and shoulders into the deliberate bust termination and mount; the pedestal bears the object with a soft contact shadow",
+      "hand_logic": "no free hands; composition ends at the bust truncation—do not invent detached limbs below the termination",
+      "fabric_response": "any collar or drapery is cast bronze volume continuous with the same metal as flesh and hair—not living cloth drape or fashion textile sheen",
+      "prop_interaction": "bust and mount/plinth only; no handheld props, no second narrative objects",
+      "foreground": "mount or pedestal front edge with soft contact shadow establishing object support",
+      "midground": "the bronze bust as one coherent copper-alloy object with readable facial planes, hair masses, and shoulder termination",
+      "background": "restrained contemporary gallery wall or quiet warm-neutral negative space; no didactic labels, no deep museum-room product spectacle",
+      "camera": "eye-level refined three-quarter object-led 4:5 frame showing head, neck, shoulder termination, and mount contact; keep essential bust geometry complete; avoid living portrait close-crop and avoid distant catalog product shot",
+      "light_source": "soft directional museum key from one side revealing facial plane transitions, cast volume, and controlled specular highlights on raised metal, with gentle fill that preserves recess toning—no beauty softbox wrap, no chrome rim stacks, no theatrical multi-source glamour",
+      "material_response": "intentional warm dark-brown finished bronze with restrained copper-alloy metallic reflection: specular high points on raised planes, subtle darker toning in recesses, fine surface texture where appropriate, continuous metal across all visible forms; forbid orange plastic, mirror chrome, gold-decorative glare, stone-like diffuse shading, living skin inside metal, and dominant excavated green corrosion",
+      "micro_story": "stillness made permanent—human presence held as quiet cast-metal objecthood"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "4:5",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}
