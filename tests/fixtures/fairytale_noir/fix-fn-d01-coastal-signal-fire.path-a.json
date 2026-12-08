@@ -1,0 +1,79 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "fix-fn-d01-coastal-signal-fire",
+  "recipe_version": "0.1.0",
+  "title": "FIX-FN-D01 Coastal Signal-Fire Threshold (dev fixture)",
+  "description": "Development-only Path A fixture for aipf-fairytale-noir pilot. Unfamiliar environment brief: coastal signal fire at a stone sea-gate without CR-019 garden motifs. Not a production creative recipe.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "fix-fn-d01-coastal-signal-fire",
+    "request": "Create an original cinematic environmental photograph whose principal mechanism is selective invitation at a wet basalt sea-gate: one low signal fire on the shore illuminates a narrow stone passage while cool coastal night light leaves the open water and cliff path psychologically unresolved. No human protagonist. Do not use rose gardens, antique lanterns, hedge mazes, or palace architecture. Mysterious restrained unease—not horror spectacle, not crushed blacks, not logos or text.",
+    "route": "new_generation",
+    "locks": {
+      "environment_is_principal_subject": true,
+      "no_human_protagonist": true,
+      "no_rose_garden_or_hedge_maze_motifs": true,
+      "no_antique_lantern_motif": true,
+      "signal_fire_is_dominant_warm_practical": true,
+      "fairytale_noir_author_descriptive_only_no_stylepack": true,
+      "no_era_pack": true,
+      "no_art_method": true,
+      "mysterious_not_horrific": true,
+      "no_logo_or_brand_text": true,
+      "development_fixture_only": true
+    },
+    "references": [],
+    "identity": {"mode": "identity_unlocked", "locked_features": []},
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "no human body; do not invent a figure",
+      "pose_change": "none; environmental stillness",
+      "camera_presentation": "eye-level 16:9 coastal approach to the sea-gate",
+      "garment_shaping": "none",
+      "artistic_stylization": "cinematic photographic realism with Fairytale Noir author-descriptive mood"
+    },
+    "historical": {
+      "strictness": "fantasy_hybrid",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "nocturnal coastal threshold invitation",
+      "intentional_hybrids": [
+        "invented cinematic Fairytale Noir coastal threshold presented as fiction, not a named historical harbor reconstruction"
+      ]
+    },
+    "art": {"method": null, "artifact_form": null, "artifact_state": null, "variant": null},
+    "requested_elements": [
+      "16:9 environment-led coastal night still",
+      "wet basalt sea-gate as midground threshold",
+      "one low signal fire as dominant warm practical",
+      "cool unresolved water and path beyond",
+      "material differentiation among wet stone, flame, spray, and dark water"
+    ],
+    "director": {
+      "moment": "a held pause at the firelit sea-gate before the dark water path continues",
+      "action": "still environment; flame movement only",
+      "gaze": "no portrait gaze; attention drawn to the firelit passage",
+      "body_weight": "pictorial weight on sea-gate and fire",
+      "hand_logic": "no hands",
+      "fabric_response": "none as wardrobe; optional wind-pulled foam and wet stone sheen only",
+      "prop_interaction": "fire as fixed practical; no lantern field",
+      "foreground": "wet rock and partial concealment",
+      "midground": "basalt sea-gate with signal fire",
+      "background": "unresolved coastal darkness and water",
+      "camera": "eye-level cinematic 16:9 approach",
+      "light_source": "cool coastal night field plus one warm signal-fire practical with believable falloff",
+      "material_response": "wet basalt, flame, spray, dark water with readable shadow detail",
+      "micro_story": "enchantment under uncertainty at a shore threshold without garden grammar"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "16:9",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {"enable_validated": false, "include": [], "exclude": []}
+  },
+  "variables": {}
+}

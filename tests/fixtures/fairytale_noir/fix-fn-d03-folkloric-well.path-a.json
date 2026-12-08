@@ -1,0 +1,79 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "fix-fn-d03-folkloric-well",
+  "recipe_version": "0.1.0",
+  "title": "FIX-FN-D03 Folkloric Well Spiral (dev fixture)",
+  "description": "Development-only Path A fixture for aipf-fairytale-noir pilot. Under-tested FN-02 direction: mossed well mouth with rope into unlit water and distant village lamps. Not a production creative recipe.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "fix-fn-d03-folkloric-well",
+    "request": "Create an original cinematic environmental photograph whose principal mechanism is folkloric ordeal at a mossed well mouth: a rope descends into unlit water while distant village lamps remain small, incomplete points of warmth in the night. No human protagonist at the well rim. Avoid rose-garden labyrinth grammar and palace Gothic spectacle. Mysterious rustic unease—not jump-scare horror, not crushed total black, not logos or text.",
+    "route": "new_generation",
+    "locks": {
+      "environment_is_principal_subject": true,
+      "no_human_protagonist": true,
+      "well_mouth_is_principal_focal_region": true,
+      "fn02_folkloric_exploratory_direction": true,
+      "no_rose_garden_labyrinth_grammar": true,
+      "fairytale_noir_author_descriptive_only_no_stylepack": true,
+      "no_era_pack": true,
+      "no_art_method": true,
+      "mysterious_not_horrific": true,
+      "no_logo_or_brand_text": true,
+      "development_fixture_only": true
+    },
+    "references": [],
+    "identity": {"mode": "identity_unlocked", "locked_features": []},
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "no human body at the well",
+      "pose_change": "none",
+      "camera_presentation": "eye-level or slightly elevated 4:5 approach to the well mouth",
+      "garment_shaping": "none",
+      "artistic_stylization": "cinematic photographic realism with exploratory Folkloric Fairytale Noir mood"
+    },
+    "historical": {
+      "strictness": "fantasy_hybrid",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "nocturnal folkloric well ordeal",
+      "intentional_hybrids": [
+        "invented folkloric Fairytale Noir village-edge well as fiction, not ethnographic reconstruction"
+      ]
+    },
+    "art": {"method": null, "artifact_form": null, "artifact_state": null, "variant": null},
+    "requested_elements": [
+      "mossed stone well mouth as principal focal region",
+      "rope descending into unlit water",
+      "distant small village lamp points",
+      "dappled limited practicals; readable shadow detail",
+      "forest-edge or village-edge night environment"
+    ],
+    "director": {
+      "moment": "the pause before descent—rope into withheld water",
+      "action": "still environment; implied prior human absence",
+      "gaze": "attention into the well mouth",
+      "body_weight": "well mouth and rope",
+      "hand_logic": "no hands on the rope",
+      "fabric_response": "optional rope fiber texture only",
+      "prop_interaction": "rope and well; lamps distant only",
+      "foreground": "moss, stone lip, partial vegetation concealment",
+      "midground": "well mouth and descending rope",
+      "background": "dark trees or village edge with tiny lamps",
+      "camera": "4:5 environmental framing with well hierarchy",
+      "light_source": "cool night field with distant warm lamp points and minimal local spill at the well rim",
+      "material_response": "damp moss, stone, rope fiber, black water surface",
+      "micro_story": "rustic myth unease—an ordeal path into withheld depth"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "4:5",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {"enable_validated": false, "include": [], "exclude": []}
+  },
+  "variables": {}
+}

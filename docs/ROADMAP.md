@@ -46,9 +46,9 @@ Candidate focus: deeper ArtMethodPack and EraPack libraries, ArtifactPack expans
 
 Candidate focus: richer public gallery, filtering and discovery, golden cases, case audits, transformation comparisons, reusable sample input/output pairs, and capability-oriented discovery (by medium, era, mechanism, and eventually skill). Gallery count alone is not a primary product metric.
 
-### V3.7 - Accessible Creative Skills (candidate; not implemented)
+### V3.7 - Accessible Creative Skills (pilot in progress)
 
-Candidate focus: natural-language creative skills that orchestrate existing AIPF capabilities without requiring users to author every internal field. Format, runtime, and first pilot remain subject to owner architecture decision after CCSE assessment. Do not treat this heading as shipped functionality.
+First hybrid pilot source package: [`skills/aipf-fairytale-noir/`](../skills/aipf-fairytale-noir/) (Fairytale Noir `0.1.0`). Supports Path A (local `aipf` compile) and Path B (portable skill-authored prompts). Not a StylePack; not wheel-packaged in this pilot; Agent Skills discovery depends on client install/symlink. Broader multi-skill platform and comparative image evaluation remain separately authorized.
 
 ### V4.0 - Mature Agentic Visual Director
 
