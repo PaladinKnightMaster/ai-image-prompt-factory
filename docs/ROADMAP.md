@@ -26,16 +26,30 @@ Worktree creative recipe instances (PR-CR-001 onward) live under `recipes/` and 
 
 **Implementation merged — empirical validation next.** The canonical [V3.4 architecture](V3.4_ARCHITECTURE_FREEZE.md) is complete and frozen; the four-family implementation is merged into `main` through PR #6. EXP-019 remains planned and unexecuted, so empirical validation and V3.4 release are pending. V3.3 remains the stable released baseline.
 
+## Active strategic program (owner-approved direction)
+
+### AIPF-CCSE — Creative Capability & Skill Evolution
+
+**Status:** Strategy adopted under `AIPF-CREATIVE-CAPABILITY-AND-SKILL-STRATEGY-01`. Controlling document: [AIPF Creative Capability & Skill Strategy](AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md).
+
+Owner-approved objective: evolve AIPF beyond validating existing capabilities and producing individually successful creative recipes toward a research-driven, reusable, accessible creative image intelligence system. Ordinary sequential CR gallery production is **temporarily suspended**. CR-026 remains deferred and not initiated. **No capability implementation is authorized by strategy adoption alone.**
+
+Subsequent pack, engine, skill, gallery, and evaluation work requires separate owner authorization informed by the private strategic assessment evidence.
+
 ## Planned
 
 ### V3.5 - Visual Knowledge Expansion
 
-Candidate focus: deeper ArtMethodPack and EraPack libraries, ArtifactPack expansion, evidence-backed compatibility knowledge, and stronger coverage of sculpture, ceramics, painting, print, paper, textile, and architectural/cave/tomb art.
+Candidate focus: deeper ArtMethodPack and EraPack libraries, ArtifactPack expansion, evidence-backed compatibility knowledge, and stronger coverage of sculpture, ceramics, painting, print, paper, textile, and architectural/cave/tomb art. Priorities should now be evidence-driven from creative research consolidation (see CCSE strategy), not pack-count expansion alone.
 
 ### V3.6 - Gallery & Discovery Experience
 
-Candidate focus: richer public gallery, filtering and discovery, golden cases, case audits, transformation comparisons, and reusable sample input/output pairs.
+Candidate focus: richer public gallery, filtering and discovery, golden cases, case audits, transformation comparisons, reusable sample input/output pairs, and capability-oriented discovery (by medium, era, mechanism, and eventually skill). Gallery count alone is not a primary product metric.
+
+### V3.7 - Accessible Creative Skills (candidate; not implemented)
+
+Candidate focus: natural-language creative skills that orchestrate existing AIPF capabilities without requiring users to author every internal field. Format, runtime, and first pilot remain subject to owner architecture decision after CCSE assessment. Do not treat this heading as shipped functionality.
 
 ### V4.0 - Mature Agentic Visual Director
 
-High-level target: a coherent, evidence-aware visual director that composes transformation, historical/art knowledge, empirical evaluation, and reusable case discovery. Scope and release criteria require later decisions.
+High-level target: a coherent, evidence-aware visual director that composes transformation, historical/art knowledge, empirical evaluation, reusable case discovery, and accessible skills. Scope and release criteria require later decisions.
