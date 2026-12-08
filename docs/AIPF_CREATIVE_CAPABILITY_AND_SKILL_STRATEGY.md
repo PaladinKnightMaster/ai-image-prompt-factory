@@ -103,7 +103,7 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 
 | Category | Meaning | Examples |
 |---|---|---|
-| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 path; EraPacks; ArtMethods; TransformationPacks; PromptRecipe; CLI; provenance tooling; root `SKILL.md`; Fairytale Noir creative skill source package `skills/aipf-fairytale-noir/` (pilot `0.1.0`, Path A/B) |
+| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 path; EraPacks; ArtMethods; TransformationPacks; PromptRecipe; CLI; provenance tooling; root `SKILL.md`; Fairytale Noir creative skill source package `skills/aipf-fairytale-noir/` (pilot `0.1.1`, Path A/B; positive-constraint/lighting authoring guidance) |
 | **Owner-approved strategic objectives** | Direction accepted; broader work not yet complete | Reusable creative intelligence; accessible skills; evidence-driven enhancement; capability-oriented gallery |
 | **Proposed architecture** | Research recommendation partially instantiated | Coordinated hybrid: skill layer + focused pack/engine improvements (FN skill is first skill-layer instance; packs/engine unchanged) |
 | **Research hypotheses** | Testable claims needing evidence | StylePack vs skill-orchestrated knowledge; comparative advantage vs direct prompting |
@@ -133,7 +133,8 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 - [Creative recipe library](CREATIVE_RECIPE_LIBRARY.md) — recipe engineering docs (not strategic direction).
 - [Agent operating contract](../AGENTS.md) — agent entry point; references this strategy as active development priority.
 - [Runtime skill contract](../SKILL.md) — general AIPF compiler orchestration skill.
-- [Fairytale Noir creative skill](../skills/aipf-fairytale-noir/README.md) — first CCSE hybrid creative-skill pilot (`0.1.0`).
+- [Fairytale Noir creative skill](../skills/aipf-fairytale-noir/README.md) — first CCSE hybrid creative-skill pilot (`0.1.1`).
+- [Positive constraints and lighting topology](../references/authoring/positive_constraints_and_lighting.md) — authoring-layer CCI guidance (not a new engine subsystem).
 
 ---
 

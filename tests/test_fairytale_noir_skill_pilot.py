@@ -1,4 +1,4 @@
-"""Offline tests for skills/aipf-fairytale-noir pilot 0.1.0."""
+"""Offline tests for skills/aipf-fairytale-noir pilot 0.1.1."""
 
 from __future__ import annotations
 
@@ -54,13 +54,17 @@ def test_skill_package_structure_and_metadata():
         "intent-to-capability.md",
         "authoring-and-cqa.md",
         "examples-index.md",
+        "positive-constraints-and-lighting.md",
     ]
     for name in refs:
         assert (SKILL_DIR / "references" / name).is_file(), name
     readme = (SKILL_DIR / "README.md").read_text(encoding="utf-8")
+    skill_text = skill_md.read_text(encoding="utf-8")
     assert "Path A" in readme and "Path B" in readme
-    assert "SKILL_AUTHORED_PROMPT" in skill_md.read_text(encoding="utf-8")
-    assert "AIPF_COMPILED_PROMPT" in skill_md.read_text(encoding="utf-8")
+    assert "SKILL_AUTHORED_PROMPT" in skill_text
+    assert "AIPF_COMPILED_PROMPT" in skill_text
+    assert 'pilot_version: "0.1.1"' in skill_text
+    assert "positive-constraints-and-lighting.md" in skill_text
 
 
 def test_skill_has_no_private_path_dependency():
