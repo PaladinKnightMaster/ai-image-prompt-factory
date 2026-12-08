@@ -4,6 +4,8 @@ AI Image Prompt Factory is an agentic image-prompt engineering, transformation, 
 
 Before substantial work, read [current state](docs/PROJECT_STATE.md), [capability roadmap](docs/ROADMAP.md), [decision index](docs/DECISIONS.md), and [session handoff](docs/SESSION_HANDOFF.md). Inspect the relevant code, evidence, and Git history before making claims. The runtime contract remains in [SKILL.md](SKILL.md); module authoring guidance remains in [docs/CONTRIBUTING_MODULES.md](docs/CONTRIBUTING_MODULES.md).
 
+**Active development priority (strategy):** Owner-approved [Creative Capability & Skill Strategy](docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) (AIPF-CCSE). Prefer converting creative research into reusable capabilities, knowledge, and accessible skills over indefinite sequential CR gallery production. Ordinary CR expansion is suspended pending owner next-stage authorization. Do not implement packs, skills, engine changes, or gallery publication from strategy text alone — require explicit implementation authorization. Do not treat proposed skills or future architecture as already implemented.
+
 ## Branch and evidence discipline
 
 - `main` is stable and releasable. Use scoped branches for substantial work. Never force-push `main` or silently rewrite history.
