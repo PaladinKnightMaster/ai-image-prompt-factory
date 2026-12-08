@@ -987,6 +987,61 @@ python -m pytest -q tests/test_creative_recipe_library.py
 
 None in `1.0.0` — single baseline 4:5 object-led bronze bust framing only.
 
+## Locate and validate CR-025
+
+| Field | Value |
+| --- | --- |
+| Path | `recipes/cr-025-the-illuminated-silence/1.0.0.json` |
+| `recipe_id` | `cr-025-the-illuminated-silence` |
+| `recipe_version` | `1.0.0` |
+| `recipe_schema_version` | `1.1` |
+| Route | `new_generation` |
+| Status | Production recipe registered (local commit); owner visual acceptance complete; not gallery-admitted |
+
+Original historically informed Northern French / Parisian Gothic illuminated
+parchment folio (The Illuminated Silence):
+[CR_025_THE_ILLUMINATED_SILENCE.md](CR_025_THE_ILLUMINATED_SILENCE.md).
+Uses `new_generation` + ArtMethod `manuscript_miniature` v1.0.0 + form
+`book_page` + state `newly_created` under legacy ArtMethod emission (compiler
+`3.2.0`); empty EraPacks with Gothic guidance in request / director / variant;
+body `artistic_stylization`; identity `identity_unlocked`; no TransformationPack;
+no reference images; no StylePack; no APCC; vertical 2:3 folio framing.
+Philosophy: eternity held within the page. Aesthetic: narrative presence through
+pigment, gold and sacred miniature space. This is a successful candidate-specific
+creative application of an existing ArtMethod — not manuscript/pigment
+authentication, not a CR-001 transformation, and not proof of universal ArtMethod
+reliability. Execution provenance for registration is owner-attested with
+verified frozen-prompt content correspondence; exact historical provider
+submission is not independently verified. Filesystem SHA-256
+`90b19691b1b48c015fae3b13b0395d2431a49a48475eb75e256fb0f0e84d628f`;
+canonical SHA-256 `eccab9ad8f67bded78e3bc14f6ddd0c883f8ac4a289783c34abe0f0bc3c5827b`.
+Frozen historical generation prompt SHA-256
+`94a69f2fe0322ce79352706ab58e1d7514a848c093118429de09705138754787` (6306 UTF-8
+bytes; compiler `3.2.0`). Authoritative accepted image remains in private custody
+and is not part of this Git tree. Private gallery promotion remains separately
+authorized. Prospective presentation: `frame--contain` (exact 2:3; avoid 4:5 cover
+crop).
+
+```bash
+aipf recipe validate recipes/cr-025-the-illuminated-silence/1.0.0.json
+aipf recipe compile recipes/cr-025-the-illuminated-silence/1.0.0.json --json
+python -m pytest -q tests/test_creative_recipe_library.py
+```
+
+### What is static in CR-025
+
+- Original illuminated-folio request and locks (manuscript page objecthood; pigment/gold hierarchy; contemplative miniature; no readable text / no simulated writing)
+- Route `new_generation` (no TransformationPack; no references; no StylePack; no APCC)
+- ArtMethod `manuscript_miniature`; form `book_page`; state `newly_created`; legacy emission
+- Historical strictness `historically_informed` with empty EraPacks
+- Identity `identity_unlocked`; body `artistic_stylization`
+- Aspect fixed at `2:3`; empty `variables` (single embedded baseline)
+- Explicit non-claims: no manuscript authentication, no CR-001 reuse, no gallery admission via this registration, no resolution of empty-EraPack / text-hierarchy residuals, no independently instrumented historical submission proof, no universal pack-effectiveness claim from one candidate
+
+### Supported variations (CR-025)
+
+None in `1.0.0` — single baseline 2:3 vertical illuminated folio framing only.
+
 
 ## Packaging note
 

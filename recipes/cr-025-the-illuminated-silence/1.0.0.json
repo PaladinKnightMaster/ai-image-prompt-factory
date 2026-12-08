@@ -1,0 +1,101 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "cr-025-the-illuminated-silence",
+  "recipe_version": "1.0.0",
+  "title": "CR-025 The Illuminated Silence",
+  "description": "Original historically informed Northern French / Parisian Gothic illuminated parchment folio as the principal image: one contemplative miniature on a newly created book page with opaque tempera-like pigment, burnished leaf-gold, and readable physical page hierarchy. Uses new_generation + ArtMethod manuscript_miniature@1.0.0 + artifact form book_page + newly_created. Empty EraPack; historical direction authored into request/director because compiler 3.2.0 emits historical/hybrids sections only when packs are present. No TransformationPack, no references, no StylePack, no APCC. Aspect 2:3 portrait (width:height). Illumination-focused folio without readable text or simulated writing. Private creative candidate only; not production-registered; generation not requested in this delivery.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "cr-025-the-illuminated-silence",
+    "request": "Create an original historically informed Northern French / Parisian Gothic illuminated manuscript folio from the late 13th to early 14th century as a physical parchment book-page object filling a vertical 2:3 portrait composition (width:height 2:3, taller than wide). Philosophy: eternity held within the page. Aesthetic principle: narrative presence through pigment, gold and sacred miniature space. The principal artistic mechanism is human narrative presence communicated through miniature pictorial space, opaque painted pigment, reflective leaf-gold, and physical parchment page organization. The folio itself must remain a recognizable artistic object with clearly bounded page edges and margins—not a free digital medieval illustration, not a photorealistic living portrait placed inside a decorative border, and not a modern poster. Inside a dominant miniature field, depict one restrained contemplative scene with a fictional painted adult figure treated entirely in historically appropriate Gothic miniature pictorial language: fine contours, controlled stylized proportions, opaque tempera-like local color, and quiet unsmiling presence. Surrounding ornament and framing must support the miniature without becoming decorative wallpaper. Use burnished gold leaf that reads as applied metallic leaf, visibly differentiated from painted pigment—never flat yellow paint, neon glow, digital bloom, or chrome glare. Keep the support as newly finished parchment with warm cream tone and subtle material irregularity, without dramatic aging theater. This is an original invented illumination-focused folio, not a reconstruction of a named historical manuscript, saint identification, workshop attribution, or authenticated religious narrative. Page hierarchy means miniature field, margins, and controlled ornament—not a written text column. Absolutely no readable text, no written text blocks, no simulated Latin, no invented scripture, no pseudo-calligraphy, no meaningless letter-like writing, no logos, no watermarks, no QR codes, and no invented branding. Optional faint non-letter ruling only if it remains clearly non-alphabetic and subordinate.",
+    "route": "new_generation",
+    "locks": {
+      "adult_subject": true,
+      "primary_subject": "original historically informed Gothic illuminated parchment folio with one contemplative miniature",
+      "manuscript_folio_objecthood_mandatory": true,
+      "portrait_2x3_vertical_folio": true,
+      "northern_french_parisian_gothic_late_13th_early_14th": true,
+      "empty_erapack_historical_direction_authored": true,
+      "illumination_focused_no_readable_or_simulated_writing": true,
+      "newly_created_not_excavated_distress": true,
+      "fictional_painted_figure_not_photoreal_living_subject": true,
+      "not_named_manuscript_reconstruction": true,
+      "no_reference_images": true,
+      "no_transformation_route": true,
+      "no_stylepack": true,
+      "no_logo_or_brand_text": true,
+      "no_generation_in_this_delivery": true
+    },
+    "references": [],
+    "identity": {
+      "mode": "identity_unlocked",
+      "locked_features": []
+    },
+    "body_transformation": {
+      "mode": "artistic_stylization",
+      "anatomy_change": "translate any human presence into historically appropriate Gothic miniature painted anatomy with fine contours and stylized proportions; no photographic skin pores, no living cosmetic realism, no cinematic body rendering",
+      "pose_change": "quiet contemplative stillness inside the miniature field; no fashion posing, no photographic candid gesture, no action spectacle",
+      "camera_presentation": "object-led vertical 2:3 portrait framing that keeps physical page edges, margins, and miniature hierarchy readable; prefer near-frontal folio presentation with at most slight oblique tilt; do not crop away essential page boundaries merely to enlarge the miniature",
+      "garment_shaping": "if costume appears, render it as opaque painted Gothic miniature garment planes continuous with the tempera pictorial system—not living cloth physics, satin fashion photography, or modern dress construction",
+      "artistic_stylization": "Northern French / Parisian Gothic book-painting grammar on parchment: miniature narrative space, tempera-like pigment, burnished leaf-gold, controlled ornament—forbid photoreal living portraiture, fantasy digital concept art, and culture-flattened generic medieval mashups"
+    },
+    "historical": {
+      "strictness": "historically_informed",
+      "packs": [],
+      "subperiod": "late 13th–early 14th century Northern French / Parisian Gothic book-painting conventions as creative guidance; not a dated reconstruction of a specific year, workshop, or surviving codex",
+      "region": "Northern France / Parisian Gothic illumination vocabulary as creative inspiration without claiming a named manuscript attribution",
+      "role": null,
+      "occasion": "original illumination-focused parchment folio presented as historically informed book painting",
+      "intentional_hybrids": [
+        "original invented folio presented as historically informed Northern French Gothic illumination, not as documentary reconstruction of a named manuscript",
+        "illumination-focused page without readable text or simulated writing is an intentional artistic boundary for this concept, not a claim that historical manuscripts generally lacked text"
+      ]
+    },
+    "art": {
+      "method": "manuscript_miniature",
+      "artifact_form": "book_page",
+      "artifact_state": "newly_created",
+      "variant": "vertical 2:3 portrait parchment folio with a dominant contemplative Northern French Gothic miniature, opaque tempera-like pigment, burnished leaf-gold accents or grounds, controlled supporting ornament, newly created finish, and no readable or simulated writing"
+    },
+    "requested_elements": [
+      "one physical illuminated parchment folio as the principal artistic object in a vertical 2:3 portrait field",
+      "clearly readable page edges and margins establishing manuscript objecthood",
+      "one dominant contemplative miniature pictorial field",
+      "one fictional adult figure rendered entirely in Gothic miniature painting language",
+      "opaque tempera-like pigment with fine contour definition",
+      "burnished gold leaf with metallic reflectance distinct from paint",
+      "controlled supporting ornament and framing that does not overwhelm the miniature",
+      "newly created parchment character without excavated distress theater",
+      "Northern French / Parisian Gothic late 13th–early 14th-century pictorial vocabulary",
+      "no readable text, simulated writing, photoreal living portrait, flat yellow gold, neon glow, logos, watermarks, QR codes, or invented branding"
+    ],
+    "director": {
+      "moment": "a newly finished historically informed illuminated parchment folio at rest, holding one quiet contemplative miniature",
+      "action": "the painted miniature figure remains still within the pictorial field; the folio itself is presented as a stable physical page object with no living motion outside the painting",
+      "gaze": "quiet painted contemplative gaze constructed from miniature facial planes—not a photographic camera-stare beauty editorial",
+      "body_weight": "pictorial weight belongs to the miniature figure and sacred miniature space nested inside the parchment page hierarchy; margins and ornament remain supportive",
+      "hand_logic": "if hands appear, keep them simple painted miniature forms with historically coherent gesture; no photographic nails, pores, or living-hand realism",
+      "fabric_response": "any garment is opaque painted pigment and contour within the miniature—not living textile drape, satin fashion sheen, or embroidered-photo overlay",
+      "prop_interaction": "folio, miniature field, and controlled ornament only; no visually dominant external props, modern furniture, or museum-label apparatus",
+      "foreground": "lower parchment margin and page edge establishing physical folio boundaries",
+      "midground": "the contemplative miniature as the principal pictorial program, with fine contours, opaque local color, and leaf-gold accents",
+      "background": "restrained quiet void or soft neutral surround that keeps the folio object readable; no deep room spectacle and no competing decorative wallpaper field",
+      "camera": "near-frontal object-led vertical 2:3 portrait frame showing complete essential page edges, margins, miniature field, and supporting ornament; slight oblique tilt allowed only if page geometry remains unambiguous; forbid landscape framing, square poster crop, and miniature-only crop that erases folio objecthood",
+      "light_source": "soft directional museum-like key that distinguishes burnished gold-leaf reflectance from comparatively opaque painted pigment while revealing parchment support character—no beauty softbox wrap, no neon bloom, no cinematic multi-source glamour, no god-rays",
+      "material_response": "newly created parchment with warm cream tone and subtle irregularity; opaque tempera-like painted surfaces; burnished metallic leaf-gold distinct from yellow paint; fine miniature contours; forbid fantasy digital painting pasted on texture, flat yellow gold, chrome glare, photographic skin, heavy artificial aging, stains, tears, and worm-damage theater",
+      "micro_story": "eternity held within the page—narrative presence through pigment, gold, and sacred miniature space"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "2:3",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {
+      "enable_validated": false,
+      "include": [],
+      "exclude": []
+    }
+  },
+  "variables": {}
+}
