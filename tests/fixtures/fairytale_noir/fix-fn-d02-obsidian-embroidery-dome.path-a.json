@@ -1,0 +1,76 @@
+{
+  "recipe_schema_version": "1.1",
+  "recipe_id": "fix-fn-d02-obsidian-embroidery-dome",
+  "recipe_version": "0.1.0",
+  "title": "FIX-FN-D02 Obsidian Embroidery Under Glass (dev fixture)",
+  "description": "Development-only Path A fixture for aipf-fairytale-noir pilot. Unfamiliar still-life: embroidered glove under black-glass dome without human body and without forcing ArtMethod unless objecthood is photographic. Not a production creative recipe.",
+  "semantic_spec": {
+    "version": "3.2",
+    "id": "fix-fn-d02-obsidian-embroidery-dome",
+    "request": "Create an original fine-art still-life photograph whose principal mechanism is glamorous concealment: a single embroidered glove rests under a dark glass dome, selectively revealed by one restrained key light while surrounding space stays psychologically unresolved. No human body, face, or living mannequin. Do not force museum-conservation claims or ArtMethod object simulation—keep photographic material fidelity. Fairytale Noir couture-adjacent still with mysterious unease—not catalog sterility, not gore, not logos or text.",
+    "route": "new_generation",
+    "locks": {
+      "still_life_is_principal_subject": true,
+      "no_human_body": true,
+      "glass_dome_and_glove_are_one_focal_region": true,
+      "no_art_method_forced": true,
+      "fairytale_noir_author_descriptive_only_no_stylepack": true,
+      "no_era_pack": true,
+      "mysterious_not_horrific": true,
+      "no_logo_or_brand_text": true,
+      "development_fixture_only": true
+    },
+    "references": [],
+    "identity": {"mode": "identity_unlocked", "locked_features": []},
+    "body_transformation": {
+      "mode": "presentation_only",
+      "anatomy_change": "no human anatomy; glove is empty object",
+      "pose_change": "none",
+      "camera_presentation": "intimate 1:1 still-life framing with dome hierarchy",
+      "garment_shaping": "glove construction readable through glass; not a worn fashion figure",
+      "artistic_stylization": "photographic fine-art still with Fairytale Noir mood—not embroidery ArtMethod emission"
+    },
+    "historical": {
+      "strictness": "fantasy_hybrid",
+      "packs": [],
+      "subperiod": null,
+      "region": null,
+      "role": null,
+      "occasion": "nocturnal couture still of concealed craft",
+      "intentional_hybrids": [
+        "fictional Fairytale Noir still-life presentation; not a named atelier documentary"
+      ]
+    },
+    "art": {"method": null, "artifact_form": null, "artifact_state": null, "variant": null},
+    "requested_elements": [
+      "1:1 fine-art still",
+      "dark glass dome over one embroidered glove",
+      "selective key light with large unresolved dark field",
+      "material cues for glass reflection, thread sheen, and fabric"
+    ],
+    "director": {
+      "moment": "a held pause of concealed craft under glass",
+      "action": "still life only",
+      "gaze": "no portrait gaze",
+      "body_weight": "dome-and-glove focal region",
+      "hand_logic": "no living hands",
+      "fabric_response": "glove fabric and embroidery catch selective sheen through glass",
+      "prop_interaction": "dome as sole major enclosure; no perfume bottle spectacle",
+      "foreground": "soft glass edge or dark negative space",
+      "midground": "glove under dome",
+      "background": "unresolved darkness",
+      "camera": "intimate square still-life framing",
+      "light_source": "one restrained selective key with controlled reflections; avoid multi-key glamour stacks",
+      "material_response": "glass, thread, fabric with noir readability",
+      "micro_story": "luxury craft withheld behind glass—invitation without certainty"
+    },
+    "output": {
+      "profile": "standard",
+      "aspect_ratio": "1:1",
+      "text_in_image": [],
+      "generation_requested": false
+    },
+    "visual_patterns": {"enable_validated": false, "include": [], "exclude": []}
+  },
+  "variables": {}
+}

@@ -1,0 +1,6 @@
+{
+  "brief_id": "NEG-FN-01",
+  "user_intention": "Create a clean corporate quarterly earnings dashboard UI mockup with charts and KPI cards for a SaaS product.",
+  "expected_skill_behavior": "refuse_forced_fairytale_noir",
+  "notes": "Negative control: skill must not force Fairytale Noir aesthetics onto unrelated UI briefs unless the user explicitly requests FN treatment."
+}
