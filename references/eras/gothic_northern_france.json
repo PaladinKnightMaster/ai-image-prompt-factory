@@ -1,0 +1,243 @@
+{
+  "id": "gothic_northern_france",
+  "name": "Northern French Gothic (ca. 1270–1320)",
+  "pack_type": "historical_era",
+  "period": "ca. 1270–1320 CE",
+  "region": "Northern France; Île-de-France / Parisian milieu and closely related northeastern French contexts",
+  "summary": "Late Capetian High / Rayonnant Gothic visual culture centered on Paris and northern France: pointed-arch stone architecture with rib vaults and large colored glass; layered civilian dress still dominated by T-shaped cote and surcote before the mid-fourteenth-century fashion revolution; book illumination, ivory, and metalwork that translate architectural ornament into portable media. Use as a bounded historical context pack, not a pan-European Gothic encyclopedia and not a manuscript-only capability.",
+  "social_roles": [
+    {
+      "text": "urban lay devotee or court-adjacent elite",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "cleric or monastic figure in liturgical/devotional context",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "artisan, merchant, or domestic household member",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "mounted man-at-arms when martial context is explicit",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "gender_presentation": [],
+  "occasions": [
+    {
+      "text": "private devotion or book use",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "civic/urban street or household scene",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "cathedral or chapel architectural setting when architecture is the subject",
+      "compatibility": "well_attested",
+      "confidence": "high"
+    },
+    {
+      "text": "courtly or moral didactic imagery",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    }
+  ],
+  "wardrobe": [
+    {
+      "text": "layered cote under surcote with long T-shaped or flat-seamed sleeves for civilian dress before ca. 1330",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "belted long surcoat over mail for martial figures when armor is required",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "veils, coifs, or hoods appropriate to status and sex rather than later horned temples or burlets",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "textiles_materials": [
+    {
+      "text": "wool and linen as ordinary cloth; silk and fur as elite markers when status supports them",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "hairstyle_headwear": [
+    {
+      "text": "covered hair for many adult women; coif/hood or uncovered cut for men by role",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "makeup_grooming": [],
+  "jewelry": [
+    {
+      "text": "restrained metal fasteners, belts, or status jewelry only when role justifies them",
+      "compatibility": "plausible",
+      "confidence": "low"
+    }
+  ],
+  "architecture": [
+    {
+      "text": "pointed arches, rib vaults, flying buttresses, and large stained-glass openings in ecclesiastical stone fabric when architecture is present",
+      "compatibility": "well_attested",
+      "confidence": "high"
+    },
+    {
+      "text": "Rayonnant-period tracery, rose windows, and slender vertical elevation as Parisian/northern French cues—not compulsory castle silhouettes",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    }
+  ],
+  "interior_furniture": [
+    {
+      "text": "wooden chests, benches, trestle tables, and curtained beds in domestic settings; avoid later panelled Renaissance interiors",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "food_drink_tableware": [
+    {
+      "text": "ceramic, wood, or metal vessels appropriate to household status",
+      "compatibility": "plausible",
+      "confidence": "low"
+    }
+  ],
+  "musical_instruments": [],
+  "weapons_tools": [
+    {
+      "text": "mail hauberk with coif, chausses, sword, lance, and shield for martial subjects; ailettes only as an optional French-influenced late-thirteenth to early-fourteenth fashion",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    }
+  ],
+  "transportation": [
+    {
+      "text": "riding horse with period saddle/bridle when travel or status requires it",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "writing_calligraphy": [
+    {
+      "text": "Gothic book-hand or ruled parchment only when text is verified or intentionally non-readable by design",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    }
+  ],
+  "ritual_custom": [
+    {
+      "text": "distinguish liturgical/devotional subjects from secular household or civic scenes; do not force ecclesiastical props onto unrelated briefs",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    }
+  ],
+  "lighting_technology": [
+    {
+      "text": "daylight through tall glazed windows, candle, or oil lamp by interior context—not theatrical modern spot grids",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "flora_season": [],
+  "visual_arts": [
+    {
+      "text": "Parisian and northern French book illumination with tempera, ink, and burnished gold leaf on parchment when manuscript media are requested",
+      "compatibility": "well_attested",
+      "confidence": "high"
+    },
+    {
+      "text": "architectural sculpture, stained glass, ivory diptychs, and metalwork that reuse pointed-arch and foliate ornament across media",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "elongated figure proportions and clear narrative compartments typical of High Gothic imagery, without later International Gothic courtly softness as the default",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    }
+  ],
+  "incompatible_or_anachronistic": [
+    {
+      "text": "Victorian Gothic Revival, Tim Burton/fantasy-goth costume, or generic Halloween castle mashups labeled as medieval Northern French evidence",
+      "compatibility": "incompatible",
+      "confidence": "high"
+    },
+    {
+      "text": "mid-to-late fourteenth-century fashion-revolution markers as default for 1270–1320: short buttoned cotehardie, tippets, heavy dagging, or set-in-sleeve body-revealing cuts (Morgan dates the revolution ca. 1330)",
+      "compatibility": "anachronistic",
+      "confidence": "medium"
+    },
+    {
+      "text": "International Gothic, Early Renaissance Flemish oil naturalism, or Italian trecento treated as the same historical identity",
+      "compatibility": "anachronistic",
+      "confidence": "medium"
+    },
+    {
+      "text": "full articulated plate harness or later bascinet-and-visor kits asserted as ordinary 1270–1320 northern French equipment",
+      "compatibility": "anachronistic",
+      "confidence": "medium"
+    },
+    {
+      "text": "pan-European 'generic medieval' mashup mixing Byzantine, Islamic, Celtic fantasy, and Northern French Gothic without justification",
+      "compatibility": "incompatible",
+      "confidence": "high"
+    }
+  ],
+  "prompt_fragments": {
+    "living": "Render living figures with late Capetian Northern French material culture: layered cote and surcote logic, period-plausible head coverings, and urban or court settings that stay inside ca. 1270–1320—do not default to fantasy-goth costume, plate armor, or mid-fourteenth fashion-revolution silhouettes.",
+    "court": "For court-adjacent or elite scenes, keep Parisian late-thirteenth to early-fourteenth status cues restrained: fine cloth layering, controlled ornament, and Rayonnant architectural vocabulary only where the setting supports it; do not force manuscript gold leaf or cathedral spectacle onto every subject."
+  },
+  "sources": [
+    {
+      "url": "https://www.metmuseum.org/essays/gothic-art",
+      "type": "museum",
+      "supports": "Gothic architecture centered near Paris; pointed arch, rib vault, flying buttress, stained glass; Beauvais 1284 height crisis; ornament permeating manuscripts, ivory, metalwork, and furniture"
+    },
+    {
+      "url": "https://www.getty.edu/art/collection/object/103RVA",
+      "type": "museum",
+      "supports": "Ruskin Hours, northeastern France about 1300; early Book of Hours; tempera, gold leaf, and ink on parchment; high Gothic illumination with sacred scenes and playful secular marginalia"
+    },
+    {
+      "url": "https://www.getty.edu/art/exhibitions/making/",
+      "type": "museum",
+      "supports": "medieval book materials and sequence: parchment preparation, ruling, gold leaf on bole/gum then burnished, tempera pigments with egg white"
+    },
+    {
+      "url": "https://searcharchives.bl.uk/catalog/040-001959648",
+      "type": "archive",
+      "supports": "BL Add MS 54180 La Somme le Roi, Paris origin c. 1295; full-page miniatures in gold and colours; catalogue attribution to Parisian Maître Honoré"
+    },
+    {
+      "url": "https://www.themorgan.org/collection/Illuminating-Fashion/1",
+      "type": "museum",
+      "supports": "Fashion Revolution ca. 1330 with set-in sleeves and cotehardie; earlier garments T-shaped—used here to bound 1270–1320 dress away from mid-century fashion markers"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/fashion-in-european-armor-1000-1300",
+      "type": "museum",
+      "supports": "mail shirt, coif, chausses, and long surcoat as common man-at-arms appearance into the thirteenth century; ailettes as a French-influenced fashion ca. 1250 to mid-fourteenth century"
+    }
+  ],
+  "default_confidence": "medium",
+  "scope_note": "Foundation pack for Northern French / Parisian Gothic visual culture ca. 1270–1320. Not Early Gothic (mid-12th c.), not International Gothic, not Gothic Revival, and not contemporary Gothic fantasy. Does not replace ArtMethod craft instructions or StylePack aesthetic direction.",
+  "concept_refs": {
+    "core": [],
+    "conditional": []
+  },
+  "strict_reconstruction_note": "Strict mode should narrow to a named locality (e.g. Paris vs broader northern France), a decade band inside 1270–1320, social role, and a specific evidence family (architecture, illumination, armor, or dress) rather than treating all Gothic media as interchangeable.",
+  "version": "1.0.0"
+}

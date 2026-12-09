@@ -51,7 +51,11 @@
     {
       "id": "roman_imperial",
       "path": "references/eras/roman_imperial.json"
+    },
+    {
+      "id": "gothic_northern_france",
+      "path": "references/eras/gothic_northern_france.json"
     }
   ],
-  "note": "wuxia/xianxia are overlays; dunhuang is a site/tradition, not a dynasty."
+  "note": "wuxia/xianxia are overlays; dunhuang is a site/tradition, not a dynasty. gothic_northern_france is a bounded Northern French / Parisian High Gothic historical era (ca. 1270–1320), not pan-European Gothic."
 }
