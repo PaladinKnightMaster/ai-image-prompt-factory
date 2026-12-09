@@ -167,8 +167,8 @@ def test_inventory_matches_canonical_bytes():
     errors = verify_canonical()
     assert errors == []
     inv = load_inventory()
-    assert inv["file_count"] == len(inv["files"]) == 108
-    assert inv["total_bytes"] == 470377
+    assert inv["file_count"] == len(inv["files"]) == 109
+    assert inv["total_bytes"] == 476347
     assert any(row["path"] == "data/schemas/style_pack.schema.json" for row in inv["files"])
     assert any(row["path"] == "references/styles/registry.json" for row in inv["files"])
     assert any(
@@ -177,6 +177,11 @@ def test_inventory_matches_canonical_bytes():
     assert any(
         row["path"] == "references/eras/gothic_northern_france.json" for row in inv["files"]
     )
+    assert any(
+        row["path"] == "references/wardrobe/heian_court_garment_layering.json"
+        for row in inv["files"]
+    )
+    assert any(row["path"] == "references/eras/heian.json" for row in inv["files"])
     assert any(row["path"] == "data/schemas/prompt_recipe.schema.json" for row in inv["files"])
     assert any(row["path"] == "data/schemas/prompt_recipe_v1_1.schema.json" for row in inv["files"])
     assert any(row["path"] == "data/schemas/esr_review.schema.json" for row in inv["files"])

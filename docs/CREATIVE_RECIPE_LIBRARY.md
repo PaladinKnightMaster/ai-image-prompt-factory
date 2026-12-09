@@ -65,6 +65,11 @@ curated taxonomies without PromptRecipe/compiler loaders. PR-CR-001 does not add
 runtime loaders or pack families. Authors may read them for vocabulary; the
 compiler resolves only the embedded `semantic_spec`.
 
+Heian nested-garment authoring: see
+[`references/wardrobe/heian_court_garment_layering.json`](../references/wardrobe/heian_court_garment_layering.json)
+and the wardrobe index [`references/wardrobe/README.md`](../references/wardrobe/README.md).
+These complement native EraPack `heian@1.0.0`; they are not automatic runtime emission.
+
 ## Why PromptPack / StylePack / templates are absent
 
 PromptRecipe deliberately excludes PromptCollection / PromptPack / marketplace

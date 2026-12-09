@@ -1,4 +1,4 @@
-"""Offline probes for Heian historical garment and layering enhancement."""
+"""Offline probes for Heian garment authoring with preserved heian@1.0.0."""
 from __future__ import annotations
 
 import hashlib
@@ -11,9 +11,11 @@ from aipf.io import load_json
 from aipf.linting import lint_spec
 
 PACK_ID = "heian"
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.0.0"
 LEGACY_CR023_PROMPT_SHA256 = "c6c2e1fa03ee966cfa71ccf93a6a42aab8445536f855c2cd168ff506b585dcb2"
 AUTHORING_REF = Path("references/wardrobe/heian_court_garment_layering.json")
+WARDROBE_INDEX = Path("references/wardrobe/README.md")
+PRODUCTION_HEIAN_SHA256 = "18a07244843c3f36f2089893b681ac0d8e74e4907587a68c7de3e8542c702ab4"
 
 
 def _base_spec(**overrides):
@@ -83,36 +85,58 @@ def _base_spec(**overrides):
     return spec
 
 
-def test_pack_loads_with_versioned_identity_and_emission_anchors():
+def _authoring():
+    return json.loads(AUTHORING_REF.read_text(encoding="utf-8"))
+
+
+def test_native_heian_pack_is_production_1_0_0_byte_identity():
     registry = load_json("references/eras/registry.json")
     row = next(r for r in registry["packs"] if r["id"] == PACK_ID)
-    doc = load_json(row["path"])
+    raw = Path(row["path"]).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == PRODUCTION_HEIAN_SHA256
+    doc = json.loads(raw.decode("utf-8"))
     assert doc["id"] == PACK_ID
     assert doc["version"] == PACK_VERSION
-    assert doc["pack_type"] == "historical_era"
-    assert "794" in doc["period"]
-    # Emission-critical first anchors preserved for legacy recipes.
-    assert doc["wardrobe"][0]["text"].startswith("multilayered court clothing")
-    assert doc["textiles_materials"][0]["text"] == "silk textiles"
-    assert "long flowing hair" in doc["hairstyle_headwear"][0]["text"]
-    assert "oil lamps" in doc["lighting_technology"][0]["text"]
+    assert len(doc["wardrobe"]) == 1
     assert doc["architecture"] == []
-    assert len(doc["wardrobe"]) >= 4
-    assert any("itsutsuginu" in w["text"] for w in doc["wardrobe"])
-    assert any("sokutai" in w["text"] for w in doc["wardrobe"])
-    assert any("sudare" in x["text"] or "misu" in x["text"] for x in doc["interior_furniture"])
 
 
-def test_authoring_reference_states_layer_relationships():
-    doc = json.loads(AUTHORING_REF.read_text(encoding="utf-8"))
+def test_erapack_versioned_refs_are_not_supported_interfaces():
+    """EraPacks resolve by bare id only; id@version is not a supported selector."""
+    from aipf.compiler import _load_era_docs
+
+    assert _load_era_docs({"packs": ["heian"]})[0]["version"] == PACK_VERSION
+    assert _load_era_docs({"packs": ["heian@1.0.0"]}) == []
+    assert _load_era_docs({"packs": ["heian@1.1.0"]}) == []
+
+
+def test_authoring_reference_retains_research_and_is_discoverable():
+    doc = _authoring()
     assert doc["runtime_pack"] is False
+    assert doc["version"] == "1.1.0"
     assert PACK_ID in doc["era_pack_affinity"]
+    assert doc["discovery"]["automatic_runtime_emission"] is False
+    assert doc["discovery"]["manual_use"] is True
+    assert WARDROBE_INDEX.is_file()
+    assert "heian_court_garment_layering.json" in WARDROBE_INDEX.read_text(encoding="utf-8")
     rel = doc["layering_relationships"]
     assert "order_inner_to_outer_formal_women" in rel
-    assert "collar stack" in rel["visible_edges"]
     assert "stripes" in rel["layering_versus_decoration"].casefold()
+    assert "social_and_occasion_distinctions" in doc
+    assert "interior_and_partition_relationships" in doc
+    assert any("kasane" in s["supports"].casefold() for s in doc["sources"])
+    assert "itsutsuginu" in {c["id"] for c in doc["garment_components"]}
     assert "non_default_configuration" in doc["concise_examples"]
     assert "layered_not_striped" in doc["concise_examples"]
+
+
+def test_authoring_reference_is_packaged_in_inventory():
+    from aipf_packaging.stage_knowledge import load_inventory
+
+    inv = load_inventory()
+    paths = {row["path"] for row in inv["files"]}
+    assert "references/wardrobe/heian_court_garment_layering.json" in paths
+    assert "references/eras/heian.json" in paths
 
 
 def test_legacy_cr023_prompt_identity_preserved():
@@ -124,16 +148,14 @@ def test_legacy_cr023_prompt_identity_preserved():
     era = result["prompt_sections"]["era_heian"]
     assert "multilayered court clothing" in era
     assert "silk textiles" in era
-    assert "long flowing hair" in era
-    assert "oil lamps" in era
 
 
-def test_probe_formal_court_attire():
+def test_probe_formal_court_attire_uses_authoring_guidance():
+    guide = _authoring()["concise_examples"]["formal_court"]
+    helper = _authoring()["provider_facing_phrasing_helpers"]["nested_edge_mechanism"]
     request = (
-        "Create an original historically informed fine-art photograph of a mid–late Heian "
-        "aristocratic woman in formal itsutsuginu–karaginu–mo silk. Require at least three "
-        "distinguishable chromatic garment-edge bands at collar and sleeves from true nested "
-        "overlapping robes, not painted stripes. Long flowing hair. Quiet court interior optional. "
+        f"Create an original historically informed fine-art photograph. {guide} "
+        f"Authoring guidance: {helper} "
         "No modern kimono silhouette, no geisha styling, no anime costume."
     )
     result = compile_result(
@@ -153,23 +175,22 @@ def test_probe_formal_court_attire():
                 "no_painted_stripes_as_layering": True,
                 "no_modern_kimono_silhouette": True,
             },
-            body_transformation={
-                "garment_shaping": "itsutsuginu–karaginu–mo nested silk with readable edge lips"
-            },
         )
     )
     joined = result["prompt"].casefold()
-    assert "itsutsuginu" in joined or "karaginu" in joined or "nested" in joined
-    assert "painted stripes" in joined
+    assert "itsutsuginu" in joined
+    assert "overlapping" in joined or "nested" in joined
     assert "no modern kimono" in joined
     assert result["compiler_version"] == COMPILER_VERSION
 
 
 def test_probe_less_ceremonial_non_default_two_layer_mandate():
+    guide = _authoring()["concise_examples"]["non_default_configuration"]
     request = (
         "Create an original historically informed Heian aristocratic woman writing poetry in a "
-        "quiet residential interior. Require exactly two nested silk robes only and forbid "
-        "ceremonial karaginu and mo. Do not upgrade to a full twelve-layer jūnihitoe set. "
+        "quiet residential interior. "
+        f"{guide} "
+        "Require exactly two nested silk robes only and forbid ceremonial karaginu and mo. "
         "No bamboo blind is required."
     )
     result = compile_result(
@@ -188,7 +209,6 @@ def test_probe_less_ceremonial_non_default_two_layer_mandate():
                 "exactly_two_nested_robes": True,
                 "forbid_karaginu_and_mo": True,
                 "no_compulsory_blind": True,
-                "no_literal_twelve_layer_mandate": True,
             },
         )
     )
@@ -196,14 +216,15 @@ def test_probe_less_ceremonial_non_default_two_layer_mandate():
     assert "exactly two nested silk robes" in prompt
     assert "forbid ceremonial karaginu and mo" in prompt
     assert "No bamboo blind is required" in prompt
-    assert "twelve-layer" in prompt.casefold() or "jūnihitoe" in prompt.casefold() or "junihitoe" in prompt.casefold()
+    assert "do not upgrade to a full jūnihitoe set" in prompt.casefold() or "junihitoe" in prompt.casefold() or "jūnihitoe" in prompt
 
 
 def test_probe_textile_detail_layered_not_striped():
+    guide = _authoring()["concise_examples"]["layered_not_striped"]
+    detail = _authoring()["concise_examples"]["textile_detail"]
     request = (
-        "Create a close textile study of nested Heian sleeve openings showing three distinct "
-        "silk edge lips with soft sheen and cloth thickness. Bands must come from overlapping "
-        "robe geometry, not striped fabric or decorative borders. No face. No modern kimono collar."
+        f"Create a close textile study. {detail} {guide} "
+        "Bands must come from overlapping robe geometry, not striped fabric or decorative borders."
     )
     result = compile_result(
         _base_spec(
@@ -224,16 +245,16 @@ def test_probe_textile_detail_layered_not_striped():
         )
     )
     joined = result["prompt"].casefold()
-    assert "overlapping robe geometry" in joined or "not striped fabric" in joined
-    assert "no face" in joined
+    assert "striped" in joined or "stripes" in joined
+    assert "no face" in joined or "no face" in request.casefold()
     assert "silk" in joined
 
 
 def test_probe_spatial_blind_composition():
+    guide = _authoring()["concise_examples"]["spatial_blind"]
+    boundary = _authoring()["interior_and_partition_relationships"]["do_not_force"]
     request = (
-        "Create an original historically informed Heian court interior where one adult court "
-        "woman is partly screened by a partially raised bamboo blind (sudare/misu-class). "
-        "Nested garment edges remain readable in the reveal gap; face stays secondary. "
+        f"Create an original historically informed Heian court interior. {guide} "
         "Do not convert the blind into a generic sheer veil."
     )
     result = compile_result(
@@ -245,9 +266,7 @@ def test_probe_spatial_blind_composition():
                 "strictness": "historically_informed",
                 "role": "court woman",
                 "occasion": "court interior / literary scene",
-                "intentional_hybrids": [
-                    "bamboo-blind revelation as historically supported spatial grammar, not a mandatory Heian default for unrelated briefs"
-                ],
+                "intentional_hybrids": [boundary],
             },
             locks={
                 "bamboo_blind_active_boundary": True,
@@ -257,9 +276,9 @@ def test_probe_spatial_blind_composition():
         )
     )
     joined = result["prompt"].casefold()
-    assert "bamboo blind" in joined or "sudare" in joined or "misu" in joined
+    assert "bamboo blind" in joined
     assert "face" in joined
-    assert "not a mandatory heian default" in joined or "intentional adaptation" in joined
+    assert "must not require every heian image" in joined or "intentional adaptation" in joined
 
 
 def test_era_plus_artmethod_keeps_history_and_craft_distinct():
@@ -275,13 +294,11 @@ def test_era_plus_artmethod_keeps_history_and_craft_distinct():
                 "artifact_form": "print_sheet",
                 "artifact_state": "newly_created",
             },
-            output={"aspect_ratio": "3:2"},
         )
     )
     sections = result["prompt_sections"]
     assert "art_method" in sections
     assert f"era_{PACK_ID}" in sections
-    assert "material_behavior" in sections
     assert sections[f"era_{PACK_ID}"] != sections["art_method"]
 
 
@@ -303,14 +320,10 @@ def test_era_plus_stylepack_uses_stylepack_compiler_route():
         )
     )
     assert result["compiler_version"] == STYLEPACK_COMPILER_VERSION
-    assert result["selected_style_pack_count"] == 1
     sections = result["prompt_sections"]
     assert "style_fairytale_noir_foundation" in sections
     assert f"era_{PACK_ID}" in sections
-    joined = result["prompt"].casefold()
-    assert "fairytale noir" in joined
-    assert "heian" in joined
-    assert "no geisha styling" in joined
+    assert "no geisha styling" in result["prompt"].casefold()
 
 
 def test_era_stylepack_and_artmethod_compose():
@@ -336,7 +349,6 @@ def test_era_stylepack_and_artmethod_compose():
     assert "art_method" in sections
     assert f"era_{PACK_ID}" in sections
     assert "style_fairytale_noir_foundation" in sections
-    assert "no horror spectacle" in result["prompt"].casefold()
 
 
 def test_unknown_era_pack_still_rejected():

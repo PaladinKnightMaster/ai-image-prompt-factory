@@ -13,6 +13,7 @@ recursive-include references/artifacts *.json
 recursive-include references/transformations *.json
 recursive-include references/styles *.json
 recursive-include references/lexicon *.json
+recursive-include references/wardrobe *.json
 include evidence/registry.json
 include evidence/conflicts/registry.json
 include evidence/sources/registry.json

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 108,
-  "total_bytes": 470377,
+  "file_count": 109,
+  "total_bytes": 476347,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -440,14 +440,19 @@
       "size": 4962
     },
     {
+      "path": "references/eras/gothic_northern_france.json",
+      "sha256": "234c1bc9275307107a7be334de525f301e60720cda24506fabdac4e47201f856",
+      "size": 10647
+    },
+    {
       "path": "references/eras/han.json",
       "sha256": "13ff4ac68a19fef42a44f0e943554899587c1e7c23034e259d803adfaa9ff2b8",
       "size": 5716
     },
     {
       "path": "references/eras/heian.json",
-      "sha256": "b91daad57258530824277b220727d67cf26dae07b89f34a40b693d2ba961c13f",
-      "size": 11612
+      "sha256": "18a07244843c3f36f2089893b681ac0d8e74e4907587a68c7de3e8542c702ab4",
+      "size": 3748
     },
     {
       "path": "references/eras/hellenistic_greek.json",
@@ -473,11 +478,6 @@
       "path": "references/eras/roman_imperial.json",
       "sha256": "38bbe6370c95900bec99aaad42cdf7fe3b479a18c336038db82c84b94a84ed35",
       "size": 4965
-    },
-    {
-      "path": "references/eras/gothic_northern_france.json",
-      "sha256": "234c1bc9275307107a7be334de525f301e60720cda24506fabdac4e47201f856",
-      "size": 10647
     },
     {
       "path": "references/eras/song.json",
@@ -538,6 +538,11 @@
       "path": "references/transformations/registry.json",
       "sha256": "7d43c95ab2b03e24d6d2bd85a66fadf4caad4940d6746fce4f57a31a88e70fe5",
       "size": 516
+    },
+    {
+      "path": "references/wardrobe/heian_court_garment_layering.json",
+      "sha256": "16f358efcefd090e3556f9c98275d1b37c58d1c6592155ac77320a7cf8e6669f",
+      "size": 13834
     },
     {
       "path": "visual-patterns/registry.json",
