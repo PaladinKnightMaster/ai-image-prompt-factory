@@ -68,12 +68,14 @@ def test_art_methods_have_required_behavior():
 
 def test_era_packs_and_overlay_types():
     registry=load('references/eras/registry.json')
-    assert len(registry['packs'])==13
+    assert len(registry['packs'])==14
     packs={r['id']:load(r['path']) for r in registry['packs']}
     assert packs['wuxia']['pack_type']=='genre_overlay'
     assert packs['xianxia']['pack_type']=='fantasy_overlay'
     assert packs['dunhuang']['pack_type']=='site_tradition'
     assert packs['ming']['pack_type']=='historical_era'
+    assert packs['gothic_northern_france']['pack_type']=='historical_era'
+    assert packs['gothic_northern_france']['version']=='1.0.0'
 
 
 def test_native_stylepacks_registered():

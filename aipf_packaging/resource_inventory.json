@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 107,
-  "total_bytes": 451621,
+  "file_count": 108,
+  "total_bytes": 462513,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -466,13 +466,18 @@
     },
     {
       "path": "references/eras/registry.json",
-      "sha256": "de33afeff9b91a1f8eb5d9629c4634dad8e2084f29809f642e02ce422da1bd6d",
-      "size": 1163
+      "sha256": "2bf9ab92a1636b42a0d2906e30766175a833c373ecc58520b13cbb475389d20d",
+      "size": 1408
     },
     {
       "path": "references/eras/roman_imperial.json",
       "sha256": "38bbe6370c95900bec99aaad42cdf7fe3b479a18c336038db82c84b94a84ed35",
       "size": 4965
+    },
+    {
+      "path": "references/eras/gothic_northern_france.json",
+      "sha256": "234c1bc9275307107a7be334de525f301e60720cda24506fabdac4e47201f856",
+      "size": 10647
     },
     {
       "path": "references/eras/song.json",

@@ -373,6 +373,15 @@ ERA_CASES = {
         "anchor_tokens": ["hellenistic"],
         "fragment_tokens": ["torque", "movement"],
     },
+    "gothic_northern_france": {
+        "type": "historical_era",
+        "route": "historical_portrait",
+        "packs": ["gothic_northern_france"],
+        "request": "Northern French Gothic living portrait, late thirteenth to early fourteenth century.",
+        "expect_name": "Northern French Gothic",
+        "anchor_tokens": ["northern french gothic", "cote"],
+        "fragment_tokens": ["living", "surcote"],
+    },
     "roman_imperial": {
         "type": "historical_era",
         "route": "artifact_transform",
@@ -498,7 +507,7 @@ def test_isv01_art_method_registry_matches_twelve_expected_ids():
     assert len(ids) == 12
 
 
-def test_isv01_era_registry_matches_thirteen_expected_ids():
+def test_isv01_era_registry_matches_fourteen_expected_ids():
     rows = _era_registry()
     ids = [r["id"] for r in rows]
     expected = [
@@ -515,9 +524,10 @@ def test_isv01_era_registry_matches_thirteen_expected_ids():
         "classical_greek",
         "hellenistic_greek",
         "roman_imperial",
+        "gothic_northern_france",
     ]
     assert ids == expected
-    assert len(ids) == 13
+    assert len(ids) == 14
 
 
 @pytest.mark.parametrize("method_id", list(METHOD_CASES.keys()))
