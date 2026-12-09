@@ -168,7 +168,7 @@ def test_inventory_matches_canonical_bytes():
     assert errors == []
     inv = load_inventory()
     assert inv["file_count"] == len(inv["files"]) == 108
-    assert inv["total_bytes"] == 462513
+    assert inv["total_bytes"] == 470377
     assert any(row["path"] == "data/schemas/style_pack.schema.json" for row in inv["files"])
     assert any(row["path"] == "references/styles/registry.json" for row in inv["files"])
     assert any(

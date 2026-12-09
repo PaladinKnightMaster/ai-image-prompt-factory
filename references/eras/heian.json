@@ -4,7 +4,7 @@
   "pack_type": "historical_era",
   "period": "794–1185 CE",
   "region": "Japan; court context especially Heian-kyō (Kyoto)",
-  "summary": "Court culture is a major visual/literary anchor; later images often idealize Heian figures, so strict work must distinguish contemporary evidence from later retrospective convention.",
+  "summary": "Court culture is a major visual/literary anchor for the Heian period (794–1185). Elite dress and screened residential interiors are comparatively well documented in literature and later twelfth-century picture scrolls, while ordinary dress, exact layer counts, and named kasane charts are unevenly evidenced. Later Edo/modern court reconstructions and popular “twelve-layer” summaries are interpretive survivals, not automatic Heian-period proof. Use as a bounded historical context pack, not an encyclopedia of all Japanese costume.",
   "social_roles": [
     {
       "text": "court woman / poet",
@@ -15,9 +15,25 @@
       "text": "court noble",
       "compatibility": "well_attested",
       "confidence": "medium"
+    },
+    {
+      "text": "lady-in-waiting or attendant within an aristocratic household",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "non-court commoner only when the brief explicitly leaves elite ceremonial dress",
+      "compatibility": "plausible",
+      "confidence": "low"
     }
   ],
-  "gender_presentation": [],
+  "gender_presentation": [
+    {
+      "text": "elite women’s formal dress and men’s sokutai-class court dress are historically distinct systems; do not interchange their silhouettes by default",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    }
+  ],
   "occasions": [
     {
       "text": "court interior / literary scene",
@@ -28,11 +44,46 @@
       "text": "poetry or letter-writing",
       "compatibility": "well_attested",
       "confidence": "medium"
+    },
+    {
+      "text": "formal ceremonial court presence when karaginu/mo-class outer pieces are requested",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "quieter residential or informal aristocratic dress without full ceremonial outer set",
+      "compatibility": "plausible",
+      "confidence": "medium"
     }
   ],
   "wardrobe": [
     {
       "text": "multilayered court clothing with elaborate color/pattern relationships for elite women",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "itsutsuginu-class nested unlined silk robes for aristocratic women, with layer edges readable primarily at collar, sleeve openings, and hem rather than as painted stripes",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "formal itsutsuginu–karaginu–mo ensemble (popularly called jūnihitoe) for high ceremonial women’s dress; do not treat a literal twelve-layer count as mandatory for every Heian woman or occasion",
+      "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "hitoe/under-robe and hakama or hakama-class lower garments beneath women’s layered robes when construction is shown",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "less ceremonial aristocratic women’s dress may omit karaginu and mo while retaining fewer nested robe layers",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "men’s sokutai-class formal court dress (round-necked outer robe with trousers) when a male courtier is the subject—not women’s jūnihitoe layering",
       "compatibility": "well_attested",
       "confidence": "medium"
     }
@@ -41,6 +92,16 @@
     {
       "text": "silk textiles",
       "compatibility": "well_attested",
+      "confidence": "medium"
+    },
+    {
+      "text": "soft nested silk planes with credible cloth weight, thickness, and gravity-consistent folds; avoid plastic wetlook or couture bias-cut sheen",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "kasane no irome-inspired seasonal color relationships as historically informed guidance; do not present a named modern chart as authenticated Heian documentary fact",
+      "compatibility": "plausible",
       "confidence": "medium"
     }
   ],
@@ -65,6 +126,16 @@
       "text": "screened court interiors, mats and low writing/reading arrangements",
       "compatibility": "plausible",
       "confidence": "medium"
+    },
+    {
+      "text": "shinden-zukuri open residential grammar with moya/hisashi zones only when architecture is present—do not force a full palace set onto every Heian subject",
+      "compatibility": "plausible",
+      "confidence": "medium"
+    },
+    {
+      "text": "bamboo blinds (sudare/misu-class), curtains, and freestanding screens as optional partitions that can conceal and reveal figures; not a compulsory motif for all Heian images",
+      "compatibility": "well_attested",
+      "confidence": "medium"
     }
   ],
   "food_drink_tableware": [],
@@ -86,7 +157,13 @@
       "confidence": "medium"
     }
   ],
-  "flora_season": [],
+  "flora_season": [
+    {
+      "text": "seasonal plant or color cues may support kasane-inspired combinations when the brief asks for them; do not invent a mandatory botanical catalogue",
+      "compatibility": "plausible",
+      "confidence": "low"
+    }
+  ],
   "visual_arts": [
     {
       "text": "yamato-e / narrative handscroll context becomes important but varies within/after period",
@@ -104,20 +181,70 @@
       "text": "modern kimono silhouette as direct Heian reconstruction",
       "compatibility": "anachronistic",
       "confidence": "medium"
+    },
+    {
+      "text": "conspicuous modern obi styling, geisha/maiko iconography, or anime/fantasy Asia costume labeled as Heian court evidence",
+      "compatibility": "incompatible",
+      "confidence": "high"
+    },
+    {
+      "text": "treating painted stripes, decorative borders, or piled unrelated fabric as a substitute for true nested robe-edge layering when layering is required",
+      "compatibility": "incompatible",
+      "confidence": "medium"
+    },
+    {
+      "text": "forcing a literal twelve-layer configuration, authenticated named kasane chart, or woman-behind-blind composition onto every Heian brief",
+      "compatibility": "anachronistic",
+      "confidence": "medium"
     }
   ],
   "prompt_fragments": {
-    "court": "Favor layered textile rhythm, long hair, screened interior space and quiet literary action; do not flatten Heian court dress into a modern kimono costume."
+    "court": "Favor nested silk robe logic with readable collar/sleeve/hem edge bands from true overlapping layers, long hair for court women when shown, and optional screened interior partitions; do not flatten Heian court dress into a modern kimono costume, geisha styling, or striped fabric substitutes for layering.",
+    "living": "Keep living Heian figures inside period-plausible aristocratic material culture: nested silk construction where garments matter, screened residential cues only when the setting supports them, and clear separation from Edo/modern kimono or fantasy costume defaults."
   },
   "sources": [
     {
       "url": "https://www.metmuseum.org/art/collection/search/46509",
       "type": "museum",
-      "supports": "long flowing hair and multilayered clothing as Heian court-woman conventions"
+      "supports": "long flowing hair and multilayered clothing as Heian court-woman conventions in later pictorial tradition"
+    },
+    {
+      "url": "https://www.kyohaku.go.jp/old/eng/theme/floor1_4/past/tex_20160203.html",
+      "type": "museum",
+      "supports": "Kyoto National Museum summary that by the Heian period aristocrats developed native court dress, including men’s sokutai and women’s jūnihitoe / twelve-layered robe as court costume categories still used in later ritual contexts"
+    },
+    {
+      "url": "https://www.kyohaku.go.jp/old/eng/project/gosho_2017.html",
+      "type": "museum",
+      "supports": "Kyoto National Museum feature noting classical court culture established in Heian; surviving itsutsuginu–karaginu–mo example worn by Princess Setsuko of Chichibu is an early-modern/modern classical-revival survival, not a excavated Heian textile"
+    },
+    {
+      "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202010/202010_06_en.html",
+      "type": "publication",
+      "supports": "formal women’s set described as itsutsuginu–karaginu–mo / jūnihitoe; five colored itsutsuginu over hitoe with visibility at collar, sleeves, and hem; kasane no irome as seasonal layer-color practice; notes that earlier denser layering later standardized around five for the itsutsuginu set"
+    },
+    {
+      "url": "https://chnm.gmu.edu/wwh/p/222.html",
+      "type": "museum",
+      "supports": "Twelfth-century Genji monogatari emaki (Tokugawa Art Museum holdings discussed via curated teaching source): layered silk robes with hem/sleeve color reveal; open architecture with bamboo blinds screening interiors; Bamboo River II scene with women half-hidden behind green blinds"
+    },
+    {
+      "url": "https://www.metmuseum.org/exhibitions/listings/2019/tale-of-genji/exhibition-galleries",
+      "type": "museum",
+      "supports": "Met Tale of Genji galleries: shinden architecture with moya/hisashi; bamboo blinds (misu), portable curtains (kichō), and screens dividing space; mats on wooden floors"
+    },
+    {
+      "url": "https://scholarsbank.uoregon.edu/xmlui/handle/1794/24941",
+      "type": "academic",
+      "supports": "Academic study of Heian women’s interiors: sudare/misu blinds, shitomi shutters, and screens as mediating partitions for concealment and revelation in shinden-zukuri"
     }
   ],
   "default_confidence": "medium",
-  "scope_note": "Foundation pack: use as a bounded starting point, not an encyclopedia.",
-  "strict_reconstruction_note": "Strict mode should distinguish contemporary Heian evidence from later Edo/modern idealizations of Heian court women.",
-  "version": "1.0.0"
+  "scope_note": "Foundation pack for Heian-period Japanese visual culture with courtly dress and screened residential cues as major anchors. Broad period identity (794–1185) is preserved; richer garment and partition semantics are strongest for mid-to-late Heian aristocratic contexts and must not be projected onto all people, all occasions, or all centuries. Does not replace authoring-layer garment-relationship instructions or StylePack aesthetics.",
+  "concept_refs": {
+    "core": [],
+    "conditional": []
+  },
+  "strict_reconstruction_note": "Strict mode should distinguish contemporary Heian evidence (period literature; twelfth-century picture scrolls as near-period visualization) from later Edo/modern idealizations and ceremonial survivals; narrow social role, occasion (ceremonial vs informal), and sex-associated dress system rather than treating jūnihitoe or blinds as universal defaults.",
+  "version": "1.1.0"
 }

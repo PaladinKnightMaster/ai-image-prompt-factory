@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
   "file_count": 108,
-  "total_bytes": 462513,
+  "total_bytes": 470377,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -446,8 +446,8 @@
     },
     {
       "path": "references/eras/heian.json",
-      "sha256": "18a07244843c3f36f2089893b681ac0d8e74e4907587a68c7de3e8542c702ab4",
-      "size": 3748
+      "sha256": "b91daad57258530824277b220727d67cf26dae07b89f34a40b693d2ba961c13f",
+      "size": 11612
     },
     {
       "path": "references/eras/hellenistic_greek.json",
