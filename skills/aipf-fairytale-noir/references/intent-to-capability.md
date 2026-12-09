@@ -16,7 +16,7 @@ Use **actual installed identifiers only**. There is **no** Fairytale Noir StyleP
 | `output.aspect_ratio` | From composition | e.g. 16:9 env, 4:5 figure, 1:1 still |
 | `output.generation_requested` | `false` unless user asks generation | Pilot offline default false |
 | `visual_patterns.enable_validated` | `false` | Opt-in only with cause |
-| Director + request + locks | Skill-authored | Principal mechanism + hard avoids |
+| Director + request + locks | Skill-authored | Principal mechanism + hard avoids; preserve mandatory lighting cardinality in `request` / motivated-light director text without inventing new schema fields |
 
 ## Mapping examples
 

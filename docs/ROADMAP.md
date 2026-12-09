@@ -48,7 +48,9 @@ Candidate focus: richer public gallery, filtering and discovery, golden cases, c
 
 ### V3.7 - Accessible Creative Skills (pilot in progress)
 
-First hybrid pilot source package: [`skills/aipf-fairytale-noir/`](../skills/aipf-fairytale-noir/) (Fairytale Noir `0.1.0`). Supports Path A (local `aipf` compile) and Path B (portable skill-authored prompts). Not a StylePack; not wheel-packaged in this pilot; Agent Skills discovery depends on client install/symlink. Broader multi-skill platform and comparative image evaluation remain separately authorized.
+First hybrid pilot source package: [`skills/aipf-fairytale-noir/`](../skills/aipf-fairytale-noir/) (Fairytale Noir `0.1.1`). Supports Path A (local `aipf` compile) and Path B (portable skill-authored prompts). Includes authoring-layer **positive-constraint / lighting-topology** guidance shared with [`references/authoring/positive_constraints_and_lighting.md`](../references/authoring/positive_constraints_and_lighting.md). Not a StylePack; not wheel-packaged in this pilot; Agent Skills discovery depends on client install/symlink. Prompt-level clarity is not proven provider visual adherence—targeted visual validation remains separately authorized.
+
+**CCSE enhancement backlog (not all blocked on lighting):** Gothic historical knowledge; Heian historical/garment knowledge; state-aware material behavior; structured StylePack feasibility; relational visual semantics (e.g. selective reflection divergence); context-sensitive compiler emission; skill discovery/distribution.
 
 ### V4.0 - Mature Agentic Visual Director
 

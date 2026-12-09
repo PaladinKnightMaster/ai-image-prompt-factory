@@ -1,10 +1,10 @@
-# aipf-fairytale-noir (pilot 0.1.0)
+# aipf-fairytale-noir (pilot 0.1.1)
 
 Reusable Fairytale Noir creative skill for AI Image Prompt Factory (AIPF-CCSE).
 
 ## What it does
 
-Turns short natural-language creative intentions into coherent Fairytale Noir image prompts, with mode selection (FN-01..08 research labels), optional AIPF recipe compile (**Path A**), and portable skill-authored prompts (**Path B**).
+Turns short natural-language creative intentions into coherent Fairytale Noir image prompts, with mode selection (FN-01..08 research labels), **positive-constraint / lighting-topology authoring**, optional AIPF recipe compile (**Path A**), and portable skill-authored prompts (**Path B**).
 
 It is **not** an installed StylePack and **not** a historical art-movement claim.
 
@@ -13,8 +13,9 @@ It is **not** an installed StylePack and **not** a historical art-movement claim
 - Original `new_generation` creative applications
 - Path A: validate + compile via local `aipf` (compiler 3.2.0)
 - Path B: paste-ready prompts with honest `SKILL_AUTHORED_PROMPT` labeling
+- Preserve explicit mandatory visual requirements (e.g. singular active emitters) before atmospheric expansion
 
-**Out of scope:** image editing, reference transforms, new packs/engine changes, automatic ChatGPT Images skill discovery.
+**Out of scope:** image editing, reference transforms, new packs/engine changes, automatic ChatGPT Images skill discovery, claims of proven provider visual adherence from prompt edits alone.
 
 ## Install / discover
 
@@ -41,9 +42,13 @@ FN-05: black couture coat beside a dim mirror; restrained noir.
 Use Fairytale Noir FN-02 for a mossed well at night; give me an AIPF recipe and compile.
 ```
 
+```text
+Fairytale Noir hotel corridor: exactly one soft active light mid-hall; wall sconces visible but unlit; far end uncertain.
+```
+
 ## Relationship to root AIPF skill
 
-Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contract. This skill adds Fairytale Noir creative intelligence and should cooperate with—not replace—the root skill.
+Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contract and shares authoring guidance under `references/authoring/positive_constraints_and_lighting.md`. This skill adds Fairytale Noir creative intelligence (self-contained copy under `references/positive-constraints-and-lighting.md`) and should cooperate with—not replace—the root skill.
 
 ## Paths
 
@@ -52,4 +57,4 @@ Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contrac
 
 ## Version
 
-`0.1.0` pilot under AIPF-CCSE. See `docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md`.
+`0.1.1` pilot under AIPF-CCSE. See `docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md`.

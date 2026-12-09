@@ -20,7 +20,7 @@ Turn a short request into a **traceable visual production brief**, not a keyword
 7. **Compatibility Audit** — apply mode-sensitive evidence decisions and preserve uncertainty.
 8. **Temporal-Cultural Gate** — resolve anachronisms, cross-cultural leakage, and unsupported certainty.
 9. **Art/Craft Gate** — load one relevant art-method module and artifact form/state when applicable.
-10. **Director Gate** — resolve moment, action, gaze, body weight, hands, prop interaction, spatial layers, motivated light, material response, and micro-story.
+10. **Director Gate** — resolve moment, action, gaze, body weight, hands, prop interaction, spatial layers, motivated light, material response, and micro-story. When the user states mandatory positive constraints (cardinality, exclusivity, inactive fixtures, required dark/uncertain regions), load `references/authoring/positive_constraints_and_lighting.md` **before** expanding decorative lighting language. Distinguish exactly-one active emitter vs dominant-key-with-secondary-permitted vs multi-source; do not treat bounce/specular as automatic extra emitters; do not invent universal single-light locks.
 11. **Conflict Resolver** — follow `references/core/precedence.json`.
 12. **GPT Image 2 Compiler** — compile compact / standard / extended natural-language production brief.
 13. **Optional Generation / Editing** — only when explicitly requested/configured.
