@@ -1,5 +1,6 @@
 from __future__ import annotations
 from .io import load_json
+from .styles import list_style_packs, load_style_pack_document, parse_style_ref, style_registry
 
 
 def temporal_cultural_gate(spec: dict) -> list[dict]:
@@ -198,6 +199,125 @@ def art_method_emission_contract_gate(spec: dict) -> list[dict]:
                     "message": f"{mid} condition_overlays.{key} must be a non-empty string for state_aware_v1.",
                 }
             )
+    return findings
+
+
+def style_pack_gate(spec: dict) -> list[dict]:
+    """Validate optional native StylePack selection (cardinality 0..1)."""
+    findings: list[dict] = []
+    style = spec.get("style")
+    if style is None:
+        return findings
+    if not isinstance(style, dict):
+        return [{"level": "error", "code": "style_shape", "message": "style must be an object when present."}]
+    refs = style.get("packs", [])
+    if refs is None:
+        refs = []
+    if not isinstance(refs, list):
+        return [{"level": "error", "code": "style_packs_shape", "message": "style.packs must be an array."}]
+    if not refs:
+        return findings
+    if len(refs) > 1:
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_cardinality",
+                "message": "At most one StylePack may be selected in the first native StylePack implementation.",
+            }
+        )
+        return findings
+    if spec.get("version") != "3.6":
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_version",
+                "message": "Native StylePack selection requires semantic_spec.version 3.6.",
+            }
+        )
+    if spec.get("transformation"):
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_unsupported_route",
+                "message": "StylePack selection is not supported with TransformationPack compilation.",
+            }
+        )
+    if spec.get("attribute_contract"):
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_unsupported_route",
+                "message": "StylePack selection is not supported with attribute_contract (APCC) compilation.",
+            }
+        )
+    art = spec.get("art") or {}
+    if art.get("art_method_emission_contract") == "state_aware_v1":
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_unsupported_route",
+                "message": "StylePack selection is not supported with art_method_emission_contract=state_aware_v1 in the first implementation.",
+            }
+        )
+    route = spec.get("route")
+    if route not in {None, "new_generation"}:
+        # Explicit allowlist for first land; other routes fail closed.
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_unsupported_route",
+                "message": f"StylePack selection is not supported on route {route!r}; use new_generation.",
+            }
+        )
+
+    # Registry integrity (duplicates / malformed docs)
+    try:
+        list_style_packs()
+    except ValueError as exc:
+        findings.append({"level": "error", "code": "style_pack_registry", "message": str(exc)})
+        return findings
+
+    registry = {row["id"]: row for row in style_registry().get("packs", [])}
+    ref = refs[0]
+    try:
+        pid, want_version = parse_style_ref(ref)
+    except ValueError as exc:
+        findings.append({"level": "error", "code": "style_pack_ref", "message": str(exc)})
+        return findings
+    if pid not in registry:
+        findings.append(
+            {
+                "level": "error",
+                "code": "unknown_style_pack",
+                "message": f"Unknown StylePack: {pid}",
+            }
+        )
+        return findings
+    try:
+        doc = load_style_pack_document(registry[pid]["path"])
+    except ValueError as exc:
+        findings.append({"level": "error", "code": "style_pack_invalid", "message": str(exc)})
+        return findings
+    if want_version is not None and doc.get("version") != want_version:
+        findings.append(
+            {
+                "level": "error",
+                "code": "unknown_style_pack_version",
+                "message": (
+                    f"Unknown StylePack version for {pid}: requested {want_version}, "
+                    f"registered {doc.get('version')}"
+                ),
+            }
+        )
+    supported = (doc.get("compatibility") or {}).get("supported_routes") or ["new_generation"]
+    if route and route not in supported:
+        findings.append(
+            {
+                "level": "error",
+                "code": "style_pack_unsupported_route",
+                "message": f"StylePack {pid} does not support route {route!r}.",
+            }
+        )
     return findings
 
 

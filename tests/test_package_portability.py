@@ -167,8 +167,13 @@ def test_inventory_matches_canonical_bytes():
     errors = verify_canonical()
     assert errors == []
     inv = load_inventory()
-    assert inv["file_count"] == len(inv["files"]) == 104
-    assert inv["total_bytes"] == 444807
+    assert inv["file_count"] == len(inv["files"]) == 107
+    assert inv["total_bytes"] == 451621
+    assert any(row["path"] == "data/schemas/style_pack.schema.json" for row in inv["files"])
+    assert any(row["path"] == "references/styles/registry.json" for row in inv["files"])
+    assert any(
+        row["path"] == "references/styles/fairytale_noir_foundation.json" for row in inv["files"]
+    )
     assert any(row["path"] == "data/schemas/prompt_recipe.schema.json" for row in inv["files"])
     assert any(row["path"] == "data/schemas/prompt_recipe_v1_1.schema.json" for row in inv["files"])
     assert any(row["path"] == "data/schemas/esr_review.schema.json" for row in inv["files"])

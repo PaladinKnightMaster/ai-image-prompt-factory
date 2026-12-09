@@ -2,7 +2,7 @@ from __future__ import annotations
 import re
 from jsonschema import Draft202012Validator
 from .io import load_json
-from .gates import temporal_cultural_gate, art_craft_gate, transformation_art_gate, resolved_concept_plan
+from .gates import temporal_cultural_gate, art_craft_gate, style_pack_gate, transformation_art_gate, resolved_concept_plan
 from .transformations import transformation_findings
 from .evidence import select_evidence
 from .compatibility import audit_compatibility
@@ -22,6 +22,7 @@ def lint_spec(spec: dict) -> list[dict]:
     if out:
         return out
     out.extend(temporal_cultural_gate(spec))
+    out.extend(style_pack_gate(spec))
     out.extend(art_craft_gate(spec))
     out.extend(transformation_findings(spec))
     out.extend(transformation_art_gate(spec))
@@ -29,6 +30,8 @@ def lint_spec(spec: dict) -> list[dict]:
     if spec.get("transformation") and any(f["level"] == "error" for f in out):
         return out
     if spec.get("attribute_contract") and any(f["level"] == "error" for f in out):
+        return out
+    if (spec.get("style") or {}).get("packs") and any(f["level"] == "error" for f in out):
         return out
     text=spec.get("request","").casefold()
     if re.search(r"\b(8k|16k|32k)\b", text):

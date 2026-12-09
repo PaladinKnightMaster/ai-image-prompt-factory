@@ -9,6 +9,7 @@ from .gates import resolved_concept_plan
 from .lexical_realizer import realize_concepts
 from .lexicon import concepts
 from .attribute_contract import attribute_contract_prompt_clauses
+from .styles import resolve_style_packs
 
 COMPILER_VERSION='3.2.0'
 # Transformation path version: 3.4.1 adds evidence-compatible EraPack fragment
@@ -18,6 +19,8 @@ TRANSFORMATION_COMPILER_VERSION='3.4.1'
 APCC_COMPILER_VERSION='3.5.0'
 # CR-017 state-aware ArtMethod emission (explicit art_method_emission_contract).
 ARTMETHOD_STATE_AWARE_COMPILER_VERSION='3.6.0'
+# Native StylePack emission (explicit style.packs selection; request version 3.6).
+STYLEPACK_COMPILER_VERSION='3.7.0'
 
 
 def resolve_art_method_emission_contract(art: dict) -> str:
@@ -136,6 +139,24 @@ def compile_result(spec:dict,profile:str|None=None)->dict:
     if transformation:
         delta=transformation['representation_delta']
         sections.append(('transformation',f"Representation change ({transformation['source_representation']} → {transformation['target_representation']}): {delta['geometry']} {delta['depth']} {delta['surface_mapping']}"))
+
+    style_docs=[]
+    style_refs=(spec.get('style') or {}).get('packs') or []
+    if style_refs:
+        style_docs=resolve_style_packs(spec)
+        for doc in style_docs:
+            foundation=(doc.get('prompt_fragments') or {}).get('foundation')
+            if foundation:
+                sections.append((
+                    f"style_{doc['id']}",
+                    foundation if foundation.rstrip().endswith('.') else foundation.rstrip()+'.'
+                ))
+            excludes=[x for x in (doc.get('exclusions') or []) if isinstance(x,str) and x.strip()]
+            if excludes:
+                sections.append((
+                    f"style_avoid_{doc['id']}",
+                    'Style drift checks: avoid '+'; '.join(excludes[:4])+'.'
+                ))
 
     pack_docs=_load_era_docs(hist)
     if pack_docs:
@@ -260,12 +281,17 @@ def compile_result(spec:dict,profile:str|None=None)->dict:
         compiler_version = ARTMETHOD_STATE_AWARE_COMPILER_VERSION
     elif spec.get('attribute_contract'):
         compiler_version = APCC_COMPILER_VERSION
+    elif style_docs:
+        compiler_version = STYLEPACK_COMPILER_VERSION
     else:
         compiler_version = COMPILER_VERSION
     result={'prompt':prompt,'prompt_sections':{k:v for k,v in sections},'compiler_version':compiler_version,'pattern_trace':pattern_trace,'evidence_snapshot':snapshot,'compatibility_audit':audit,'evidence_explain':explain,'lint_findings':findings}
     if method_doc:
         result['art_method_emission_contract']=emission_contract
         result['selected_emission_contract_count']=emission_contracts_selected
+    if style_docs:
+        result['style_packs']=[{'id':d['id'],'version':d['version'],'name':d['name']} for d in style_docs]
+        result['selected_style_pack_count']=len(style_docs)
     if transformation:
         result.update({'transformation_resolution':transformation,'resolved_concepts':resolved_concepts,'lexical_trace':lexical_trace,'lexical_profile':lexical_profile})
     return result

@@ -1,4 +1,4 @@
-"""Offline tests for skills/aipf-fairytale-noir pilot 0.1.1."""
+"""Offline tests for skills/aipf-fairytale-noir pilot 0.1.2."""
 
 from __future__ import annotations
 
@@ -63,8 +63,9 @@ def test_skill_package_structure_and_metadata():
     assert "Path A" in readme and "Path B" in readme
     assert "SKILL_AUTHORED_PROMPT" in skill_text
     assert "AIPF_COMPILED_PROMPT" in skill_text
-    assert 'pilot_version: "0.1.1"' in skill_text
+    assert 'pilot_version: "0.1.2"' in skill_text
     assert "positive-constraints-and-lighting.md" in skill_text
+    assert "fairytale_noir_foundation" in skill_text
 
 
 def test_skill_has_no_private_path_dependency():
@@ -81,8 +82,9 @@ def test_skill_has_no_private_path_dependency():
         for pat in banned:
             assert re.search(pat, text) is None, f"{path.name} matched {pat}"
     joined = "\n".join(texts).lower()
-    assert "not an installed stylepack" in joined or "not" in joined and "stylepack" in joined
+    assert "stylepack" in joined
     assert "exploratory" in joined
+    assert "not" in joined  # honesty language retained (not historical movement / not Path B receipt)
 
 
 def test_modes_document_eight_directions_and_unequal_evidence():
@@ -97,7 +99,8 @@ def test_playbook_defaults_empty_packs_fantasy_hybrid():
     text = (SKILL_DIR / "references" / "intent-to-capability.md").read_text(encoding="utf-8")
     assert "fantasy_hybrid" in text
     assert "`[]`" in text or "packs` | `[]`" in text or "packs` | []" in text or "packs=[]" in text.replace(" ", "")
-    assert "no" in text.lower() and "StylePack" in text
+    assert "fairytale_noir_foundation@1.0.0" in text
+    assert "StylePack" in text
 
 
 def _aipf_cmd(*args: str) -> subprocess.CompletedProcess:

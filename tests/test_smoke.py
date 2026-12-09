@@ -76,6 +76,17 @@ def test_era_packs_and_overlay_types():
     assert packs['ming']['pack_type']=='historical_era'
 
 
+def test_native_stylepacks_registered():
+    from aipf.styles import list_style_packs
+    rows=list_style_packs()
+    assert len(rows)==1
+    assert rows[0]['id']=='fairytale_noir_foundation'
+    assert rows[0]['version']=='1.0.0'
+    doc=load(rows[0]['path'])
+    assert doc['prompt_fragments']['foundation']
+    assert doc.get('not_a_historical_movement') is True
+
+
 def test_surgical_revision_preserves_success():
     ev=load('evaluation/example_evaluation.json')
     txt=surgical_revision(ev)

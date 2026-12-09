@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 104,
-  "total_bytes": 444807,
+  "file_count": 107,
+  "total_bytes": 451621,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -201,13 +201,18 @@
     },
     {
       "path": "data/schemas/request.schema.json",
-      "sha256": "96adbfd84537ec20237a04e896217dc20796ac7b982c89cc31d094d381e63a94",
-      "size": 9946
+      "sha256": "4a5717927ce19f1226b50879283fe6cc562dc2b1c658e3b9460c7a9f60a873c2",
+      "size": 10593
     },
     {
       "path": "data/schemas/source.schema.json",
       "sha256": "1428efed3daf787a7c4320e3183fa67e8213971e910e6d4889914c391f1a1ace",
       "size": 1600
+    },
+    {
+      "path": "data/schemas/style_pack.schema.json",
+      "sha256": "e676f52cfef10910effb39feefb3a4f072bc9f07a2b0bd4216d41b79c539f943",
+      "size": 2142
     },
     {
       "path": "data/schemas/transfer_archetype.schema.json",
@@ -493,6 +498,16 @@
       "path": "references/lexicon/registry.json",
       "sha256": "f4b1f3dec0979868fca2db1e585f2168fb5507f31b788da462b5b6f5246f3aae",
       "size": 11443
+    },
+    {
+      "path": "references/styles/fairytale_noir_foundation.json",
+      "sha256": "6faf4dda6f94f7e13ecc80ac334681753b024cd8ac98d982b4027835e5b312d5",
+      "size": 1653
+    },
+    {
+      "path": "references/styles/registry.json",
+      "sha256": "cd2371eb2fb5622836cd664544a411c968e90d6f2a4f273d05831ae4d22c9cfa",
+      "size": 296
     },
     {
       "path": "references/transformations/portrait_to_architectural_mural.json",

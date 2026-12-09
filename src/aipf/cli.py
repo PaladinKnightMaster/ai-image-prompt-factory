@@ -129,6 +129,7 @@ def main():
     p=sub.add_parser('evaluation-template'); p.add_argument('spec'); p.add_argument('--output')
     p=sub.add_parser('revision'); p.add_argument('evaluation'); p.add_argument('--json',action='store_true',dest='as_json')
     p=sub.add_parser('patterns'); p.add_argument('pattern_id',nargs='?')
+    p=sub.add_parser('stylepacks', help='List registered native StylePacks')
     p=sub.add_parser('experiment-plan'); p.add_argument('experiment')
     p=sub.add_parser('experiment-inventory')
     p=sub.add_parser('benchmark-report')
@@ -368,6 +369,9 @@ def main():
     if args.cmd=='revision':
         ev=_load(args.evaluation); _dump(surgical_revision_plan(ev)) if args.as_json else print(surgical_revision(ev),end=''); return
     if args.cmd=='patterns': _dump(get_pattern(args.pattern_id) if args.pattern_id else {'patterns':all_patterns()}); return
+    if args.cmd=='stylepacks':
+        from .styles import list_style_packs
+        _dump({'style_packs': list_style_packs()}); return
     if args.cmd=='experiment-plan': _dump(plan_experiment(load_experiment(args.experiment))); return
     if args.cmd=='experiment-inventory': _dump(experiment_inventory()); return
     if args.cmd=='benchmark-report': _dump(benchmark_report()); return

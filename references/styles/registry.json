@@ -1,0 +1,9 @@
+{
+  "packs": [
+    {
+      "id": "fairytale_noir_foundation",
+      "path": "references/styles/fairytale_noir_foundation.json"
+    }
+  ],
+  "note": "Native StylePack registry. IDs are aesthetic capabilities, not EraPacks or ArtMethods. Initial cardinality for recipe selection is zero or one."
+}

@@ -2,7 +2,7 @@
 
 ## Status
 
-Exploratory creative aesthetic family. Not a formal historical art movement comparable to Impressionism or Art Nouveau. Not an installed AIPF StylePack.
+Exploratory creative aesthetic family. Not a formal historical art movement comparable to Impressionism or Art Nouveau. Optional native StylePack `fairytale_noir_foundation@1.0.0` may be selected on Path A when the installed engine supports StylePacks; Path B skill prose alone is not a StylePack receipt.
 
 ## Core principle
 
@@ -36,4 +36,5 @@ Roses, moonlight, Gothic arches, fog, antique lanterns, historical clothing, fem
 - Attractive imagery without narrative uncertainty
 - Equating “darkness alone” with Fairytale Noir
 - Motif stacking (roses + lanterns + arches + fog) without justification
-- Claiming StylePack, EraPack, or historical reconstruction authority when packs are empty
+- Claiming EraPack or historical reconstruction authority when historical packs are empty
+- Claiming Path B output was natively StylePack-validated
