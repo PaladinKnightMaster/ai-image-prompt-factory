@@ -1,27 +1,29 @@
 ---
 name: aipf-fairytale-noir
 description: >
-  Fairytale Noir creative skill for AIPF (pilot 0.1.1). Turns short natural-language
+  Fairytale Noir creative skill for AIPF (pilot 0.1.2). Turns short natural-language
   intentions into coherent Fairytale Noir image prompts with mode selection
   (FN-01..08 research labels), positive-constraint and lighting-topology authoring,
   capability mapping, optional AIPF recipe compile when the local aipf runtime is
-  available, and portable skill-authored prompts when it is not. Use for enchanted-noir
+  available (including optional native StylePack fairytale_noir_foundation@1.0.0),
+  and portable skill-authored prompts when it is not. Use for enchanted-noir
   scenes, couture noir, ethereal stills, folkloric night paths, and related briefs.
-  Not a historical art-movement StylePack; not automatic ChatGPT Images install.
-compatibility: Agent Skills clients; optional local aipf CLI (compiler 3.2.0) for Path A
+  Exploratory aesthetic family — not an authenticated historical art movement.
+compatibility: Agent Skills clients; optional local aipf CLI (default compiler 3.2.0; StylePack route 3.7.0) for Path A
 metadata:
   aipf_program: AIPF-CCSE
-  pilot_version: "0.1.1"
+  pilot_version: "0.1.2"
   aipf_root_skill: ai-image-prompt-factory
+  native_stylepack: fairytale_noir_foundation@1.0.0
 ---
 
-# Fairytale Noir (AIPF pilot 0.1.1)
+# Fairytale Noir (AIPF pilot 0.1.2)
 
 ## Mission
 
 Transform ordinary user intentions into sophisticated, coherent Fairytale Noir image-generation instructions. Prefer reusable artistic reasoning over fixed prompt templates. Success is requirement fidelity and transferability—not prompt length.
 
-Fairytale Noir is an **exploratory creative aesthetic family**, not an authenticated historical art movement and **not** an installed StylePack.
+Fairytale Noir is an **exploratory creative aesthetic family**, not an authenticated historical art movement. When the installed engine supports native StylePacks, Path A may explicitly select `fairytale_noir_foundation@1.0.0`. Path B remains portable skill-authored prose and is **not** a native StylePack validation claim.
 
 Core principle: *Enchantment invites; noir withholds certainty.*
 
@@ -31,7 +33,7 @@ Core principle: *Enchantment invites; noir withholds certainty.*
 
 **Do not force** this aesthetic onto unrelated briefs (e.g. corporate UI, technical diagrams, ordinary product catalog without FN request). Say the brief is outside pilot scope and offer general AIPF root skill / direct prompting instead.
 
-**Out of pilot scope:** image editing, reference-transform / identity-preservation transforms, StylePack installation, new EraPack/ArtMethod creation, engine changes.
+**Out of pilot scope:** image editing, reference-transform / identity-preservation transforms, creating additional StylePacks, new EraPack/ArtMethod creation, broad engine redesign.
 
 ## Progressive disclosure
 
@@ -72,10 +74,12 @@ When AIPF CLI/runtime is unavailable, or user wants paste-ready text only:
 
 ```text
 OUTPUT_KIND: SKILL_AUTHORED_PROMPT
-NOTE: Not AIPF-compiled. Not deterministically validated. No compiler_version or prompt_sha256.
+NOTE: Not AIPF-compiled. Not deterministically validated. No compiler_version or prompt_sha256. Not a native StylePack receipt.
 ```
 
 3. User may paste into ChatGPT Images or another provider. ChatGPT Images does **not** auto-discover this repository skill.
+
+Path B must remain usable without the StylePack registry, compiler, or private resources.
 
 ## Path A — engine-enabled (`AIPF_COMPILED_PROMPT`)
 
@@ -83,10 +87,12 @@ When local `aipf` works (repo checkout or installed wheel with recipe CLI):
 
 1. Map intention → semantic fields per [intent-to-capability.md](references/intent-to-capability.md).
 2. Typical FN skeleton (not universal): `route=new_generation`, `historical.strictness=fantasy_hybrid`, `historical.packs=[]`, `art.method/form/state=null` unless artifact objecthood is requested, identity unlocked, aspect from composition need.
-3. Author a PromptRecipe v1.1 JSON (or semantic_spec) with CQA discipline.
-4. Run: `aipf recipe validate <file>` then `aipf recipe compile <file> --json`.
-5. Retain **compiler 3.2.0** for this pilot. Do not invent StylePack IDs. Do not select packs merely to look more “engine-like.”
-6. Label only after successful compile:
+3. **Optional native StylePack:** when the installed engine lists `fairytale_noir_foundation` (`aipf stylepacks`), set `semantic_spec.version` to `3.6` and `style.packs: ["fairytale_noir_foundation@1.0.0"]`. Do not invent other StylePack IDs. Do not also paste the same foundation prose into director notes.
+4. Without StylePack selection, keep empty/absent `style` and expect compiler **3.2.0**.
+5. Author a PromptRecipe v1.1 JSON (or semantic_spec) with CQA discipline; user mandatories outrank style defaults.
+6. Run: `aipf recipe validate <file>` then `aipf recipe compile <file> --json`.
+7. With StylePack selected, expect compiler provenance **3.7.0** and receipt `style_packs`.
+8. Label only after successful compile:
 
 ```text
 OUTPUT_KIND: AIPF_COMPILED_PROMPT
@@ -94,9 +100,9 @@ compiler_version: <from receipt>
 prompt_sha256: <from receipt>
 ```
 
-7. On validate/compile failure: report the actual error; offer transparent Path B fallback. **Never** label fallback as compiled.
+9. On validate/compile failure: report the actual error; offer transparent Path B fallback. **Never** label fallback as compiled or as StylePack-validated.
 
-Cooperate with root skill `ai-image-prompt-factory` for general compiler rules; this skill owns Fairytale Noir creative intelligence.
+Cooperate with root skill `ai-image-prompt-factory` for general compiler rules; this skill owns Fairytale Noir creative intelligence. See also [docs/STYLEPACKS.md](../../docs/STYLEPACKS.md).
 
 ## Installation / discovery
 
@@ -104,10 +110,11 @@ Cooperate with root skill `ai-image-prompt-factory` for general compiler rules; 
 |---|---|
 | `skills/aipf-fairytale-noir/` in this repository | Canonical **source** package |
 | Agent Skills client skill dir (copy/symlink) | **Runtime discovery** where the client supports Agent Skills |
-| Python wheel | **Not** wheel-packaged in pilot 0.1.x (Path A uses installed/checkout `aipf`) |
+| Native StylePack `fairytale_noir_foundation@1.0.0` | Engine registry under `references/styles/` when installed `aipf` includes StylePack support |
+| Python wheel | Skill folder is **not** wheel-packaged in pilot 0.1.x; StylePack JSON ships with packaged knowledge when inventoried |
 
 See [README.md](README.md).
 
 ## Version
 
-Pilot `0.1.1` (positive-constraint / lighting-topology authoring guidance). Evidence maturity still differs by mode (see modes.md)—do not claim equal visual validation for FN-01..08. Prompt-level clarity ≠ proven provider visual adherence.
+Pilot `0.1.2` (native StylePack Path A option + positive-constraint / lighting-topology authoring guidance). Evidence maturity still differs by mode (see modes.md)—do not claim equal visual validation for FN-01..08. Prompt-level clarity ≠ proven provider visual adherence.

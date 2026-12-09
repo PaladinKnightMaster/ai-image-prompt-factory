@@ -1,0 +1,28 @@
+{
+  "id": "fairytale_noir_foundation",
+  "version": "1.0.0",
+  "name": "Fairytale Noir Foundation",
+  "description": "Exploratory Fairytale Noir aesthetic foundation for AIPF. Enchantment invites; noir withholds certainty. Not an authenticated historical art movement and not a medium or period pack.",
+  "status": "experimental",
+  "aesthetic_family": "Fairytale Noir",
+  "not_a_historical_movement": true,
+  "prompt_fragments": {
+    "foundation": "Aesthetic foundation — Fairytale Noir (exploratory family, not a historical art movement): combine inviting enchantment with restrained mystery so wonder and unease coexist without tipping into horror spectacle. Prefer selective revelation and an intentional tonal hierarchy that keeps midtones readable while leaving narrative space unresolved. Keep visual relationships coherent across light, material, and mood; adapt motifs to the actual subject rather than importing a fixed fairy-tale costume set."
+  },
+  "exclusions": [
+    "default horror gore or jump-scare framing",
+    "motif stacking that forces roses, lanterns, castles, or gothic costume onto unrelated subjects",
+    "claiming historical reconstruction or StylePack-as-period authority",
+    "crushed unreadable blacks as a substitute for mystery"
+  ],
+  "compatibility": {
+    "supported_routes": [
+      "new_generation"
+    ],
+    "notes": "Complement subject-specific authorship and CCI positive constraints. Defaults only — do not invent singular- or multi-emitter mandates."
+  },
+  "sources": [
+    "skills/aipf-fairytale-noir foundation knowledge (pilot)",
+    "CR-019/020/022 creative research (exploratory evidence)"
+  ]
+}

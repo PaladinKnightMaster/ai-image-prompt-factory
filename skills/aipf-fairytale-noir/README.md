@@ -1,21 +1,22 @@
-# aipf-fairytale-noir (pilot 0.1.1)
+# aipf-fairytale-noir (pilot 0.1.2)
 
 Reusable Fairytale Noir creative skill for AI Image Prompt Factory (AIPF-CCSE).
 
 ## What it does
 
-Turns short natural-language creative intentions into coherent Fairytale Noir image prompts, with mode selection (FN-01..08 research labels), **positive-constraint / lighting-topology authoring**, optional AIPF recipe compile (**Path A**), and portable skill-authored prompts (**Path B**).
+Turns short natural-language creative intentions into coherent Fairytale Noir image prompts, with mode selection (FN-01..08 research labels), **positive-constraint / lighting-topology authoring**, optional AIPF recipe compile (**Path A**), optional native StylePack selection (`fairytale_noir_foundation@1.0.0`), and portable skill-authored prompts (**Path B**).
 
-It is **not** an installed StylePack and **not** a historical art-movement claim.
+Fairytale Noir remains an **exploratory aesthetic family**, not an authenticated historical art-movement claim. Path B prompts are **not** native StylePack receipts.
 
 ## Scope (pilot)
 
 - Original `new_generation` creative applications
-- Path A: validate + compile via local `aipf` (compiler 3.2.0)
+- Path A: validate + compile via local `aipf` (compiler 3.2.0 without StylePack; 3.7.0 with explicit `style.packs`)
+- Optional Path A StylePack: `fairytale_noir_foundation@1.0.0` when the installed engine supports StylePacks
 - Path B: paste-ready prompts with honest `SKILL_AUTHORED_PROMPT` labeling
 - Preserve explicit mandatory visual requirements (e.g. singular active emitters) before atmospheric expansion
 
-**Out of scope:** image editing, reference transforms, new packs/engine changes, automatic ChatGPT Images skill discovery, claims of proven provider visual adherence from prompt edits alone.
+**Out of scope:** image editing, reference transforms, additional StylePacks, automatic ChatGPT Images skill discovery, claims of proven provider visual adherence from prompt edits alone.
 
 ## Install / discover
 
@@ -24,7 +25,7 @@ It is **not** an installed StylePack and **not** a historical art-movement claim
 | This repository | Source of truth at `skills/aipf-fairytale-noir/` |
 | Cursor / Claude Code / Codex Agent Skills | Copy or symlink this folder into the client’s skills directory so `SKILL.md` is discoverable |
 | ChatGPT Images | No automatic load—generate a Path B prompt here, then paste |
-| `pip` wheel | Pilot **not** wheel-packaged; Path A uses checkout or separately installed `aipf` |
+| `pip` wheel | Pilot skill folder **not** wheel-packaged; Path A uses checkout or separately installed `aipf` (StylePack knowledge ships when inventoried) |
 
 Repository presence alone does not prove every agent auto-discovers the skill.
 
@@ -39,7 +40,7 @@ FN-05: black couture coat beside a dim mirror; restrained noir.
 ```
 
 ```text
-Use Fairytale Noir FN-02 for a mossed well at night; give me an AIPF recipe and compile.
+Use Fairytale Noir FN-02 for a mossed well at night; give me an AIPF recipe and compile with fairytale_noir_foundation@1.0.0.
 ```
 
 ```text
@@ -48,13 +49,13 @@ Fairytale Noir hotel corridor: exactly one soft active light mid-hall; wall scon
 
 ## Relationship to root AIPF skill
 
-Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contract and shares authoring guidance under `references/authoring/positive_constraints_and_lighting.md`. This skill adds Fairytale Noir creative intelligence (self-contained copy under `references/positive-constraints-and-lighting.md`) and should cooperate with—not replace—the root skill.
+Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contract and shares authoring guidance under `references/authoring/positive_constraints_and_lighting.md`. Native StylePack contract: [`docs/STYLEPACKS.md`](../../docs/STYLEPACKS.md). This skill adds Fairytale Noir creative intelligence and should cooperate with—not replace—the root skill.
 
 ## Paths
 
 - **Path A** — `OUTPUT_KIND: AIPF_COMPILED_PROMPT` only after successful `aipf recipe compile`
-- **Path B** — `OUTPUT_KIND: SKILL_AUTHORED_PROMPT` (not compiled / not deterministically validated)
+- **Path B** — `OUTPUT_KIND: SKILL_AUTHORED_PROMPT` (not compiled / not deterministically validated / not a StylePack receipt)
 
 ## Version
 
-`0.1.1` pilot under AIPF-CCSE. See `docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md`.
+`0.1.2` pilot under AIPF-CCSE. See `docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md`.

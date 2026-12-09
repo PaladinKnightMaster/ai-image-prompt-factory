@@ -103,12 +103,12 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 
 | Category | Meaning | Examples |
 |---|---|---|
-| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 path; EraPacks; ArtMethods; TransformationPacks; PromptRecipe; CLI; provenance tooling; root `SKILL.md`; Fairytale Noir creative skill source package `skills/aipf-fairytale-noir/` (pilot `0.1.1`, Path A/B; positive-constraint/lighting authoring guidance) |
+| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 default path; StylePack opt-in compiler 3.7.0; EraPacks; ArtMethods; TransformationPacks; native StylePack `fairytale_noir_foundation@1.0.0`; PromptRecipe; CLI (`aipf stylepacks`); provenance tooling; root `SKILL.md`; Fairytale Noir creative skill source package `skills/aipf-fairytale-noir/` (pilot `0.1.2`, Path A/B; positive-constraint/lighting authoring guidance) |
 | **Owner-approved strategic objectives** | Direction accepted; broader work not yet complete | Reusable creative intelligence; accessible skills; evidence-driven enhancement; capability-oriented gallery |
-| **Proposed architecture** | Research recommendation partially instantiated | Coordinated hybrid: skill layer + focused pack/engine improvements (FN skill is first skill-layer instance; packs/engine unchanged) |
-| **Research hypotheses** | Testable claims needing evidence | StylePack vs skill-orchestrated knowledge; comparative advantage vs direct prompting |
-| **Future implementation candidates** | Backlog items needing separate authorization | Gothic/Heian knowledge enrichment; targeted emission fixes; multi-skill expansion; held-out image evaluation |
-| **Not yet authorized** | Explicitly out of scope until owner decides | StylePacks; CR-026; `state_aware_v1` activation; PFR; APCC release; gallery CSS/publication; scientific protocol changes; remote skill merge/eval generation |
+| **Proposed architecture** | Research recommendation partially instantiated | Coordinated hybrid: skill layer + focused pack/engine improvements (FN skill + first native StylePack foundation) |
+| **Research hypotheses** | Testable claims needing evidence | StylePack vs skill-orchestrated knowledge; comparative advantage vs direct prompting; provider visual adherence |
+| **Future implementation candidates** | Backlog items needing separate authorization | Gothic/Heian knowledge enrichment; additional StylePacks; targeted emission fixes; multi-skill expansion; held-out image evaluation |
+| **Not yet authorized** | Explicitly out of scope until owner decides | Additional StylePacks beyond foundation; CR-026; `state_aware_v1` activation; PFR; APCC release; gallery CSS/publication; scientific protocol changes; remote skill merge/eval generation; default compiler switch |
 
 ---
 
@@ -133,7 +133,8 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 - [Creative recipe library](CREATIVE_RECIPE_LIBRARY.md) — recipe engineering docs (not strategic direction).
 - [Agent operating contract](../AGENTS.md) — agent entry point; references this strategy as active development priority.
 - [Runtime skill contract](../SKILL.md) — general AIPF compiler orchestration skill.
-- [Fairytale Noir creative skill](../skills/aipf-fairytale-noir/README.md) — first CCSE hybrid creative-skill pilot (`0.1.1`).
+- [Fairytale Noir creative skill](../skills/aipf-fairytale-noir/README.md) — first CCSE hybrid creative-skill pilot (`0.1.2`).
+- [Native StylePacks](STYLEPACKS.md) — selection, versioning, and foundation pack contract.
 - [Positive constraints and lighting topology](../references/authoring/positive_constraints_and_lighting.md) — authoring-layer CCI guidance (not a new engine subsystem).
 
 ---
