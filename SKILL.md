@@ -33,6 +33,8 @@ Turn a short request into a **traceable visual production brief**, not a keyword
 
 Load only what is needed. A Tang living portrait does not need every art method. An Edo Arita plate does not need ukiyo-e production logic unless the request actually combines them. A Dunhuang mural should not activate unrelated Tang cobalt evidence merely because both are Chinese historical contexts.
 
+**Capability discovery (before bulk-loading packs):** start with [`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](docs/CREATIVE_CAPABILITY_DISCOVERY.md) or `aipf capabilities --summary`. Identify relevant families (EraPack / StylePack / ArtMethod / TransformationPack / portable skill / manual authoring reference), then load only those resources. For Heian garment relationship briefs, use `aipf capabilities --heian-garment` or open `references/wardrobe/heian_court_garment_layering.json` after selecting bare EraPack id `heian` — that wardrobe JSON is a manual authoring reference with **no runtime loader**. Do not invent pack IDs; do not advertise unsupported EraPack `id@version` selection; do not dump discovery catalogs into provider prompts.
+
 Evidence claim loading is routed by historical packs and art method, then filtered by meaningful trigger/context matching. Generic stopwords must never activate claims.
 
 ## Evidence rules
@@ -116,6 +118,10 @@ Never claim an image/evaluation/regression result that did not actually run.
 
 ```bash
 python scripts/validate_repo.py
+aipf capabilities --summary
+aipf capabilities --find heian
+aipf capabilities --heian-garment
+aipf stylepacks
 python scripts/factory.py compile cases/golden/04-tang-court-lantern/case.json
 python scripts/factory.py evidence cases/golden/04-tang-court-lantern/case.json
 python scripts/factory.py audit cases/golden/04-tang-court-lantern/case.json

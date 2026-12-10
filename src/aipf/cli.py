@@ -130,6 +130,19 @@ def main():
     p=sub.add_parser('revision'); p.add_argument('evaluation'); p.add_argument('--json',action='store_true',dest='as_json')
     p=sub.add_parser('patterns'); p.add_argument('pattern_id',nargs='?')
     p=sub.add_parser('stylepacks', help='List registered native StylePacks')
+    caps = sub.add_parser(
+        'capabilities',
+        help='List discoverable creative capabilities and authoring resources',
+    )
+    caps.add_argument('--summary', action='store_true', help='Compact entry-point summary')
+    caps.add_argument('--family', help='Filter by family (EraPack, StylePack, ArtMethod, TransformationPack, ...)')
+    caps.add_argument('--classification', help='Filter by classification (e.g. NATIVE_RUNTIME_CAPABILITY)')
+    caps.add_argument('--find', help='Casefold substring match across id/title/path/purpose')
+    caps.add_argument(
+        '--heian-garment',
+        action='store_true',
+        help='Show the Heian EraPack + manual garment authoring discovery path',
+    )
     p=sub.add_parser('experiment-plan'); p.add_argument('experiment')
     p=sub.add_parser('experiment-inventory')
     p=sub.add_parser('benchmark-report')
@@ -372,6 +385,24 @@ def main():
     if args.cmd=='stylepacks':
         from .styles import list_style_packs
         _dump({'style_packs': list_style_packs()}); return
+    if args.cmd == 'capabilities':
+        from .discovery import (
+            discovery_summary,
+            find_capabilities,
+            heian_garment_authoring_path,
+            list_creative_capabilities,
+        )
+        if args.heian_garment:
+            _dump(heian_garment_authoring_path()); return
+        if args.summary:
+            _dump(discovery_summary()); return
+        if args.find:
+            _dump({'capabilities': find_capabilities(text=args.find)}); return
+        rows = list_creative_capabilities(
+            family=args.family,
+            classification=args.classification,
+        )
+        _dump({'capabilities': rows, 'count': len(rows)}); return
     if args.cmd=='experiment-plan': _dump(plan_experiment(load_experiment(args.experiment))); return
     if args.cmd=='experiment-inventory': _dump(experiment_inventory()); return
     if args.cmd=='benchmark-report': _dump(benchmark_report()); return
