@@ -1,18 +1,23 @@
 # Current Project State
 
-- Last updated: 2026-10-29
+- Last updated: 2026-12-10 (strategy consolidation documentation pass; re-verify live git before release claims)
 - Canonical branch: `main`
+- Verified production HEAD at consolidation baseline: `6d4b649b739f0c6f1fe682773d32a1cf9e5334a2` (PR #85 agent entrypoint / skill installation merge)
+- Package / `__version__` on production `main`: `3.3.0`
+- Current stable **tagged** release: V3.3 Empirical Lab — tag `v3.3.0`
+- Recommended next product label `3.4.0`: local release-readiness preparation exists; **not tagged / not published** (do not assume finalization)
+- Master strategy: [AIPF_MASTER_STRATEGY.md](AIPF_MASTER_STRATEGY.md) · roadmap: [AIPF_DEVELOPMENT_ROADMAP.md](AIPF_DEVELOPMENT_ROADMAP.md)
 - PR4 implementation merge (PromptRecipe v1.1 via PR #33): `b7b6f801abeeb4b7340a863b4d24566c238c1fc7`
-- Current stable release: V3.3 Empirical Lab
-- Stable tag: `v3.3.0` (annotated; closure commit `3c0119e`)
 - Architecture freeze base HEAD: `a86b66cee21c37e9a055ee0b3809082b7413d370` on `main`
-- V3.4 implementation merge commit: `aa6ae9bb57166d70840fb6ec6ca2a2f4a59b8a52` (PR #6)
+- V3.4 transformation implementation merge commit: `aa6ae9bb57166d70840fb6ec6ca2a2f4a59b8a52` (PR #6)
 
 ## Current status
 
-**V3.3 Empirical Lab: CLOSED and latest stable release.** The release tag marks scientific closure and is integrated into `main`. Later `main` commits fixed CI portability and corrected an EXP-017 source-hash notation without changing the underlying result or conclusion. README and SKILL titles, package, and manifest retain the V3.3 release label; the compiler/evidence-snapshot lineage remains `3.2.0` by design. See the [release notes](RELEASE_NOTES_V3.3.md).
+**V3.3 Empirical Lab: CLOSED and latest stable tagged release.** The release tag marks scientific closure and is integrated into `main`. README and SKILL titles, package, and manifest retain the V3.3 release label on production until a separately authorized product-version bump; the default creative compiler/evidence-snapshot lineage remains `3.2.0` by design. See the [release notes](RELEASE_NOTES_V3.3.md).
 
-**V3.4 Transformation Intelligence: architecture frozen; implementation merged into `main`; empirical validation pending; release pending.** The canonical [architecture freeze](V3.4_ARCHITECTURE_FREEZE.md) remains authoritative. PR #6 merged the four-family MVP, documented in the [implementation evidence](V3.4_IMPLEMENTATION_EVIDENCE.md). EXP-019 v1.0.0 was preregistered but never executed. The active v1.1.1 [preregistration](../experiments/preregistrations/EXP-019.PREREGISTRATION.md) preserves the frozen [textual fixture](../experiments/fixtures/EXP-019/EXP-019-BOKASHI-01.fixture.json), prompts, and scientific rules while allowing unavailable host timestamps to be recorded honestly. The definition remains `planned`; the private v1.1.1 run has two finalized host-native outputs, no reviewer scoring, and no result or analysis. Execution is paused before import of the third raster because its host sidecar failed validation. No general image-generation benefit from domain-grounded lexical realization has been established.
+**Post-V3.3 creative intelligence on `main` (engineering merged; not a new tagged product release):** CCSE strategy; Fairytale Noir skill pilot; native StylePack foundation; capability discovery; Gothic EraPack; Heian garment enhancement; agent skill installation entry points — see [CCSE strategy](AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) and [development roadmap](AIPF_DEVELOPMENT_ROADMAP.md). Consolidated `3.4.0` release readiness is prepared on a local feature branch pending owner integration authorization.
+
+**V3.4 Transformation Intelligence: architecture frozen; implementation merged into `main`; empirical validation pending; scientific/product release pending.** The canonical [architecture freeze](V3.4_ARCHITECTURE_FREEZE.md) remains authoritative. PR #6 merged the four-family MVP, documented in the [implementation evidence](V3.4_IMPLEMENTATION_EVIDENCE.md). EXP-019 v1.0.0 was preregistered but never executed. The active v1.1.1 [preregistration](../experiments/preregistrations/EXP-019.PREREGISTRATION.md) preserves the frozen [textual fixture](../experiments/fixtures/EXP-019/EXP-019-BOKASHI-01.fixture.json), prompts, and scientific rules while allowing unavailable host timestamps to be recorded honestly. The definition remains `planned`; the private v1.1.1 run has two finalized host-native outputs, no reviewer scoring, and no result or analysis. Execution is paused before import of the third raster because its host sidecar failed validation. No general image-generation benefit from domain-grounded lexical realization has been established.
 
 EXP-019 execution infrastructure was merged before the v1.1.0 host-native amendment. Its offline synthetic rehearsal is not empirical evidence. The first v1.1.0 real run has a root provenance checkpoint and one staged, unimported HADCEH raster; it stopped before the first accepted attempt because exact host request time was unavailable. Its image and run are excluded from any v1.1.1 execution. PR #11 merged the v1.1.1 text-only metadata-query and sidecar contract. PR #12 merged the [post-start metadata recovery addendum](../experiments/amendments/EXP-019.v1.1.1.METADATA-RECOVERY-01.md), which permits one bounded exact-query replay in the original conversation. Permanent conversation loss prevents that path for the next unimported raster; a separate degraded-host addendum is prepared for publication review. Both preserve the frozen scientific definition.
 

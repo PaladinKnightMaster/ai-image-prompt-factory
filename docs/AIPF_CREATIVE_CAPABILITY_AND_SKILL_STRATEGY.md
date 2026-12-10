@@ -3,9 +3,10 @@
 **Program:** AIPF-CCSE — Creative Capability & Skill Evolution  
 **Authorization:** `AIPF-CREATIVE-CAPABILITY-AND-SKILL-STRATEGY-01`  
 **Status:** Owner-approved strategic direction (documentation adoption).  
-**Implementation status:** Strategy adopted; **no new capabilities implemented by this document.**
+**Implementation status:** Strategy adopted; **no new capabilities implemented by this document.**  
+**Ecosystem parent:** [AIPF Master Product Strategy](AIPF_MASTER_STRATEGY.md) (authorized under `AIPF-MASTER-STRATEGY-AND-ECOSYSTEM-CONSOLIDATION-01`).
 
-This document is the durable public record of the owner-approved strategic transition. Detailed private research evidence remains outside the public repository under sibling `AIPF_Creative_Private/`.
+This document is the durable public record of the owner-approved CCSE strategic transition. The master strategy situates CCSE inside the full AIPF ecosystem (gallery, provenance, distribution, governance). Detailed private research evidence remains outside the public repository under sibling `AIPF_Creative_Private/`.
 
 ---
 

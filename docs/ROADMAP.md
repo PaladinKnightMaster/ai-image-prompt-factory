@@ -1,6 +1,6 @@
 # Capability Roadmap
 
-These are planning targets, not promises or evidence that a feature exists. The [current state](PROJECT_STATE.md) identifies what has actually shipped. Older [V3.1](V3.1_ROADMAP.md), [V3.2](V3.2_ROADMAP.md), and [V3.3](V3_3_ROADMAP.md) roadmaps remain historical planning records, not this forward-looking capability index.
+These are planning targets, not promises or evidence that a feature exists. The [current state](PROJECT_STATE.md) identifies what has actually shipped. For durable mission, three-track priorities, and authorization posture, see the [Master Development Roadmap](AIPF_DEVELOPMENT_ROADMAP.md) and [Master Product Strategy](AIPF_MASTER_STRATEGY.md). Older [V3.1](V3.1_ROADMAP.md), [V3.2](V3.2_ROADMAP.md), and [V3.3](V3_3_ROADMAP.md) roadmaps remain historical planning records, not the master forward-looking product index.
 
 ## Completed
 

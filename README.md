@@ -9,6 +9,8 @@
 
 **Empirical Lab** - an installable, agentic GPT Image 2 prompt compiler and controlled visual-research environment combining evidence-backed historical/material reasoning, preregistered prompt experiments, frozen fixtures, reviewer/blind evaluation, execution provenance, replication, transfer testing, and first-party benchmarks.
 
+**Product direction:** AIPF is a research-driven creative image intelligence ecosystem (capabilities, compiler, skills, gallery, and scientific provenance) — see [Master Product Strategy](docs/AIPF_MASTER_STRATEGY.md), [Product Architecture](docs/AIPF_PRODUCT_ARCHITECTURE.md), and [Development Roadmap](docs/AIPF_DEVELOPMENT_ROADMAP.md).
+
 V3.3 does **not** ship the private 606-image research corpus or private frozen reference images in the public release. It ships public metadata, eligible fixture specifications, result records, provenance-aware tooling, and reconnects to private development assets through configured paths.
 
 ## V3.3 in one sentence
