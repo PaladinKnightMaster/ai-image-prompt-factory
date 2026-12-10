@@ -1,0 +1,37 @@
+# Authoring workflow (entry-point summary)
+
+## Discovery
+
+```bash
+aipf capabilities --summary
+aipf capabilities --find <token>
+aipf capabilities --family EraPack
+aipf capabilities --heian-garment
+aipf stylepacks
+```
+
+Matching is casefold token/substring ranking, not semantic search. Prefer targeted `--find` over loading the full inventory.
+
+## Selection discipline
+
+- EraPack: bare ids in `historical.packs` (e.g. `heian`, `gothic_northern_france`).
+- StylePack: zero or one; `new_generation` only; incompatible with TransformationPack / APCC / `state_aware_v1`.
+- ArtMethod: when medium/objecthood is requested.
+- TransformationPack: when representation change is requested.
+- Manual authoring references (e.g. Heian garment layering) are not auto-loaded by the compiler—open and apply them in request/director language when relevant.
+- Omit packs the brief does not need.
+
+## Path A — native
+
+1. Author PromptRecipe JSON (`recipe_schema_version` 1.1).
+2. `aipf recipe validate <recipe.json>`
+3. `aipf recipe compile <recipe.json> [--json]`
+4. Label `OUTPUT_KIND: AIPF_COMPILED_PROMPT` only with a real receipt (`compiler_version`, `prompt_sha256`).
+
+Default compiler without StylePack: `3.2.0`. With StylePack: `3.7.0`.
+
+## Honesty
+
+- Compilation success ≠ artistic quality ≠ provider image adherence.
+- Portable skill prose ≠ native StylePack receipt.
+- Preserve explicit user constraints (cardinality, exclusions, materials, medium).

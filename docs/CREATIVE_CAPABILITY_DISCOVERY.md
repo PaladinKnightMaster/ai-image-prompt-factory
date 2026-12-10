@@ -25,15 +25,16 @@ Do **not** load all inventoried knowledge resources for every request.
 |---|---|---|---|---|
 | Human author | README / this doc / wardrobe indexes | Write recipe JSON or plain brief | `aipf capabilities`, registries, docs | `aipf recipe compile` / `aipf compile` |
 | Repository-aware coding agent | `AGENTS.md` + root `SKILL.md` | User brief in chat | `aipf.discovery` / this doc / registries | Same CLI/API compile path |
-| Cursor agent | Same as repository-aware agent | User brief | Same | Same |
+| Cursor / Agent Skills host | `aipf skills install` → `.agents/skills/` entry points | `/ai-image-prompt-factory` or natural brief | Host skill list + `aipf capabilities` | Same CLI compile path when engine available |
 | CLI user | `aipf --help` | Spec/recipe file paths | `aipf capabilities`, `aipf stylepacks` | `aipf recipe compile`, `aipf compile` |
 | Public Python API | import `aipf.discovery` / `aipf.styles` | In-memory semantic_spec / recipe | `list_creative_capabilities()`, `list_style_packs()` | `compile_result` / recipe helpers |
 | Installed wheel user | packaged docs + CLI | Same as CLI/API | Same discovery helpers; knowledge via inventory | Same compile path |
-| Portable FN skill consumer | `skills/aipf-fairytale-noir/SKILL.md` | Natural-language FN brief | Skill progressive disclosure + optional Path A | Path A compile or Path B `SKILL_AUTHORED_PROMPT` |
+| Portable FN skill consumer | `skills/aipf-fairytale-noir/` (install via `aipf skills install`) | Natural-language FN brief | Skill progressive disclosure + optional Path A | Path A compile or Path B `SKILL_AUTHORED_PROMPT` |
 | MCP consumer | **No AIPF MCP server ships in this repository** | N/A | N/A | N/A |
 
 Documentation or packaging presence does **not** prove an agent auto-discovers a
-resource. Use the explicit indexes and commands above.
+resource. Install host skills per [`AGENT_SKILL_INSTALLATION.md`](AGENT_SKILL_INSTALLATION.md),
+then verify named `/` invocation and (separately) contextual automatic invocation.
 
 ## Resource classes
 
