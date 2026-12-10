@@ -9,13 +9,16 @@ from aipf.compiler import COMPILER_VERSION, STYLEPACK_COMPILER_VERSION, compile_
 from aipf.gates import temporal_cultural_gate
 from aipf.io import load_json
 from aipf.linting import lint_spec
+from aipf_packaging.stage_knowledge import canonical_resource_bytes
 
 PACK_ID = "heian"
 PACK_VERSION = "1.0.0"
 LEGACY_CR023_PROMPT_SHA256 = "c6c2e1fa03ee966cfa71ccf93a6a42aab8445536f855c2cd168ff506b585dcb2"
 AUTHORING_REF = Path("references/wardrobe/heian_court_garment_layering.json")
 WARDROBE_INDEX = Path("references/wardrobe/README.md")
+# Frozen canonical LF inventory identity (distinct from raw working-tree bytes under autocrlf).
 PRODUCTION_HEIAN_SHA256 = "18a07244843c3f36f2089893b681ac0d8e74e4907587a68c7de3e8542c702ab4"
+PRODUCTION_HEIAN_CANONICAL_BYTES = 3748
 
 
 def _base_spec(**overrides):
@@ -89,16 +92,46 @@ def _authoring():
     return json.loads(AUTHORING_REF.read_text(encoding="utf-8"))
 
 
-def test_native_heian_pack_is_production_1_0_0_byte_identity():
+def test_native_heian_pack_is_production_1_0_0_canonical_identity():
+    """Working-tree checkouts may be CRLF; identity is the inventory LF canonical form.
+
+    Committed Git-blob equality with production is a separate guarantee verified in
+    packaging/CI evidence; this assertion freezes the canonical content fingerprint.
+    """
     registry = load_json("references/eras/registry.json")
     row = next(r for r in registry["packs"] if r["id"] == PACK_ID)
     raw = Path(row["path"]).read_bytes()
-    assert hashlib.sha256(raw).hexdigest() == PRODUCTION_HEIAN_SHA256
-    doc = json.loads(raw.decode("utf-8"))
+    canonical = canonical_resource_bytes(raw)
+    assert hashlib.sha256(canonical).hexdigest() == PRODUCTION_HEIAN_SHA256
+    assert len(canonical) == PRODUCTION_HEIAN_CANONICAL_BYTES
+    doc = json.loads(canonical.decode("utf-8"))
     assert doc["id"] == PACK_ID
     assert doc["version"] == PACK_VERSION
     assert len(doc["wardrobe"]) == 1
     assert doc["architecture"] == []
+
+
+def test_heian_canonical_identity_lf_and_crlf_equivalent():
+    registry = load_json("references/eras/registry.json")
+    row = next(r for r in registry["packs"] if r["id"] == PACK_ID)
+    lf = canonical_resource_bytes(Path(row["path"]).read_bytes())
+    crlf = lf.replace(b"\n", b"\r\n")
+    assert b"\r\n" in crlf
+    assert hashlib.sha256(lf).hexdigest() == PRODUCTION_HEIAN_SHA256
+    assert hashlib.sha256(canonical_resource_bytes(crlf)).hexdigest() == PRODUCTION_HEIAN_SHA256
+    assert hashlib.sha256(crlf).hexdigest() != PRODUCTION_HEIAN_SHA256
+
+
+def test_heian_canonical_identity_rejects_non_eol_mutation():
+    registry = load_json("references/eras/registry.json")
+    row = next(r for r in registry["packs"] if r["id"] == PACK_ID)
+    lf = canonical_resource_bytes(Path(row["path"]).read_bytes())
+    mutated = lf.replace(b'"version": "1.0.0"', b'"version": "9.9.9"', 1)
+    assert mutated != lf
+    assert hashlib.sha256(canonical_resource_bytes(mutated)).hexdigest() != PRODUCTION_HEIAN_SHA256
+    # Whitespace / content changes beyond CRLF→LF are not accepted as identity.
+    spaced = lf.replace(b": ", b":  ", 1)
+    assert hashlib.sha256(canonical_resource_bytes(spaced)).hexdigest() != PRODUCTION_HEIAN_SHA256
 
 
 def test_erapack_versioned_refs_are_not_supported_interfaces():
