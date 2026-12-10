@@ -1,0 +1,146 @@
+{
+  "version": "1.0.0",
+  "kind": "manual_authoring_discovery_index",
+  "purpose": "Machine-readable index of non-runtime creative authoring resources. Does not duplicate native EraPack/StylePack/ArtMethod/TransformationPack registries. Not emitted into provider prompts.",
+  "resources": [
+    {
+      "id": "heian-court-garment-layering-v1",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "title": "Heian court garment layering and textile relationships",
+      "path": "references/wardrobe/heian_court_garment_layering.json",
+      "index_path": "references/wardrobe/README.md",
+      "version": "1.1.0",
+      "runtime_loader": false,
+      "selection": "historical.packs uses bare EraPack id heian; open this reference manually when nested garment/textile relationships are required",
+      "applicable_intentions": [
+        "Heian aristocratic clothing construction",
+        "kasane-aware color edges and nested sleeve/hem revelation",
+        "formal vs less-ceremonial court dress distinctions",
+        "optional sudare/misu partition grammar"
+      ],
+      "exclusions": [
+        "non-Heian clothing systems",
+        "automatic compiler emission",
+        "GarmentPack runtime selection",
+        "compulsory blinds for every Heian scene"
+      ],
+      "affinity": {
+        "era_packs": ["heian"],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements native EraPack heian@1.0.0; does not replace or version-select it",
+        "EraPack selection remains bare id heian; id@version is not supported for EraPacks",
+        "Authors must still set historical.packs: [\"heian\"] when period anchors are required"
+      ],
+      "documentation": [
+        "references/wardrobe/README.md",
+        "docs/CREATIVE_CAPABILITY_DISCOVERY.md"
+      ],
+      "evidence_maturity": "authoring_reference_retained_from_heian_enhancement; not a claim of provider visual enforcement",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
+      "id": "wardrobe-assembly-rules",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "title": "Generic wardrobe assembly rules",
+      "path": "references/wardrobe/assembly_rules.json",
+      "index_path": "references/wardrobe/README.md",
+      "version": null,
+      "runtime_loader": false,
+      "selection": "Open when outfit layering order or historical-precedence reminders are needed without a specialized period wardrobe reference",
+      "applicable_intentions": [
+        "generic garment layering order",
+        "historical-precedence reminders for outfit authoring"
+      ],
+      "exclusions": [
+        "Heian-specific kasane intelligence (use heian-court-garment-layering-v1)",
+        "runtime wardrobe pack loading"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Repository authoring guidance; not itself a claim of Heian historical completeness"
+      ],
+      "documentation": [
+        "references/wardrobe/README.md"
+      ],
+      "evidence_maturity": "generic_authoring_guidance",
+      "distribution": "source_checkout_authoring; not separately claimed as a Heian completeness package"
+    },
+    {
+      "id": "positive-constraints-and-lighting",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Positive constraint preservation and lighting topology (CCI)",
+      "path": "references/authoring/positive_constraints_and_lighting.md",
+      "index_path": "references/authoring/positive_constraints_and_lighting.md",
+      "version": null,
+      "runtime_loader": false,
+      "selection": "Load before expanding decorative lighting when the brief states mandatory cardinality, exclusivity, inactive fixtures, or required dark/uncertain regions",
+      "applicable_intentions": [
+        "mandatory positive visual constraints",
+        "singular or exclusive emitter topology",
+        "required dark or uncertain regions"
+      ],
+      "exclusions": [
+        "forcing single-light locks onto unspecified aesthetic briefs",
+        "StylePack or compiler route expansion"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Authoring-layer CCI guidance; not a StylePack and not a compiler change"
+      ],
+      "documentation": [
+        "references/authoring/positive_constraints_and_lighting.md",
+        "SKILL.md"
+      ],
+      "evidence_maturity": "shared_authoring_convention",
+      "distribution": "source_and_skill_mirrors; see also skills/aipf-fairytale-noir/references/positive-constraints-and-lighting.md"
+    },
+    {
+      "id": "aipf-fairytale-noir-skill",
+      "classification": "PORTABLE_CREATIVE_SKILL",
+      "title": "Fairytale Noir portable creative skill",
+      "path": "skills/aipf-fairytale-noir/SKILL.md",
+      "index_path": "skills/aipf-fairytale-noir/README.md",
+      "version": "0.1.2",
+      "runtime_loader": false,
+      "selection": "Activate only when the user wants Fairytale Noir / enchanted-noir atmosphere; do not force onto unrelated modern-only or non-FN briefs",
+      "applicable_intentions": [
+        "Fairytale Noir aesthetic direction",
+        "enchanted noir scenes with selective revelation",
+        "optional Path A native StylePack fairytale_noir_foundation@1.0.0 when aipf is available"
+      ],
+      "exclusions": [
+        "automatic historical EraPack invention for FN",
+        "claiming Path B output is StylePack-validated",
+        "forcing FN onto unrelated corporate/technical briefs"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": ["fairytale_noir_foundation"],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Path A may select style.packs: [\"fairytale_noir_foundation@1.0.0\"] with semantic_spec.version 3.6",
+        "StylePack + TransformationPack / APCC / state_aware_v1 / non-new_generation is unsupported",
+        "Skill folder is not wheel-packaged in the FN pilot; Agent Skills discovery depends on client install/symlink"
+      ],
+      "documentation": [
+        "skills/aipf-fairytale-noir/SKILL.md",
+        "skills/aipf-fairytale-noir/references/intent-to-capability.md",
+        "docs/STYLEPACKS.md"
+      ],
+      "evidence_maturity": "pilot_skill_0.1.2; prompt clarity is not proven provider visual adherence",
+      "distribution": "repository_skill_package; not in aipf wheel knowledge inventory"
+    }
+  ]
+}

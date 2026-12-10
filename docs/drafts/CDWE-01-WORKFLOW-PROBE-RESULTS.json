@@ -1,0 +1,113 @@
+{
+  "mode": "AUTHORING_WORKFLOW_WALKTHROUGH \u2014 AUTONOMOUS_DISCOVERY_NOT_VERIFIED",
+  "discovery_summary_counts": {
+    "EraPack": 14,
+    "StylePack": 1,
+    "ArtMethod": 12,
+    "TransformationPack": 4,
+    "MANUAL_AUTHORING_REFERENCE": 2,
+    "SHARED_AUTHORING_GUIDANCE": 1,
+    "PORTABLE_CREATIVE_SKILL": 1
+  },
+  "discovery_total": 35,
+  "stylepacks": [
+    {
+      "id": "fairytale_noir_foundation",
+      "path": "references/styles/fairytale_noir_foundation.json",
+      "version": "1.0.0",
+      "name": "Fairytale Noir Foundation",
+      "status": "experimental"
+    }
+  ],
+  "D01": {
+    "found": [
+      "aipf-fairytale-noir-skill",
+      "fairytale_noir_foundation"
+    ],
+    "selected": [
+      "fairytale_noir_foundation@1.0.0"
+    ],
+    "omitted": [
+      "heian",
+      "gothic_northern_france",
+      "TransformationPack"
+    ],
+    "lint_errors": [],
+    "compiler_version": "3.7.0",
+    "prompt_sha256": "0f286a710054a345fd65f3efd291bcf0939528cc79407c31291160fcaa0c4ead",
+    "prompt_len": 1679
+  },
+  "D02": {
+    "discovered_native": "heian",
+    "discovered_manual": "heian-court-garment-layering-v1",
+    "manual_version": "1.1.0",
+    "manual_runtime_loader": false,
+    "selected": [
+      "heian",
+      "heian-court-garment-layering-v1"
+    ],
+    "omitted": [
+      "fairytale_noir_foundation",
+      "chinese_ink_painting"
+    ],
+    "lint_errors": [],
+    "compiler_version": "3.2.0",
+    "prompt_sha256": "77831ea7bc310cfd60fae566a017e9494a872f4034c9d7f962ef9619b7619c2d",
+    "authoring_note": "manual garment guidance translated into request/director; not auto-emitted"
+  },
+  "D03": {
+    "found": [
+      "gothic_northern_france",
+      "manuscript_miniature"
+    ],
+    "selected": [
+      "gothic_northern_france",
+      "manuscript_miniature",
+      "book_page"
+    ],
+    "omitted": [
+      "heian-court-garment-layering-v1",
+      "fairytale_noir_foundation"
+    ],
+    "lint_errors": [],
+    "compiler_version": "3.2.0",
+    "prompt_sha256": "a71220d17e73dd14ffc655d9b317479dc3a0ae03a608b2d0974138f5df259590"
+  },
+  "D04": {
+    "selected": [
+      "chinese_ink_painting",
+      "scroll"
+    ],
+    "omitted": [
+      "fairytale_noir_foundation",
+      "heian",
+      "gothic_northern_france"
+    ],
+    "lint_errors": [],
+    "compiler_version": "3.2.0",
+    "prompt_sha256": "6276bf3567c1fb6d870f7024eac6f08afc08f6342660d687ee93ec2a68192030"
+  },
+  "D05": {
+    "unsupported_combo_errors": [
+      {
+        "level": "error",
+        "code": "style_pack_unsupported_route",
+        "message": "StylePack selection is not supported with TransformationPack compilation."
+      }
+    ],
+    "silently_discarded": false,
+    "supported_alternative": "transformation path without StylePack (or StylePack new_generation without transformation)",
+    "alt_lint_errors": [],
+    "alt_compiler_version": "3.4.1",
+    "alt_prompt_sha256": "f71463a63bb6e591ae4434bbd757f8ac72a516ce44968d2d86ef3e1ec8f71e4f"
+  },
+  "D06": {
+    "selected": [],
+    "omitted": [
+      "all specialized native packs"
+    ],
+    "lint_errors": [],
+    "compiler_version": "3.2.0",
+    "prompt_sha256": "2b3b2b2c3d5c73311a452998634d894d6f4b72186ebbf063eb35d09c9cc54449"
+  }
+}

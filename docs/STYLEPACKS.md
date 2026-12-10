@@ -28,6 +28,7 @@ EraPacks, ArtMethods, or TransformationPacks.
 - Registry: `references/styles/registry.json`
 - Pack documents: `references/styles/*.json`
 - Discovery API: `aipf.styles.list_style_packs()` / CLI `aipf stylepacks`
+- Unified creative discovery (StylePack rows plus Era/Art/Transform/manual resources): `aipf.discovery.list_creative_capabilities()` / CLI `aipf capabilities` — see [CREATIVE_CAPABILITY_DISCOVERY.md](CREATIVE_CAPABILITY_DISCOVERY.md)
 - Packaged via `aipf_packaging/resource_inventory.json`
 
 ## Emission and provenance

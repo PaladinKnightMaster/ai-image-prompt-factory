@@ -60,6 +60,8 @@ source .venv/bin/activate
 pip install -e .[dev]
 
 python scripts/validate_repo.py
+aipf capabilities --summary
+aipf stylepacks
 aipf regress
 aipf patterns
 aipf experiment-inventory
@@ -67,6 +69,9 @@ aipf experiment-plan EXP-001
 aipf benchmark-report
 aipf prompt-audit path/to/prompt.txt
 ```
+
+Creative capability discovery and authoring routing:
+[`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](docs/CREATIVE_CAPABILITY_DISCOVERY.md).
 
 Compile a case:
 

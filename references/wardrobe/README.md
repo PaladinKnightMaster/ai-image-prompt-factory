@@ -2,6 +2,9 @@
 
 Authoring-only resources. There is **no** wardrobe runtime pack loader and no GarmentPack family.
 
+Discovery entry points: [`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](../../docs/CREATIVE_CAPABILITY_DISCOVERY.md),
+`references/discovery/manual_authoring_index.json`, and `aipf capabilities --heian-garment`.
+
 | Resource | Role |
 |---|---|
 | `assembly_rules.json` | Generic construction/layering order and historical-precedence reminders for outfit authoring. |
