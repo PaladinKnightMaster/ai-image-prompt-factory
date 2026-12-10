@@ -35,7 +35,7 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-aipf = ["_knowledge/**/*"]
+aipf = ["_knowledge/**/*", "_skills/**/*"]
 
 [tool.setuptools.cmdclass]
 build_py = "aipf_packaging.build_hooks.build_py"

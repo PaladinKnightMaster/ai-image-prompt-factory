@@ -4,6 +4,10 @@ include README.md
 include LICENSE
 include aipf_packaging/*.py
 include aipf_packaging/resource_inventory.json
+# Canonical Agent Skills (wheel also stages a derived copy under src/aipf/_skills).
+recursive-include skills/ai-image-prompt-factory *
+recursive-include skills/aipf-fairytale-noir *
+prune src/aipf/_skills
 # Knowledge JSON below is candidate discovery only. aipf_packaging.build_hooks.sdist
 # keeps solely paths listed in aipf_packaging/resource_inventory.json.
 recursive-include references/core *.json

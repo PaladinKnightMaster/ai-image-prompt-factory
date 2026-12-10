@@ -81,7 +81,9 @@ aipf skills install
 aipf skills status
 ```
 
-See [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).
+First-use guide: [`docs/QUICK_START.md`](docs/QUICK_START.md).  
+Skill install details: [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).  
+V3.4 candidate notes: [`docs/RELEASE_NOTES_V3.4_CANDIDATE.md`](docs/RELEASE_NOTES_V3.4_CANDIDATE.md).
 
 Compile a case:
 

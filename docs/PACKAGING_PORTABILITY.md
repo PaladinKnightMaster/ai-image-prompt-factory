@@ -45,6 +45,13 @@ Internal APIs for TransformationPack / ArtMethodPack / EraPack resolution,
 artifact form/state lookup, evidence selection, compatibility auditing, lexicon
 access, lexical realization, and compile traces use the same resource layer.
 
+## Agent Skills packaging
+
+Canonical Agent Skills remain under repository `skills/`. Builds stage a derived
+copy into `aipf/_skills` so `aipf skills install` works from an installed wheel
+without a checkout. Cursor/Agent Skills are still **not** auto-registered by
+`pip install`; project-local installation into `.agents/skills/` is required.
+
 ## Not guaranteed from an installed wheel
 
 These remain worktree or explicitly configured-data workflows:
@@ -56,6 +63,7 @@ These remain worktree or explicitly configured-data workflows:
 - full repository validation
 - default golden baseline creation
 - `aipf regress` / `aipf baseline` without an explicit case directory
+- automatic host skill discovery / slash-command registration
 
 `aipf regress` fails closed when the case root is missing or contains zero cases.
 
