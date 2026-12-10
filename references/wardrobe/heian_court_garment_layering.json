@@ -1,0 +1,208 @@
+{
+  "id": "heian-court-garment-layering-v1",
+  "kind": "authoring_reference",
+  "version": "1.1.0",
+  "runtime_pack": false,
+  "era_pack_affinity": ["heian"],
+  "native_era_pack_contract": "Complements production EraPack heian@1.0.0. Does not replace, version, or silently override the native pack. Authors must still select historical.packs: [\"heian\"] when period anchors are required.",
+  "title": "Heian court garment layering and textile relationships",
+  "purpose": "Authoring-only guidance for relationship-aware Heian garment, textile, color, occasion, and optional partition briefs. Retains research developed for the rejected heian@1.1.0 native bump while preserving the production Heian runtime identity. Not a GarmentPack, not a compiler loader, and not a claim of provider visual enforcement.",
+  "discovery": {
+    "consumers": [
+      "human recipe authors",
+      "creative authoring agents reading references/wardrobe/",
+      "offline CCI / CQA authoring reviews"
+    ],
+    "index": "references/wardrobe/README.md",
+    "automatic_runtime_emission": false,
+    "manual_use": true,
+    "selection": "Choose this reference when a Heian brief needs nested garment relationships, kasane-aware color edges, formal vs less-ceremonial occasion control, or optional sudare/misu partition grammar."
+  },
+  "scope": {
+    "applies_when": "A creative brief needs aristocratic Heian garment construction, nested color edges, social/occasion distinctions, or optional screened-interior revelation.",
+    "does_not_apply": "Non-Heian clothing systems; modern kimono construction; briefs that never mention garments; compulsory blinds/palace sets for every Heian image.",
+    "historical_boundary": "Pack period identity remains 794–1185 via native heian@1.0.0. Garment/partition enrichment here is strongest for mid-to-late Heian aristocratic contexts and must not be projected onto all people, occasions, or centuries.",
+    "evidence_classes": {
+      "near_period_visualization": "Twelfth-century Genji monogatari emaki scenes and related teaching sources for layered sleeves/hems and bamboo-blind screening.",
+      "later_ceremonial_survival": "Edo/modern classical-revival court costumes (e.g. museum itsutsuginu–karaginu–mo displays) illustrate formal vocabulary but are not excavated Heian textiles.",
+      "popular_or_secondary_summary": "Kasane charts and twelve-layer popularizations may encode later systemization; treat as interpretive unless a brief authenticates a specific source."
+    }
+  },
+  "historical_context": {
+    "period_preserved_in_native_pack": "794–1185 CE",
+    "region_preserved_in_native_pack": "Japan; court context especially Heian-kyō (Kyoto)",
+    "summary_for_authors": "Court culture is a major visual/literary Heian anchor. Elite nested dress and screened residential interiors are comparatively well discussed in literature and later twelfth-century picture scrolls. Ordinary dress, exact layer counts, and named kasane charts are unevenly evidenced. Later reconstructions are interpretive survivals, not automatic Heian-period proof."
+  },
+  "cci_classes": {
+    "mandatory_requirement": "State only when the user requires a component, order, visible-edge behavior, or distinction from stripes.",
+    "explicit_prohibition": "Keep hard bans (modern obi, geisha/maiko, anime costume, stripe-as-layering) when the brief states them.",
+    "preference": "Seasonal kasane harmony, soft silk sheen, face-secondary hierarchy when asked.",
+    "flexible_artistic_decision": "Exact poetic kasane name, exact layer count beyond a stated minimum, face visibility, and whether blinds appear.",
+    "inferred_default": "Never invent a mandatory twelve-layer rule, named authenticated kasane chart, or woman-behind-blind composition."
+  },
+  "social_and_occasion_distinctions": {
+    "roles": [
+      "court woman / poet",
+      "court noble",
+      "lady-in-waiting or attendant within an aristocratic household",
+      "non-court commoner only when the brief explicitly leaves elite ceremonial dress"
+    ],
+    "occasions": [
+      "court interior / literary scene",
+      "poetry or letter-writing",
+      "formal ceremonial court presence when karaginu/mo-class outer pieces are requested",
+      "quieter residential or informal aristocratic dress without full ceremonial outer set"
+    ],
+    "gender_associated_systems": "Elite women’s formal nested robes and men’s sokutai-class court dress are historically distinct; do not interchange their silhouettes by default."
+  },
+  "garment_components": [
+    {
+      "id": "hitoe",
+      "role": "inner unlined robe / under layer relative to itsutsuginu stack",
+      "notes": "Often treated as the base cloth plane beneath nested colored robes."
+    },
+    {
+      "id": "itsutsuginu",
+      "role": "nested colored robe set whose edges read at collar, sleeves, and hem",
+      "notes": "Popular jūnihitoe talk often centers here; layer count is historically variable—do not hard-code twelve."
+    },
+    {
+      "id": "karaginu",
+      "role": "short formal outer jacket for high ceremonial women's dress",
+      "notes": "Formal marker; may be omitted in less ceremonial briefs."
+    },
+    {
+      "id": "mo",
+      "role": "trailing skirt-like formal train / apron piece for ceremonial dress",
+      "notes": "Formal marker; may be omitted in less ceremonial briefs."
+    },
+    {
+      "id": "hakama",
+      "role": "divided skirt / trouser-like lower garment under the robe stack when construction is shown",
+      "notes": "Include when lower-body construction matters; do not convert into modern hakama cosplay defaults."
+    },
+    {
+      "id": "sokutai",
+      "role": "men's formal court ensemble (round-necked outer robe with trousers)",
+      "notes": "Do not render male courtiers in women's itsutsuginu–karaginu–mo layering unless the brief explicitly invents a hybrid."
+    }
+  ],
+  "layering_relationships": {
+    "order_inner_to_outer_formal_women": [
+      "under-robe / hitoe-class base",
+      "nested itsutsuginu-class colored robes",
+      "optional formal karaginu",
+      "optional formal mo"
+    ],
+    "visible_edges": [
+      "collar stack",
+      "sleeve openings / cuffs",
+      "hem line"
+    ],
+    "typically_concealed": [
+      "full inner robe bodies beneath outer planes",
+      "construction seams that would read as modern tailoring"
+    ],
+    "overlap_and_occlusion": "Each outer robe should occlude most of the robe beneath it; chromatic bands should arise where a slightly shorter or shifted edge leaves an inner lip visible.",
+    "layering_versus_decoration": "Required nested geometry means true overlapping robe edges. Painted stripes, embroidered borders, or a single robe with multicolor trim are not substitutes when the brief demands layering."
+  },
+  "textile_and_color": {
+    "fiber": "Silk is the default elite court textile cue.",
+    "surface": "Soft nested silk planes with soft reflectance along fold crowns; credible thickness; gravity-consistent pooling; avoid plastic wetlook or couture bias-cut sheen.",
+    "kasane_no_irome": "Seasonal color-combination culture may inspire edge sequences. Treat named charts and modern reconstructions as interpretive unless the brief authenticates a specific source.",
+    "non_claims": [
+      "No universal mandatory layer count",
+      "No authenticated named kasane chart by default",
+      "No claim that later ceremonial survivals are excavated Heian garments"
+    ]
+  },
+  "interior_and_partition_relationships": {
+    "use_when_requested": [
+      "screened court interiors, mats, and low writing/reading arrangements",
+      "shinden-zukuri open residential grammar with moya/hisashi zones only when architecture is present",
+      "bamboo blinds (sudare/misu-class), curtains, and freestanding screens as optional partitions that can conceal and reveal figures",
+      "kichō-class curtains where a portable cloth screen is appropriate"
+    ],
+    "do_not_force": "A garment authoring enhancement must not require every Heian image to show a woman behind a blind or a full court interior."
+  },
+  "historical_exclusions_for_authoring": [
+    "Edo geisha styling as Heian court dress",
+    "modern kimono silhouette as direct Heian reconstruction",
+    "conspicuous modern obi styling, geisha/maiko iconography, or anime/fantasy Asia costume labeled as Heian court evidence",
+    "treating painted stripes, decorative borders, or piled unrelated fabric as a substitute for true nested robe-edge layering when layering is required",
+    "forcing a literal twelve-layer configuration, authenticated named kasane chart, or woman-behind-blind composition onto every Heian brief"
+  ],
+  "authoring_checklist": [
+    "Keep native EraPack selection as heian (production 1.0.0); put relationship detail in request/director using this reference.",
+    "Name required garment components once in actionable visual language.",
+    "State relative order (inner → outer) when layering is mandatory.",
+    "State which edges must remain distinguishable.",
+    "State that bands come from nested geometry, not stripes, when that distinction matters.",
+    "Separate formal outer pieces (karaginu/mo) from everyday nested robes when the occasion is less ceremonial.",
+    "Keep evaluation IDs, ops precedence, and research caveats out of provider-facing hybrids.",
+    "Preserve explicit user requirements even when they differ from conventional court defaults."
+  ],
+  "provider_facing_phrasing_helpers": {
+    "nested_edge_mechanism": "Favor nested silk robe logic with readable collar/sleeve/hem edge bands from true overlapping layers; do not flatten Heian court dress into a modern kimono costume, geisha styling, or striped fabric substitutes for layering.",
+    "living_scene_boundary": "Keep living Heian figures inside period-plausible aristocratic material culture: nested silk construction where garments matter, screened residential cues only when the setting supports them, and clear separation from Edo/modern kimono or fantasy costume defaults."
+  },
+  "concise_examples": {
+    "formal_court": "Adult aristocratic woman in historically informed itsutsuginu–karaginu–mo silk; at least three nested chromatic edge bands at collar and sleeves from true overlapping robes; long hair; quiet court interior optional.",
+    "less_ceremonial": "Adult aristocratic woman in nested silk robes without karaginu or mo; two readable sleeve-edge lips only; seated writing; no blinds required.",
+    "textile_detail": "Close view of nested sleeve openings showing three distinct silk edge lips with soft sheen and cloth thickness; no face; no modern kimono collar.",
+    "spatial_blind": "Court woman partly screened by a partially raised bamboo blind; garment-edge stack remains readable in the reveal gap; face secondary.",
+    "non_default_configuration": "User requires only two nested robes and forbids ceremonial karaginu/mo: preserve the two-layer mandate; do not upgrade to a full jūnihitoe set.",
+    "layered_not_striped": "User requires nested geometry: forbid interpreting the color bands as painted stripes on a single robe."
+  },
+  "sources": [
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/46509",
+      "supports": "long flowing hair and multilayered clothing as Heian court-woman conventions in later pictorial tradition"
+    },
+    {
+      "url": "https://www.kyohaku.go.jp/old/eng/theme/floor1_4/past/tex_20160203.html",
+      "supports": "Kyoto National Museum framing of Heian native court dress categories including sokutai and jūnihitoe"
+    },
+    {
+      "url": "https://www.kyohaku.go.jp/old/eng/project/gosho_2017.html",
+      "supports": "itsutsuginu–karaginu–mo formal women’s set named in classical-revival exhibition context; surviving displayed costume is not an excavated Heian textile"
+    },
+    {
+      "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202010/202010_06_en.html",
+      "supports": "itsutsuginu–karaginu–mo / jūnihitoe formal set; edge visibility; kasane seasonal combinations; caution against universal twelve-layer mandate"
+    },
+    {
+      "url": "https://chnm.gmu.edu/wwh/p/222.html",
+      "supports": "Genji emaki teaching source for layered sleeves/hems and bamboo-blind screening"
+    },
+    {
+      "url": "https://www.metmuseum.org/exhibitions/listings/2019/tale-of-genji/exhibition-galleries",
+      "supports": "misu, kichō, screens, and shinden residential partition grammar"
+    },
+    {
+      "url": "https://scholarsbank.uoregon.edu/xmlui/handle/1794/24941",
+      "supports": "academic discussion of sudare/misu and related partitions as concealment/revelation mediators in Heian women’s interiors"
+    }
+  ],
+  "limitations": [
+    "Does not compiler-enforce natural-language garment relationships.",
+    "Does not prove provider visual adherence.",
+    "Does not authenticate a named kasane chart or surviving Heian garment set.",
+    "Does not create multi-version EraPack selection; native runtime remains heian@1.0.0 only.",
+    "Generic Western assembly_rules.json layers remain separate; this reference is Heian-specific and must not be applied to unrelated clothing systems.",
+    "Automatic agent discovery is limited to reading this file via the wardrobe index; there is no runtime loader."
+  ],
+  "retained_from_rejected_native_candidate": {
+    "predecessor_commit": "a272d3fce6db5b24da39781a2c6fd19376ef5742",
+    "rejected_native_identity": "heian@1.1.0",
+    "retention_classes": [
+      "historical_context",
+      "garment_terminology",
+      "textile_and_color_relationships",
+      "layer_order_and_visibility_relationships",
+      "social_and_occasion_distinctions",
+      "interior_and_partition_relationships",
+      "historical_exclusions_and_source_qualifications"
+    ]
+  }
+}

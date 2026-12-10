@@ -38,4 +38,10 @@ Each item asks where current pack boundaries are too broad. Candidate sources ar
 | Mediterranean expansion | Which site, period, and medium distinctions can be supported without a generic classical blend? |
 | Later Persia/India/Europe/Africa/Americas | Which bounded traditions have adequate source coverage for an initial pack? |
 
+## Future architecture backlog (not active implementation)
+
+| Candidate | Missing functionality and implications | Status |
+| --- | --- | --- |
+| AIPF EraPack Multi-Version Retention | EraPack registry maps `id → single path` with no `id@version` resolver (unlike StylePacks). Enhancing an existing pack in place replaces the only loadable document, so prior pack bytes/`@x.y.z` identities are not independently selectable. Implications to assess later: versioned registry entries; exact historical definition resolution; unversioned reference policy; provenance reproducibility; packaging multiple versions; backward-compatible historical capability evolution. Observed in Heian garment enhancement correction: production `heian@1.0.0` must remain the native runtime definition until such retention exists. | Backlog only — not authorized for implementation here |
+
 For an active item, capture: **question; rationale; evidence needed; candidate sources; expected output; status**. Promotion requires review under [contributor guidance](CONTRIBUTING_MODULES.md) and [empirical/knowledge decisions](DECISIONS.md).
