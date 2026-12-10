@@ -143,6 +143,68 @@ def main():
         action='store_true',
         help='Show the Heian EraPack + manual garment authoring discovery path',
     )
+    skills_p = sub.add_parser(
+        'skills',
+        help='Install or inspect Agent Skills entry points from canonical skills/',
+    )
+    skills_sub = skills_p.add_subparsers(dest='skills_cmd', required=True)
+    sp = skills_sub.add_parser('list', help='List canonical skill packages in this checkout')
+    sp.add_argument('--project-root', default='.', help='Project root (default: cwd)')
+    sp.add_argument(
+        '--source-root',
+        help='Checkout containing canonical skills/ (default: project-root or this package checkout)',
+    )
+    sp = skills_sub.add_parser(
+        'status',
+        help='Show project-local installation status under .agents/skills',
+    )
+    sp.add_argument('--project-root', default='.', help='Project root (default: cwd)')
+    sp.add_argument(
+        '--source-root',
+        help='Checkout containing canonical skills/ (default: project-root or this package checkout)',
+    )
+    sp.add_argument(
+        '--destination',
+        default='.agents/skills',
+        help='Project-relative destination (default: .agents/skills)',
+    )
+    sp = skills_sub.add_parser(
+        'install',
+        help='Copy canonical skills into a project Agent Skills directory',
+    )
+    sp.add_argument(
+        'skill',
+        nargs='*',
+        help='Skill name(s); default: all supported skills',
+    )
+    sp.add_argument('--project-root', default='.', help='Project root (default: cwd)')
+    sp.add_argument(
+        '--source-root',
+        help='Checkout containing canonical skills/ (default: project-root or this package checkout)',
+    )
+    sp.add_argument(
+        '--destination',
+        default='.agents/skills',
+        help='Project-relative destination (default: .agents/skills)',
+    )
+    sp.add_argument('--dry-run', action='store_true', help='Print plan only; do not copy')
+    sp.add_argument(
+        '--force',
+        action='store_true',
+        help='Overwrite an existing unmanaged destination directory',
+    )
+    sp = skills_sub.add_parser(
+        'uninstall',
+        help='Remove installer-managed skill directories only',
+    )
+    sp.add_argument('skill', nargs='*', help='Skill name(s); default: all supported')
+    sp.add_argument('--project-root', default='.', help='Project root (default: cwd)')
+    sp.add_argument(
+        '--destination',
+        default='.agents/skills',
+        help='Project-relative destination (default: .agents/skills)',
+    )
+    sp.add_argument('--dry-run', action='store_true', help='Print plan only; do not delete')
     p=sub.add_parser('experiment-plan'); p.add_argument('experiment')
     p=sub.add_parser('experiment-inventory')
     p=sub.add_parser('benchmark-report')
@@ -403,6 +465,66 @@ def main():
             classification=args.classification,
         )
         _dump({'capabilities': rows, 'count': len(rows)}); return
+    if args.cmd == 'skills':
+        from pathlib import Path as _Path
+        from .skills_install import (
+            discover_skill_sources,
+            install_skills,
+            repository_root_from_package,
+            status_skills,
+            uninstall_skills,
+        )
+        project_root = _Path(getattr(args, 'project_root', '.')).expanduser().resolve()
+
+        def _canonical_repo_root() -> _Path | None:
+            source_root = getattr(args, 'source_root', None)
+            if source_root:
+                return _Path(source_root).expanduser().resolve()
+            if (project_root / 'skills').is_dir():
+                return project_root
+            return repository_root_from_package()
+
+        if args.skills_cmd == 'list':
+            rows = [
+                {'name': s.name, 'path': str(s.path)}
+                for s in discover_skill_sources(repo_root=_canonical_repo_root())
+            ]
+            _dump({'skills': rows, 'count': len(rows)}); return
+        if args.skills_cmd == 'status':
+            dest = _Path(getattr(args, 'destination', '.agents/skills'))
+            _dump(
+                status_skills(
+                    project_root=project_root,
+                    destination_rel=dest,
+                    repo_root=_canonical_repo_root(),
+                )
+            )
+            return
+        if args.skills_cmd == 'install':
+            dest = _Path(args.destination)
+            names = list(args.skill) if args.skill else None
+            result = install_skills(
+                project_root=project_root,
+                skills=names,
+                destination_rel=dest,
+                force=bool(args.force),
+                dry_run=bool(args.dry_run),
+                repo_root=_canonical_repo_root(),
+            )
+            _dump(result)
+            raise SystemExit(0 if result.get('ok') else 1)
+        if args.skills_cmd == 'uninstall':
+            dest = _Path(args.destination)
+            names = list(args.skill) if args.skill else None
+            result = uninstall_skills(
+                project_root=project_root,
+                skills=names,
+                destination_rel=dest,
+                dry_run=bool(args.dry_run),
+            )
+            _dump(result)
+            raise SystemExit(0 if result.get('ok') else 1)
+        ap.error(f'unknown skills subcommand: {args.skills_cmd}')
     if args.cmd=='experiment-plan': _dump(plan_experiment(load_experiment(args.experiment))); return
     if args.cmd=='experiment-inventory': _dump(experiment_inventory()); return
     if args.cmd=='benchmark-report': _dump(benchmark_report()); return

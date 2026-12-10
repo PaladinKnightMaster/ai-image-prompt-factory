@@ -22,12 +22,13 @@ Fairytale Noir remains an **exploratory aesthetic family**, not an authenticated
 
 | Surface | How |
 |---|---|
-| This repository | Source of truth at `skills/aipf-fairytale-noir/` |
-| Cursor / Claude Code / Codex Agent Skills | Copy or symlink this folder into the client’s skills directory so `SKILL.md` is discoverable |
+| This repository | Canonical source at `skills/aipf-fairytale-noir/` |
+| Cursor / Agent Skills (preferred) | `aipf skills install aipf-fairytale-noir` → project `.agents/skills/` (see [`docs/AGENT_SKILL_INSTALLATION.md`](../../docs/AGENT_SKILL_INSTALLATION.md)) |
+| Manual copy | Copy this folder into the client’s `.agents/skills/` (or `.cursor/skills/`) keeping relative `references/` |
 | ChatGPT Images | No automatic load—generate a Path B prompt here, then paste |
 | `pip` wheel | Pilot skill folder **not** wheel-packaged; Path A uses checkout or separately installed `aipf` (StylePack knowledge ships when inventoried) |
 
-Repository presence alone does not prove every agent auto-discovers the skill.
+Repository presence alone does not prove every agent auto-discovers the skill. Prefer named `/aipf-fairytale-noir` invocation after install; treat contextual auto-invocation as verified only when observed.
 
 ## Invoke (examples)
 

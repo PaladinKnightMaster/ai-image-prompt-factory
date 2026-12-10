@@ -133,6 +133,17 @@ python website/generate_gallery.py
 ```
 
 
+## Agent host installation
+
+This root file is the in-checkout runtime contract. For Agent Skills hosts, install the canonical entry points from `skills/` (no absolute paths):
+
+```bash
+aipf skills install --dry-run
+aipf skills install
+```
+
+See `docs/AGENT_SKILL_INSTALLATION.md` and `skills/ai-image-prompt-factory/`.
+
 ## V3.3 empirical lab
 
 Historical/material evidence and empirical prompt mechanisms are separate knowledge systems. Internal source examples may suggest VisualPatterns, but observed patterns are not automatically compiler-eligible. Load only validated, relevant patterns when `visual_patterns.enable_validated` or explicit pattern IDs request them. The internal corpus is development-time intelligence and must never be bulk-loaded for ordinary runtime requests.

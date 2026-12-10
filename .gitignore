@@ -14,3 +14,6 @@ build/
 !cases/**/output.*
 # Build-time derived knowledge copy; canonical trees remain at repository root.
 src/aipf/_knowledge/
+# Installer-managed Agent Skills copies (canonical sources remain under skills/).
+.agents/skills/ai-image-prompt-factory/
+.agents/skills/aipf-fairytale-noir/

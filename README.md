@@ -73,6 +73,16 @@ aipf prompt-audit path/to/prompt.txt
 Creative capability discovery and authoring routing:
 [`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](docs/CREATIVE_CAPABILITY_DISCOVERY.md).
 
+Agent Skills host installation (no absolute paths):
+
+```bash
+aipf skills install --dry-run
+aipf skills install
+aipf skills status
+```
+
+See [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).
+
 Compile a case:
 
 ```bash
