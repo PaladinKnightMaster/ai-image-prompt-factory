@@ -1,4 +1,4 @@
-# AI Image Prompt Factory V3.3
+# AI Image Prompt Factory V3.4
 [![CI](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/workflows/ci.yml/badge.svg)](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/workflows/ci.yml)
 [![GitHub Pages](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/workflows/pages.yml/badge.svg)](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/workflows/pages.yml)
 [![Latest Release](https://img.shields.io/github/v/release/PaladinKnightMaster/ai-image-prompt-factory)](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/releases/latest)
@@ -7,9 +7,11 @@
 
 **[View the public benchmark gallery →](https://paladinknightmaster.github.io/ai-image-prompt-factory/)**
 
+**V3.4** consolidates post-V3.3 creative intelligence on a stable product label: capability discovery, native StylePack foundation, PromptRecipe workflows, and Agent Skills installation (including wheel-packaged skill sources). See [QUICK_START.md](docs/QUICK_START.md) and [RELEASE_NOTES_V3.4.md](docs/RELEASE_NOTES_V3.4.md). Default creative compiler remains `3.2.0`.
+
 **Empirical Lab** - an installable, agentic GPT Image 2 prompt compiler and controlled visual-research environment combining evidence-backed historical/material reasoning, preregistered prompt experiments, frozen fixtures, reviewer/blind evaluation, execution provenance, replication, transfer testing, and first-party benchmarks.
 
-V3.3 does **not** ship the private 606-image research corpus or private frozen reference images in the public release. It ships public metadata, eligible fixture specifications, result records, provenance-aware tooling, and reconnects to private development assets through configured paths.
+V3.4 (like V3.3) does **not** ship the private 606-image research corpus or private frozen reference images in the public release. It ships public metadata, eligible fixture specifications, result records, provenance-aware tooling, and reconnects to private development assets through configured paths.
 
 ## V3.3 in one sentence
 
@@ -81,7 +83,9 @@ aipf skills install
 aipf skills status
 ```
 
-See [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).
+First-use guide: [`docs/QUICK_START.md`](docs/QUICK_START.md).  
+Skill install details: [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).  
+V3.4 release notes: [`docs/RELEASE_NOTES_V3.4.md`](docs/RELEASE_NOTES_V3.4.md).
 
 Compile a case:
 

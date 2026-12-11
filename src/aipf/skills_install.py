@@ -1,8 +1,10 @@
 """Project-local Agent Skills installation helpers for AIPF.
 
-Canonical skill sources live under repository ``skills/``. Host discovery
-paths such as ``.agents/skills/`` receive installer-owned copies. Python
-wheel installation does not register Cursor/Agent Skills by itself.
+Canonical skill sources live under repository ``skills/``. Installed wheels
+may also ship a derived copy under ``aipf/_skills`` for installer use.
+Host discovery paths such as ``.agents/skills/`` receive installer-owned
+copies. Python package installation does not register Cursor/Agent Skills by
+itself — run ``aipf skills install`` after installing the engine.
 """
 
 from __future__ import annotations
@@ -22,28 +24,59 @@ SUPPORTED_SKILLS = ("ai-image-prompt-factory", "aipf-fairytale-noir")
 class SkillSource:
     name: str
     path: Path
+    origin: str = "checkout"  # checkout | packaged | source-root
 
 
 def repository_root_from_package() -> Path | None:
     """Best-effort checkout root when running from an editable/source tree."""
-    # src/aipf/skills_install.py -> src/aipf -> src -> root
     candidate = Path(__file__).resolve().parents[2]
     if (candidate / "skills").is_dir() and (candidate / "pyproject.toml").is_file():
         return candidate
     return None
 
 
-def discover_skill_sources(repo_root: Path | None = None) -> list[SkillSource]:
-    root = repo_root or repository_root_from_package()
-    if root is None:
-        return []
-    skills_dir = root / "skills"
+def packaged_skills_root() -> Path | None:
+    """Filesystem path to wheel-staged skills under ``aipf/_skills``, if present."""
+    root = Path(__file__).resolve().parent / "_skills"
+    if (root / "ai-image-prompt-factory" / "SKILL.md").is_file():
+        return root
+    return None
+
+
+def _sources_from_skills_dir(skills_dir: Path, *, origin: str) -> list[SkillSource]:
     out: list[SkillSource] = []
     for name in SUPPORTED_SKILLS:
         path = skills_dir / name
         if (path / "SKILL.md").is_file():
-            out.append(SkillSource(name=name, path=path))
+            out.append(SkillSource(name=name, path=path, origin=origin))
     return out
+
+
+def discover_skill_sources(repo_root: Path | None = None) -> list[SkillSource]:
+    """Resolve skill sources with precedence: explicit root → checkout → packaged."""
+    if repo_root is not None:
+        root = Path(repo_root)
+        skills_dir = root / "skills"
+        if skills_dir.is_dir():
+            found = _sources_from_skills_dir(skills_dir, origin="source-root")
+            if found:
+                return found
+        # Allow pointing --source-root directly at a directory that already
+        # contains skill folders (including packaged `_skills` materializations).
+        direct = _sources_from_skills_dir(root, origin="source-root")
+        if direct:
+            return direct
+
+    checkout = repository_root_from_package()
+    if checkout is not None:
+        found = _sources_from_skills_dir(checkout / "skills", origin="checkout")
+        if found:
+            return found
+
+    packaged = packaged_skills_root()
+    if packaged is not None:
+        return _sources_from_skills_dir(packaged, origin="packaged")
+    return []
 
 
 def resolve_project_destination(project_root: Path, dest_rel: Path | None = None) -> Path:
@@ -58,6 +91,7 @@ def _marker_payload(skill: SkillSource, destination: Path) -> dict[str, Any]:
         "installer": "aipf.skills_install",
         "skill_name": skill.name,
         "canonical_source": str(skill.path.as_posix()),
+        "source_origin": skill.origin,
         "installed_path": str(destination.as_posix()),
         "managed": True,
     }
@@ -66,7 +100,11 @@ def _marker_payload(skill: SkillSource, destination: Path) -> dict[str, Any]:
 def _copy_tree(src: Path, dst: Path) -> None:
     if dst.exists():
         shutil.rmtree(dst)
-    shutil.copytree(src, dst)
+    shutil.copytree(
+        src,
+        dst,
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".aipf-skill-install.json"),
+    )
 
 
 def plan_install(
@@ -79,7 +117,7 @@ def plan_install(
 ) -> dict[str, Any]:
     """Return an inspectable installation plan (dry-run friendly)."""
     root = Path(project_root).resolve()
-    sources = {s.name: s for s in discover_skill_sources(repo_root=repo_root or root)}
+    sources = {s.name: s for s in discover_skill_sources(repo_root=repo_root)}
     wanted = list(skills) if skills else list(SUPPORTED_SKILLS)
     dest_root = resolve_project_destination(root, destination_rel)
     actions: list[dict[str, Any]] = []
@@ -100,6 +138,7 @@ def plan_install(
                     "skill": name,
                     "action": "collision",
                     "source": str(src.path),
+                    "source_origin": src.origin,
                     "destination": str(target),
                     "error": "destination exists and is not installer-managed; refuse without --force",
                 }
@@ -111,6 +150,7 @@ def plan_install(
                 "skill": name,
                 "action": "replace" if exists else "create",
                 "source": str(src.path),
+                "source_origin": src.origin,
                 "destination": str(target),
                 "managed_overwrite": bool(exists and managed),
                 "forced_overwrite": bool(exists and not managed and force),
@@ -150,7 +190,7 @@ def install_skills(
         return plan
 
     root = Path(project_root).resolve()
-    sources = {s.name: s for s in discover_skill_sources(repo_root=repo_root or root)}
+    sources = {s.name: s for s in discover_skill_sources(repo_root=repo_root)}
     dest_root = Path(plan["destination_root"])
     dest_root.mkdir(parents=True, exist_ok=True)
     installed: list[dict[str, Any]] = []
@@ -173,6 +213,7 @@ def install_skills(
                 "skill": name,
                 "destination": str(target),
                 "action": action["action"],
+                "source_origin": src.origin,
             }
         )
 
@@ -193,16 +234,21 @@ def status_skills(
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     root = Path(project_root).resolve()
-    sources = discover_skill_sources(repo_root=repo_root or root)
+    sources = discover_skill_sources(repo_root=repo_root)
     dest_root = resolve_project_destination(root, destination_rel)
     rows = []
-    for src in sources:
-        target = dest_root / src.name
+    # Always report supported skill slots, even if a source is missing.
+    by_name = {s.name: s for s in sources}
+    for name in SUPPORTED_SKILLS:
+        src = by_name.get(name)
+        target = dest_root / name
         marker = target / INSTALL_MARKER
         rows.append(
             {
-                "skill": src.name,
-                "canonical": str(src.path),
+                "skill": name,
+                "canonical": str(src.path) if src else None,
+                "source_origin": src.origin if src else None,
+                "source_available": src is not None,
                 "installed": target.is_dir() and (target / "SKILL.md").is_file(),
                 "installed_path": str(target) if target.exists() else None,
                 "installer_managed": marker.is_file(),

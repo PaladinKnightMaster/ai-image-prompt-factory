@@ -11,17 +11,20 @@ from aipf_packaging.stage_knowledge import (
     rewrite_tree_knowledge_to_canonical,
     stage_knowledge,
 )
+from aipf_packaging.stage_skills import stage_skills
 
 
 class build_py(_build_py):
     def run(self) -> None:
         stage_knowledge()
+        stage_skills()
         super().run()
 
 
 class sdist(_sdist):
     def run(self) -> None:
         stage_knowledge()
+        stage_skills()
         super().run()
 
     def make_distribution(self) -> None:

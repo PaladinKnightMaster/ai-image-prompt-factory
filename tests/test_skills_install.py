@@ -146,3 +146,26 @@ def test_cli_install_into_foreign_project(tmp_path: Path):
     assert data["ok"] is True
     assert (project / ".agents" / "skills" / "ai-image-prompt-factory" / "SKILL.md").is_file()
     assert (project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "foundation.md").is_file()
+
+
+def test_stage_and_packaged_skill_install(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    sys.path.insert(0, str(ROOT))
+    from aipf_packaging.stage_skills import stage_skills
+    from aipf import skills_install as si
+
+    staged = stage_skills(root=ROOT)
+    assert (staged / "ai-image-prompt-factory" / "SKILL.md").is_file()
+    assert (staged / "skill_inventory.json").is_file()
+
+    # Simulate wheel-only resolution: no checkout root, packaged `_skills` present.
+    monkeypatch.setattr(si, "repository_root_from_package", lambda: None)
+    monkeypatch.setattr(si, "packaged_skills_root", lambda: staged)
+    sources = {s.name: s for s in si.discover_skill_sources(repo_root=None)}
+    assert sources["aipf-fairytale-noir"].origin == "packaged"
+
+    project = tmp_path / "wheel-user"
+    project.mkdir()
+    result = si.install_skills(project_root=project, repo_root=None, dry_run=False)
+    assert result["ok"] is True
+    assert result["installed"][0]["source_origin"] == "packaged"
+    assert (project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "foundation.md").is_file()
