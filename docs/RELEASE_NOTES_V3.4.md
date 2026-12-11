@@ -50,8 +50,7 @@ V3.4 consolidates post-V3.3 engineering into a coherent creative-intelligence pr
 - E01 demonstrated relative entry + compile, not host `/` slash-command proof
 - Provider image adherence not validated by this release
 - No claim of universal artistic quality improvement
-- Automated release workflow (`release.yml`) failed archive validation on the tag-triggered run (`test_sdist_excludes_uninventoried_canary` in a non-Git extract). Published wheel/sdist identities were manually verified independently. Future repair: `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01`.
-- Backlog retained: EraPack multi-version, MCP/semantic search, CR-026, EXP-019 science, etc.
+- Historical tag-triggered `release.yml` run failed archive validation (`test_sdist_excludes_uninventoried_canary` in a non-Git extract). Published wheel/sdist identities were manually verified independently and remain the immutable `v3.4.0` artifacts. Subsequent archive-compatibility repair targets automation only and does not replace published assets.- Backlog retained: EraPack multi-version, MCP/semantic search, CR-026, EXP-019 science, etc.
 ## Upgrade instructions
 
 ```bash
