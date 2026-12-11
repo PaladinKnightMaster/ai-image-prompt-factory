@@ -36,8 +36,11 @@ def test_pg02_pg03_creative_gallery_and_prompt_library(tmp_path: Path):
     assert "Creative Gallery" in html
     assert "Prompt Library" in html
     assert "Copy prompt" in html
+    assert 'data-copy-prompt' in html
+    assert 'data-prompt-viewer' in html
     assert "pub-demo-ink-threshold-01" in html
     assert (out / "assets" / "creative" / "pub-demo-ink-threshold-01.svg").exists()
+    assert "aipf-lightbox" in html or "data-lightbox-src" in html
 
 
 def test_pg05_capability_linkage(tmp_path: Path):

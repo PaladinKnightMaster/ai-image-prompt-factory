@@ -17,6 +17,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "website"))
+from aipf_ui import (  # noqa: E402
+    SHARED_CSS,
+    PROMPT_VIEWER_JS,
+    aesthetic_principle,
+    card_aspect_class,
+    chip_html,
+    display_style_label,
+    humanize_token,
+    prompt_viewer_html,
+    short_subject,
+)
+
 DEFAULT_OUT = ROOT / "website" / "generated"
 DEFAULT_CREATIVE = ROOT / "website" / "data" / "creative_cards.public.json"
 PUBLIC_STATUSES = {"publishable", "first_party", "generated_by_project"}
@@ -222,42 +235,7 @@ def public_creative_index(cards: list[dict], image_map: dict[str, str]) -> dict:
 
 
 def _css() -> str:
-    return """
-:root{--bg:#f3efe7;--ink:#1c232b;--muted:#5c6570;--card:#fffdf8;--line:#d9d0c3;--accent:#6a4e35;--accent2:#2f4a5f}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#efe8dc,#f7f4ee 28%,#f3efe7);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
-a{color:var(--accent2)}header,main,footer{max-width:1180px;margin:auto;padding:28px 22px}
-.topnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.topnav a{text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font:13px/1.2 system-ui,Segoe UI,sans-serif;color:var(--ink)}
-.topnav a.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.eyebrow{text-transform:uppercase;letter-spacing:.08em;font:12px/1.2 system-ui,Segoe UI,sans-serif;color:var(--muted)}
-h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.03em;line-height:1.02;margin:.2em 0}
-.lede{max-width:46rem;color:var(--muted);font-size:18px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
-input[type=search],select,button{font:14px/1.2 system-ui,Segoe UI,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%;min-width:0}
-.toolbar input[type=search],.toolbar select{flex:1 1 160px;width:100%}
-button{cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(40,30,20,.05);display:flex;flex-direction:column}
-.card .media{background:#e8e1d5;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.card.landscape .media{aspect-ratio:16/9}.card.square .media{aspect-ratio:1/1}.card.portrait23 .media{aspect-ratio:2/3}
-.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:22px;line-height:1.2;margin:0}
-.meta{color:var(--muted);font:12px/1.4 system-ui,Segoe UI,sans-serif}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font:11px/1.2 system-ui,Segoe UI,sans-serif;color:var(--accent)}
-details{margin-top:6px}summary{cursor:pointer;font-weight:650}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f0e8;padding:12px;border-radius:10px;max-height:320px;overflow:auto}
-code,.meta{overflow-wrap:anywhere;word-break:break-word}
-.copyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted);background:rgba(255,255,255,.45)}
-.section{display:none}.section.active{display:block}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.list{display:grid;gap:10px}.list article{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
-footer{color:var(--muted);font:13px/1.45 system-ui,Segoe UI,sans-serif}
-:focus-visible{outline:3px solid #1d4f91;outline-offset:2px}
-a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible),select:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
-@media (max-width:640px){header,main,footer{padding:20px 14px}.card h2{font-size:20px}}
-"""
+    return SHARED_CSS
 
 
 def _nav(active: str) -> str:
@@ -276,22 +254,7 @@ def _nav(active: str) -> str:
 
 
 def _card_aspect_class(card: dict) -> str:
-    """Map recorded aspect / id hints to CSS frame classes."""
-    raw = str(card.get("aspect_ratio") or "").strip().lower().replace(" ", "")
-    cid = str(card.get("id") or "").lower()
-    hints = f"{raw} {cid}"
-    if any(x in hints for x in ("16:9", "16x9", "landscape")):
-        return "landscape"
-    if any(x in hints for x in ("1:1", "1x1", "square")):
-        return "square"
-    if any(x in hints for x in ("2:3", "2x3")):
-        return "portrait23"
-    if any(x in hints for x in ("3:2", "3x2")):
-        return "landscape"
-    if any(x in hints for x in ("9:16", "9x16")):
-        return "portrait23"
-    # default vertical gallery frame
-    return "portrait"
+    return card_aspect_class(card)
 
 
 def render_html(research, creative, caps, image_map, *, private_mode: bool) -> str:
@@ -300,13 +263,29 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
         aspect = _card_aspect_class(c)
         title = c.get("title") or c["id"]
         desc = c.get("short_description") or ""
+        style_label = display_style_label(c)
+        principle = aesthetic_principle(c)
+        subj = short_subject(c)
         img_rel = image_map.get(c["id"])
-        media = (
-            f'<img src="{html.escape(img_rel)}" alt="{html.escape((c.get("image") or {}).get("alt") or title)}">'
-            if img_rel
-            else '<div class="empty">Image unavailable</div>'
-        )
-        cats = "".join(f"<span>{html.escape(str(x))}</span>" for x in (c.get("categories") or []))
+        alt = (c.get("image") or {}).get("alt") or title
+        if img_rel:
+            media = (
+                f'<div class="media" role="button" tabindex="0" data-lightbox-src="{html.escape(img_rel)}" '
+                f'data-lightbox-alt="{html.escape(alt)}" data-lightbox-cap="{html.escape(title)}">'
+                f'<img src="{html.escape(img_rel)}" alt="{html.escape(alt)}" loading="lazy"></div>'
+            )
+        else:
+            media = '<div class="media"><div class="empty">Image unavailable</div></div>'
+        chip_labels = [
+            style_label,
+            humanize_token(c.get("medium_or_method")),
+            humanize_token(c.get("historical_context")),
+            humanize_token(str(c.get("aspect_ratio") or c.get("composition") or "")),
+        ]
+        for cat in c.get("categories") or []:
+            h = humanize_token(str(cat))
+            if h and h.lower() not in {x.lower() for x in chip_labels if x} and h.lower() != "new generation":
+                chip_labels.append(h)
         prompt = (c.get("approved_prompt") or {}).get("text") or ""
         prompt_id = (c.get("approved_prompt") or {}).get("identity") or "UNSPECIFIED"
         hist_caps = ", ".join(
@@ -319,31 +298,35 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
         recipe = c.get("recipe_reference") or "none"
         data_attrs = " ".join(
             [
-                f'data-style="{html.escape(str(c.get("artistic_style") or ""))}"',
-                f'data-medium="{html.escape(str(c.get("medium_or_method") or ""))}"',
-                f'data-subject="{html.escape(str(c.get("subject") or ""))}"',
-                f'data-era="{html.escape(str(c.get("historical_context") or ""))}"',
+                f'data-style="{html.escape(style_label)}"',
+                f'data-medium="{html.escape(humanize_token(c.get("medium_or_method")))}"',
+                f'data-subject="{html.escape(subj or desc[:80])}"',
+                f'data-era="{html.escape(humanize_token(c.get("historical_context")))}"',
                 f'data-categories="{html.escape(" ".join(c.get("categories") or []))}"',
                 f'data-text="{html.escape((title + " " + desc).lower())}"',
             ]
         )
+        principle_html = f'<p class="meta"><b>Aesthetic principle:</b> {html.escape(principle)}</p>' if principle else ""
+        subj_html = f'<p class="meta"><b>Subject:</b> {html.escape(subj)}</p>' if subj else ""
         creative_cards.append(
             f'''<article class="card {aspect}" {data_attrs} data-card-id="{html.escape(c["id"])}">
-  <div class="media">{media}</div>
+  {media}
   <div class="body">
     <div class="eyebrow">{html.escape(c.get("output_classification") or "creative")}</div>
     <h2>{html.escape(title)}</h2>
     <p>{html.escape(desc)}</p>
-    <div class="chips">{cats}<span>{html.escape(str(c.get("medium_or_method") or ""))}</span></div>
+    {principle_html}{subj_html}
+    <div class="chips">{chip_html(chip_labels)}</div>
     <div class="meta">Correspondence: {html.escape(str(c.get("prompt_image_correspondence") or "—"))} · Provider verification: {html.escape(str(c.get("provider_submission_verification_status") or "—"))}</div>
-    <div class="copyrow"><button type="button" data-copy="{html.escape(prompt)}">Copy prompt</button><span class="meta">{html.escape(prompt_id)}</span></div>
-    <details><summary>Prompt</summary><pre>{html.escape(prompt)}</pre></details>
-    <details><summary>Provenance</summary>
+    {prompt_viewer_html(prompt_text=prompt, prompt_identity=prompt_id, heading="Prompt")}
+    <details class="tech"><summary>Recipe &amp; capabilities</summary>
       <p><b>Historical capabilities:</b> {html.escape(hist_caps)}</p>
       <p><b>Modern related (discovery only):</b> {html.escape(modern)}</p>
       <p><b>Skills:</b> {html.escape(skills)}</p>
       <p><b>Recipe:</b> {html.escape(str(recipe))}</p>
       <p><b>Compiler (historical):</b> {html.escape(str(c.get("historical_compiler_identity") or "not recorded"))}</p>
+    </details>
+    <details class="tech"><summary>Provenance &amp; rights</summary>
       <p><b>Rights:</b> {html.escape(str(c.get("rights_and_reuse") or "—"))}</p>
       <p><b>Limitations:</b> {html.escape("; ".join(c.get("known_limitations") or []) or "—")}</p>
     </details>
@@ -396,7 +379,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
     )
 
     mode_banner = (
-        '<p class="panel" style="border-color:#a15c38;background:#fff6ef"><b>Private owner preview</b> — contains records not authorized for public Pages deployment.</p>'
+        '<p class="banner-private"><b>Private owner preview</b> — contains records not authorized for public Pages deployment.</p>'
         if private_mode
         else ""
     )
@@ -477,6 +460,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
 <footer>
   <p>AI Image Prompt Factory v{html.escape(str(caps.get("product_version") or "3.4.0"))}. Default public build fails closed for unauthorized creative records. Internal source corpora are never copied by this generator.</p>
 </footer>
+<script>{PROMPT_VIEWER_JS}</script>
 <script>
 const $ = (id) => document.getElementById(id);
 const sections = [...document.querySelectorAll('.section')];
@@ -516,43 +500,31 @@ function applyCreativeFilters(){{
 ['q','f-style','f-medium','f-cat'].forEach(id => $(id).addEventListener('input', applyCreativeFilters));
 $('reset-filters').addEventListener('click', () => {{ $('q').value=''; $('f-style').value=''; $('f-medium').value=''; $('f-cat').value=''; applyCreativeFilters(); }});
 
-// Prompt library derived from creative cards
+// Prompt library derived from creative cards (full prompt via data-prompt-full)
 const plist = $('prompt-list');
 for (const c of cards) {{
   const title = c.querySelector('h2')?.textContent || c.dataset.cardId;
-  const pre = c.querySelector('details pre');
-  const prompt = pre ? pre.textContent : '';
+  const viewer = c.querySelector('[data-prompt-viewer]');
+  const prompt = viewer ? (viewer.getAttribute('data-prompt-full') || '') : '';
+  const identity = viewer?.querySelector('.chip')?.textContent || 'Prompt';
   const art = document.createElement('article');
-  art.innerHTML = `<h3>${{title}}</h3><div class="meta">Card <code>${{c.dataset.cardId}}</code></div><div class="copyrow"><button type="button" data-copy="">Copy prompt</button><a href="#creative">View artwork</a></div><pre></pre>`;
-  art.querySelector('pre').textContent = prompt;
-  art.querySelector('button').dataset.copy = prompt;
+  art.innerHTML = `<h3></h3><div class="meta">Card <code></code> · <a href="#creative">View artwork</a></div><div class="prompt-slot"></div>`;
+  art.querySelector('h3').textContent = title;
+  art.querySelector('code').textContent = c.dataset.cardId || '';
+  const slot = art.querySelector('.prompt-slot');
+  if (viewer) {{
+    const clone = viewer.cloneNode(true);
+    clone.querySelectorAll('[data-prompt-viewer], [data-prompt-viewer] *').forEach(() => {{}});
+    delete clone.dataset.bound;
+    slot.appendChild(clone);
+  }} else slot.innerHTML = `<pre></pre>`;
   plist.appendChild(art);
 }}
-
-async function copyText(text) {{
-  if (navigator.clipboard && window.isSecureContext) {{
-    try {{ await navigator.clipboard.writeText(text); return true; }} catch {{}}
-  }}
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'fixed';
-  ta.style.left = '-9999px';
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try {{ ok = document.execCommand('copy'); }} catch {{ ok = false; }}
-  ta.remove();
-  return ok;
+if (window.AIPFUI) {{
+  document.querySelectorAll('[data-prompt-viewer]').forEach(el => {{ delete el.dataset.bound; }});
+  AIPFUI.bindPromptViewers(document);
+  AIPFUI.bindLightbox(document);
 }}
-document.body.addEventListener('click', async (e) => {{
-  const btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  const text = btn.getAttribute('data-copy') || '';
-  const ok = await copyText(text);
-  btn.textContent = ok ? 'Copied' : 'Copy failed';
-  setTimeout(() => btn.textContent = 'Copy prompt', 1200);
-}});
 
 for (const id of ['r-group','r-era','r-method']) {{
   $(id).addEventListener('change', () => {{

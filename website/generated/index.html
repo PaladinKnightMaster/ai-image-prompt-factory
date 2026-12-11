@@ -2,40 +2,67 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Image Prompt Factory 3.4.0</title>
 <style>
-:root{--bg:#f3efe7;--ink:#1c232b;--muted:#5c6570;--card:#fffdf8;--line:#d9d0c3;--accent:#6a4e35;--accent2:#2f4a5f}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#efe8dc,#f7f4ee 28%,#f3efe7);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
-a{color:var(--accent2)}header,main,footer{max-width:1180px;margin:auto;padding:28px 22px}
-.topnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
-.topnav a{text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font:13px/1.2 system-ui,Segoe UI,sans-serif;color:var(--ink)}
+:root{
+  --bg:#f5f6f8;--ink:#14171c;--muted:#5a6472;--card:#ffffff;--line:#d5dae2;
+  --accent:#1b5f5a;--accent-soft:#eef5f4;--chip-border:#b7d0cd;--warn:#8a3b12;
+  --warn-bg:#fff6ef;--graphite:#0e1014;--focus:#1d4f91;
+  --sans:"Segoe UI",system-ui,sans-serif;--display:Georgia,"Iowan Old Style","Palatino Linotype",serif;--mono:ui-monospace,Cascadia Code,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible),select:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
+header,main,footer{max-width:1180px;margin:auto;padding:24px 22px}
+.topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.topnav a{text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font:13px/1.2 var(--sans);color:var(--ink)}
 .topnav a.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.eyebrow{text-transform:uppercase;letter-spacing:.08em;font:12px/1.2 system-ui,Segoe UI,sans-serif;color:var(--muted)}
-h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.03em;line-height:1.02;margin:.2em 0}
-.lede{max-width:46rem;color:var(--muted);font-size:18px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
-input[type=search],select,button{font:14px/1.2 system-ui,Segoe UI,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;max-width:100%;min-width:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.06em;font:12px/1.2 var(--sans);color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:650;letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.08;margin:.15em 0}
+.lede{max-width:46rem;color:var(--muted);font-size:1.02rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+input[type=search],select,button,.btn-secondary,.btn-ghost{font:14px/1.2 var(--sans);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%;min-width:0}
 .toolbar input[type=search],.toolbar select{flex:1 1 160px;width:100%}
 button{cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-secondary{background:var(--card);color:var(--ink);cursor:pointer}
+.btn-secondary[data-state=ok]{border-color:var(--chip-border);color:var(--accent)}
+.btn-secondary[data-state=fail]{color:var(--muted)}
+.btn-ghost{background:transparent;color:var(--accent);border-color:transparent;cursor:pointer;padding:9px 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(40,30,20,.05);display:flex;flex-direction:column}
-.card .media{background:#e8e1d5;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card:hover{border-color:var(--chip-border);box-shadow:0 10px 28px rgba(14,16,20,.06)}
+.card .media{background:var(--graphite);aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.card img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .card.landscape .media{aspect-ratio:16/9}.card.square .media{aspect-ratio:1/1}.card.portrait23 .media{aspect-ratio:2/3}
-.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h2{font-size:22px;line-height:1.2;margin:0}
-.meta{color:var(--muted);font:12px/1.4 system-ui,Segoe UI,sans-serif}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font:11px/1.2 system-ui,Segoe UI,sans-serif;color:var(--accent)}
-details{margin-top:6px}summary{cursor:pointer;font-weight:650}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f0e8;padding:12px;border-radius:10px;max-height:320px;overflow:auto}
-code,.meta{overflow-wrap:anywhere;word-break:break-word}
-.copyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted);background:rgba(255,255,255,.45)}
+.card.landscape img,.card.square img,.card.portrait23 img,.card.contain img{object-fit:contain;object-position:center center}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:1.2rem;line-height:1.2;margin:0}
+.meta{color:var(--muted);font:12px/1.4 var(--sans)}
+.chips,.chip-row{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;border:1px solid var(--chip-border);border-radius:999px;padding:3px 8px;font:11px/1.2 var(--sans);color:var(--accent);background:var(--accent-soft)}
+.prompt-viewer{margin-top:8px}
+.prompt-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.prompt-heading{margin:0;font-size:1rem}
+.prompt-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.prompt-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.prompt-frame{background:var(--card);border:1px solid var(--line);border-radius:8px;max-height:min(18rem,50vh);overflow:auto}
+.prompt-frame.is-expanded{max-height:min(36rem,80vh)}
+.prompt-frame pre{margin:0;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
+.copy-status:empty{display:none}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:22px;color:var(--muted);background:rgba(255,255,255,.45)}
 .section{display:none}.section.active{display:block}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
-.list{display:grid;gap:10px}.list article{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
-footer{color:var(--muted);font:13px/1.45 system-ui,Segoe UI,sans-serif}
-:focus-visible{outline:3px solid #1d4f91;outline-offset:2px}
-a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:focus-visible),select:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
-@media (max-width:640px){header,main,footer{padding:20px 14px}.card h2{font-size:20px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px}
+.list{display:grid;gap:10px}.list article{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+footer{color:var(--muted);font:13px/1.45 var(--sans)}
+.banner-private{border:1px solid #e0b48f;background:var(--warn-bg);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.aipf-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(14,16,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:12px}
+.aipf-lightbox[hidden]{display:none!important}
+.aipf-lightbox img{max-width:min(96vw,1400px);max-height:82vh;object-fit:contain;background:#000}
+.aipf-lightbox-cap{color:#c5ccd6;font:13px/1.4 var(--sans);margin:0;text-align:center}
+.aipf-lightbox-close{position:absolute;top:16px;right:16px}
+details.tech{margin-top:8px}details.tech>summary{cursor:pointer;color:var(--accent);font:600 13px/1.3 var(--sans)}
+@media (max-width:640px){header,main,footer{padding:18px 14px}.card h2{font-size:1.1rem}}
 </style></head><body>
 <header>
 <nav class="topnav" aria-label="Primary"><a class="active" href="#creative" data-nav="creative">Creative Gallery</a><a class="" href="#prompts" data-nav="prompts">Prompt Library</a><a class="" href="#capabilities" data-nav="capabilities">Capability Explorer</a><a class="" href="#research" data-nav="research">Research Lab</a><a class="" href="#docs" data-nav="docs">Docs / Quick Start</a></nav>
@@ -56,21 +83,36 @@ a:focus:not(:focus-visible),button:focus:not(:focus-visible),input:focus:not(:fo
     <button type="button" id="reset-filters">Reset</button>
   </div>
   <div class="grid" id="creative-grid"><article class="card portrait" data-style="abstract atmospheric study" data-medium="synthetic vector placeholder" data-subject="threshold / passage motif (demo)" data-era="" data-categories="demo landscape-adjacent" data-text="threshold study (public-safe demo) synthetic fixture demonstrating creative gallery + prompt library wiring. not an accepted cr artwork." data-card-id="pub-demo-ink-threshold-01">
-  <div class="media"><img src="assets/creative/pub-demo-ink-threshold-01.svg" alt="Synthetic gradient demo card labeled Public-safe demo"></div>
+  <div class="media" role="button" tabindex="0" data-lightbox-src="assets/creative/pub-demo-ink-threshold-01.svg" data-lightbox-alt="Synthetic gradient demo card labeled Public-safe demo" data-lightbox-cap="Threshold Study (Public-safe Demo)"><img src="assets/creative/pub-demo-ink-threshold-01.svg" alt="Synthetic gradient demo card labeled Public-safe demo" loading="lazy"></div>
   <div class="body">
     <div class="eyebrow">SYNTHETIC_PUBLIC_FIXTURE</div>
     <h2>Threshold Study (Public-safe Demo)</h2>
     <p>Synthetic fixture demonstrating Creative Gallery + Prompt Library wiring. Not an accepted CR artwork.</p>
-    <div class="chips"><span>demo</span><span>landscape-adjacent</span><span>synthetic vector placeholder</span></div>
+    <p class="meta"><b>Subject:</b> threshold / passage motif (demo)</p>
+    <div class="chips"><span class="chip">abstract atmospheric study</span><span class="chip">synthetic vector placeholder</span><span class="chip">centered emblem with lower horizon curve</span><span class="chip">demo</span><span class="chip">landscape-adjacent</span></div>
     <div class="meta">Correspondence: OWNER_ATTESTED_CORRESPONDENCE · Provider verification: NOT_APPLICABLE_SYNTHETIC</div>
-    <div class="copyrow"><button type="button" data-copy="Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood.">Copy prompt</button><span class="meta">ADAPTED_PROMPT_CANDIDATE</span></div>
-    <details><summary>Prompt</summary><pre>Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood.</pre></details>
-    <details><summary>Provenance</summary>
+    
+<div class="prompt-viewer" data-prompt-viewer data-prompt-full="Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood.">
+  <div class="prompt-header">
+    <h3 class="prompt-heading">Prompt</h3>
+    <div class="prompt-actions">
+      <button type="button" class="btn-secondary" data-copy-prompt data-state="idle">Copy prompt</button>
+      <button type="button" class="btn-ghost" data-prompt-expand aria-expanded="false">Expand</button>
+    </div>
+  </div>
+  <div class="prompt-meta"><span class="chip">Adapted prompt candidate</span><span class="meta" data-prompt-count>30 words · 215 chars</span></div>
+  <p class="copy-status meta" data-copy-status role="status" aria-live="polite"></p>
+  <div class="prompt-frame" data-prompt-frame><pre data-prompt-text tabindex="0">Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood.</pre></div>
+</div>
+
+    <details class="tech"><summary>Recipe &amp; capabilities</summary>
       <p><b>Historical capabilities:</b> none recorded</p>
       <p><b>Modern related (discovery only):</b> EraPack:song, ArtMethod:chinese_ink_painting</p>
       <p><b>Skills:</b> ai-image-prompt-factory, aipf-fairytale-noir</p>
       <p><b>Recipe:</b> none</p>
       <p><b>Compiler (historical):</b> not recorded</p>
+    </details>
+    <details class="tech"><summary>Provenance &amp; rights</summary>
       <p><b>Rights:</b> PUBLIC_FIXTURE_AIPF_OWNED</p>
       <p><b>Limitations:</b> Synthetic demo only; not a private CR admission.; Modern related capabilities are discovery aids, not historical production claims.</p>
     </details>
@@ -729,6 +771,134 @@ Material failure checks: avoid orange plastic surface; stone-like diffuse shadin
   <p>AI Image Prompt Factory v3.4.0. Default public build fails closed for unauthorized creative records. Internal source corpora are never copied by this generator.</p>
 </footer>
 <script>
+(function (global) {
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function selectForManual(el) {
+    if (!el) return;
+    var range = document.createRange();
+    range.selectNodeContents(el);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function bindPromptViewers(root) {
+    root = root || document;
+    root.querySelectorAll('[data-prompt-viewer]').forEach(function (panel) {
+      if (panel.dataset.bound === '1') return;
+      panel.dataset.bound = '1';
+      var btn = panel.querySelector('[data-copy-prompt]');
+      var pre = panel.querySelector('[data-prompt-text]');
+      var status = panel.querySelector('[data-copy-status]');
+      var expand = panel.querySelector('[data-prompt-expand]');
+      var frame = panel.querySelector('[data-prompt-frame]');
+      var count = panel.querySelector('[data-prompt-count]');
+      var full = panel.getAttribute('data-prompt-full') || (pre ? pre.textContent : '');
+      if (pre && !pre.textContent && full) pre.textContent = full;
+      if (count) {
+        var t = full || (pre ? pre.textContent : '') || '';
+        var words = t.trim() ? t.trim().split(/\s+/).length : 0;
+        count.textContent = words + ' words · ' + t.length + ' chars';
+      }
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var text = panel.getAttribute('data-prompt-full') || (pre ? pre.textContent : '') || '';
+          copyText(text).then(function (ok) {
+            if (ok) {
+              btn.dataset.state = 'ok';
+              btn.textContent = 'Copied';
+              if (status) status.textContent = 'Copied to clipboard';
+              setTimeout(function () {
+                btn.dataset.state = 'idle';
+                btn.textContent = 'Copy prompt';
+                if (status) status.textContent = '';
+              }, 1400);
+            } else {
+              btn.dataset.state = 'fail';
+              btn.textContent = 'Copy failed — select text';
+              if (status) status.textContent = 'Clipboard unavailable. Prompt text is selected for manual copy (Ctrl/Cmd+C).';
+              selectForManual(pre);
+            }
+          });
+        });
+      }
+      if (expand && frame) {
+        expand.addEventListener('click', function () {
+          var open = frame.classList.toggle('is-expanded');
+          expand.textContent = open ? 'Collapse' : 'Expand';
+          expand.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+    });
+  }
+  function bindLightbox(root) {
+    root = root || document;
+    var lb = document.getElementById('aipf-lightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'aipf-lightbox';
+      lb.className = 'aipf-lightbox';
+      lb.hidden = true;
+      lb.innerHTML = '<button type="button" class="aipf-lightbox-close" aria-label="Close image viewer">Close</button><img alt=""><p class="aipf-lightbox-cap"></p>';
+      document.body.appendChild(lb);
+      lb.querySelector('.aipf-lightbox-close').addEventListener('click', close);
+      lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (lb.hidden) return;
+        if (e.key === 'Escape') close();
+      });
+    }
+    function open(src, alt, cap) {
+      var img = lb.querySelector('img');
+      img.src = src;
+      img.alt = alt || '';
+      lb.querySelector('.aipf-lightbox-cap').textContent = cap || alt || '';
+      lb.hidden = false;
+      lb.querySelector('.aipf-lightbox-close').focus();
+    }
+    function close() { lb.hidden = true; }
+    root.querySelectorAll('[data-lightbox-src]').forEach(function (el) {
+      if (el.dataset.lbBound === '1') return;
+      el.dataset.lbBound = '1';
+      el.addEventListener('click', function () {
+        open(el.getAttribute('data-lightbox-src'), el.getAttribute('data-lightbox-alt') || '', el.getAttribute('data-lightbox-cap') || '');
+      });
+      el.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open(el.getAttribute('data-lightbox-src'), el.getAttribute('data-lightbox-alt') || '', el.getAttribute('data-lightbox-cap') || '');
+        }
+      });
+    });
+  }
+  global.AIPFUI = { copyText: copyText, bindPromptViewers: bindPromptViewers, bindLightbox: bindLightbox };
+  document.addEventListener('DOMContentLoaded', function () {
+    bindPromptViewers(document);
+    bindLightbox(document);
+  });
+})(window);
+</script>
+<script>
 const $ = (id) => document.getElementById(id);
 const sections = [...document.querySelectorAll('.section')];
 const nav = [...document.querySelectorAll('[data-nav]')];
@@ -767,43 +937,31 @@ function applyCreativeFilters(){
 ['q','f-style','f-medium','f-cat'].forEach(id => $(id).addEventListener('input', applyCreativeFilters));
 $('reset-filters').addEventListener('click', () => { $('q').value=''; $('f-style').value=''; $('f-medium').value=''; $('f-cat').value=''; applyCreativeFilters(); });
 
-// Prompt library derived from creative cards
+// Prompt library derived from creative cards (full prompt via data-prompt-full)
 const plist = $('prompt-list');
 for (const c of cards) {
   const title = c.querySelector('h2')?.textContent || c.dataset.cardId;
-  const pre = c.querySelector('details pre');
-  const prompt = pre ? pre.textContent : '';
+  const viewer = c.querySelector('[data-prompt-viewer]');
+  const prompt = viewer ? (viewer.getAttribute('data-prompt-full') || '') : '';
+  const identity = viewer?.querySelector('.chip')?.textContent || 'Prompt';
   const art = document.createElement('article');
-  art.innerHTML = `<h3>${title}</h3><div class="meta">Card <code>${c.dataset.cardId}</code></div><div class="copyrow"><button type="button" data-copy="">Copy prompt</button><a href="#creative">View artwork</a></div><pre></pre>`;
-  art.querySelector('pre').textContent = prompt;
-  art.querySelector('button').dataset.copy = prompt;
+  art.innerHTML = `<h3></h3><div class="meta">Card <code></code> · <a href="#creative">View artwork</a></div><div class="prompt-slot"></div>`;
+  art.querySelector('h3').textContent = title;
+  art.querySelector('code').textContent = c.dataset.cardId || '';
+  const slot = art.querySelector('.prompt-slot');
+  if (viewer) {
+    const clone = viewer.cloneNode(true);
+    clone.querySelectorAll('[data-prompt-viewer], [data-prompt-viewer] *').forEach(() => {});
+    delete clone.dataset.bound;
+    slot.appendChild(clone);
+  } else slot.innerHTML = `<pre></pre>`;
   plist.appendChild(art);
 }
-
-async function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    try { await navigator.clipboard.writeText(text); return true; } catch {}
-  }
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'fixed';
-  ta.style.left = '-9999px';
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch { ok = false; }
-  ta.remove();
-  return ok;
+if (window.AIPFUI) {
+  document.querySelectorAll('[data-prompt-viewer]').forEach(el => { delete el.dataset.bound; });
+  AIPFUI.bindPromptViewers(document);
+  AIPFUI.bindLightbox(document);
 }
-document.body.addEventListener('click', async (e) => {
-  const btn = e.target.closest('[data-copy]');
-  if (!btn) return;
-  const text = btn.getAttribute('data-copy') || '';
-  const ok = await copyText(text);
-  btn.textContent = ok ? 'Copied' : 'Copy failed';
-  setTimeout(() => btn.textContent = 'Copy prompt', 1200);
-});
 
 for (const id of ['r-group','r-era','r-method']) {
   $(id).addEventListener('change', () => {
