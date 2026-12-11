@@ -1,0 +1,249 @@
+{
+  "product_version": "3.4.0",
+  "compiler_default": "3.2.0",
+  "compiler_stylepack_route": "3.7.0",
+  "counts": {
+    "EraPack": 14,
+    "StylePack": 1,
+    "ArtMethod": 12,
+    "TransformationPack": 4,
+    "native_runtime": 31,
+    "manual_index": 4,
+    "skills": 2,
+    "discovery_entries": 35
+  },
+  "native": [
+    {
+      "id": "han",
+      "title": "han",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "tang",
+      "title": "tang",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "song",
+      "title": "song",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "ming",
+      "title": "ming",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "qing",
+      "title": "qing",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "dunhuang",
+      "title": "dunhuang",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "wuxia",
+      "title": "wuxia",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "xianxia",
+      "title": "xianxia",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "heian",
+      "title": "heian",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "edo",
+      "title": "edo",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "classical_greek",
+      "title": "classical_greek",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "hellenistic_greek",
+      "title": "hellenistic_greek",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "roman_imperial",
+      "title": "roman_imperial",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "gothic_northern_france",
+      "title": "gothic_northern_france",
+      "family": "EraPack",
+      "version": null
+    },
+    {
+      "id": "fairytale_noir_foundation",
+      "title": "fairytale_noir_foundation",
+      "family": "StylePack",
+      "version": null
+    },
+    {
+      "id": "marble_sculpture",
+      "title": "marble_sculpture",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "bronze_sculpture",
+      "title": "bronze_sculpture",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "carved_stone_relief",
+      "title": "carved_stone_relief",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "chinese_ink_painting",
+      "title": "chinese_ink_painting",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "gongbi_painting",
+      "title": "gongbi_painting",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "mineral_pigment_mural",
+      "title": "mineral_pigment_mural",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "watercolor",
+      "title": "watercolor",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "japanese_woodblock_print",
+      "title": "japanese_woodblock_print",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "blue_white_ceramic",
+      "title": "blue_white_ceramic",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "manuscript_miniature",
+      "title": "manuscript_miniature",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "paper_cut_layered",
+      "title": "paper_cut_layered",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "embroidery_textile",
+      "title": "embroidery_textile",
+      "family": "ArtMethod",
+      "version": null
+    },
+    {
+      "id": "portrait_to_volumetric_sculpture",
+      "title": "portrait_to_volumetric_sculpture",
+      "family": "TransformationPack",
+      "version": null
+    },
+    {
+      "id": "portrait_to_architectural_mural",
+      "title": "portrait_to_architectural_mural",
+      "family": "TransformationPack",
+      "version": null
+    },
+    {
+      "id": "portrait_to_relief_print",
+      "title": "portrait_to_relief_print",
+      "family": "TransformationPack",
+      "version": null
+    },
+    {
+      "id": "portrait_to_decorated_artifact",
+      "title": "portrait_to_decorated_artifact",
+      "family": "TransformationPack",
+      "version": null
+    }
+  ],
+  "manual_authoring": [
+    {
+      "id": "heian-court-garment-layering-v1",
+      "title": "Heian court garment layering and textile relationships",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "path": "references/wardrobe/heian_court_garment_layering.json"
+    },
+    {
+      "id": "wardrobe-assembly-rules",
+      "title": "Generic wardrobe assembly rules",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "path": "references/wardrobe/assembly_rules.json"
+    },
+    {
+      "id": "positive-constraints-and-lighting",
+      "title": "Positive constraint preservation and lighting topology (CCI)",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "path": "references/authoring/positive_constraints_and_lighting.md"
+    },
+    {
+      "id": "aipf-fairytale-noir-skill",
+      "title": "Fairytale Noir portable creative skill",
+      "classification": "PORTABLE_CREATIVE_SKILL",
+      "path": "skills/aipf-fairytale-noir/SKILL.md"
+    }
+  ],
+  "skills": [
+    {
+      "id": "ai-image-prompt-factory",
+      "title": "AI Image Prompt Factory",
+      "kind": "root_skill",
+      "path": "skills/ai-image-prompt-factory/SKILL.md"
+    },
+    {
+      "id": "aipf-fairytale-noir",
+      "title": "Fairytale Noir",
+      "kind": "portable_skill",
+      "version": "0.1.2",
+      "path": "skills/aipf-fairytale-noir/SKILL.md"
+    }
+  ],
+  "docs": {
+    "discovery": "docs/CREATIVE_CAPABILITY_DISCOVERY.md",
+    "quick_start": "SKILL.md",
+    "public_gallery_policy": "docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md"
+  }
+}

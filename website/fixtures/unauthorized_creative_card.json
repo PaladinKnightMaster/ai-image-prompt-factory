@@ -1,0 +1,31 @@
+{
+  "id": "unapproved-private-probe-01",
+  "title": "Unapproved Probe (Must Never Appear Publicly)",
+  "short_description": "Deliberate fail-closed test fixture.",
+  "image": {
+    "path": "website/assets/public-demo-card.svg",
+    "alt": "Should not appear in public outputs"
+  },
+  "categories": ["probe"],
+  "artistic_style": "n/a",
+  "medium_or_method": "n/a",
+  "subject": "publication boundary probe",
+  "historical_context": null,
+  "composition": null,
+  "lighting": null,
+  "approved_prompt": {
+    "identity": "HISTORICAL_SOURCE_PROMPT",
+    "text": "CONFIDENTIAL PROBE — must be excluded from public builds."
+  },
+  "recipe_reference": null,
+  "historical_compiler_identity": null,
+  "historically_selected_capabilities": [],
+  "output_classification": "PRIVATE_PROBE",
+  "prompt_image_correspondence": "UNRESOLVED",
+  "provider_submission_verification_status": "NOT_VERIFIED",
+  "modern_related_capabilities": [],
+  "related_skills": [],
+  "rights_and_reuse": "PRIVATE",
+  "publication_authorization_status": "PENDING",
+  "known_limitations": ["Must never appear in website/generated public outputs."]
+}

@@ -13,11 +13,12 @@ Prefer evolving the **existing** GitHub Pages website architecture before propos
 |---|---|
 | Public site | GitHub Pages for this repository |
 | Generator | `website/generate_gallery.py` → `website/generated/` |
-| Content character | Shared case/evidence/regression-oriented gallery; many entries currently show compiled prompts **without** publishable output images |
+| Creative Gallery | Eight owner-authorized CR artworks (genuine launch collection); synthetic demo removed from launch set |
+| Prompt Library | Approved prompts for those cards; copy/adapt for image creation as grantable |
+| Research Lab | Preserved scientific / benchmark cases |
 | Private creative gallery | Offline sibling custody; **not** published by Pages |
 | Publication boundary | Private acceptance ≠ public eligibility ≠ owner publication authorization |
-
-Observed public framing still reflects older “V3.2 Gallery” labeling in generated output; release and site version labeling should be reconciled during a separately authorized public-product pass.
+| Artwork reuse | Display-only; see [PUBLIC_CREATIVE_ASSET_LICENSING.md](PUBLIC_CREATIVE_ASSET_LICENSING.md) (software remains MIT) |
 
 ---
 
@@ -75,6 +76,9 @@ Candidate shortlists and detailed eligibility findings belong in **private** evi
 
 ---
 
-## Near-term public product posture
+## Launch status
 
-Immediate priorities are assessment and strategy alignment — not automatic publication. A small public creative pilot (approximately 6–10 strong eligible cards) may be proposed privately after eligibility review, then require separate authorization.
+Genuine public Creative Gallery + Prompt Library launch is authorized under
+`AIPF-PUBLIC-CREATIVE-GALLERY-AND-PROMPT-LIBRARY-PRODUCTION-INTEGRATION-01`
+using sealed owner decisions and the frozen public asset allowlist. Additional
+artworks require a separate owner publication authorization.

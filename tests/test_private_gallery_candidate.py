@@ -540,5 +540,7 @@ def test_public_gallery_unchanged_publishable_count():
     assert spec and spec.loader
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    data = mod.records()
+    # Research Lab publishable output images remain zero; creative cards are separate.
+    data = mod.research_records()
     assert sum(1 for x in data if x.get("output_image")) == 0
+    assert len(data) == 29

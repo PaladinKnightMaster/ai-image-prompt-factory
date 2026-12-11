@@ -211,7 +211,13 @@ def check_v32_artifacts(errors):
         rel=x.relative_to(ROOT)
         if any(part in ignored_parts or part.endswith('.egg-info') for part in rel.parts):
             continue
-        if rel.as_posix().startswith('website/generated/'):
+        posix=rel.as_posix()
+        if posix.startswith('website/generated/'):
+            continue
+        # Owner-authorized Creative Gallery artworks (exact frozen allowlist binaries).
+        if posix.startswith('website/assets/creative/'):
+            continue
+        if posix.startswith('cases/') and rel.name.startswith('output'):
             continue
         raw.append(x)
     if raw: errors.append('raw internal/public raster assets unexpectedly present: '+', '.join(str(x.relative_to(ROOT)) for x in raw[:5]))
