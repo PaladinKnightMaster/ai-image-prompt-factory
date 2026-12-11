@@ -1,10 +1,8 @@
-# AI Image Prompt Factory V3.4 Candidate — Release Notes (draft)
+# AI Image Prompt Factory V3.4 — Release Notes
 
-**Status:** local release-candidate preparation only. Not tagged. Not published.
+**Status:** version-finalized for production integration. Not tagged. Not published to PyPI/GitHub Releases until a separate owner publication decision.
 
-**Recommended product version:** `3.4.0` (minor — additive creative discovery, StylePack surface, Agent Skills installation; no intentional breaking schema/compiler defaults).
-
-Package metadata in this candidate tree may still read `3.3.0` until owner release-integration bumps authoritative version fields.
+**Product version:** `3.4.0` (minor — additive creative discovery, StylePack surface, Agent Skills installation; no intentional breaking schema/compiler defaults).
 
 ## Overview
 

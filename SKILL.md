@@ -3,7 +3,7 @@ name: ai-image-prompt-factory
 description: Evidence-backed agentic image-prompt engineering skill for GPT Image 2. Converts plain-language visual requests and optional reference images into coherent production prompts using explicit locks, reference-role isolation, temporal-cultural evidence, art/craft/material reasoning, visual direction, compatibility audits, regression checks, evaluation, and surgical revision. Prompt generation is the primary output; image generation is optional.
 ---
 
-# AI Image Prompt Factory V3.3
+# AI Image Prompt Factory V3.4
 
 ## Mission
 
