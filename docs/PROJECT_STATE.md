@@ -43,7 +43,7 @@ A prompt-first compiler uses structured request/case data, explicit locks and re
 
 ## Next scope
 
-Authoritative priorities: [Master Development Roadmap](AIPF_DEVELOPMENT_ROADMAP.md). Immediate post-`3.4.0` sequence centers on operational reconciliation / controlled workspace cleanup, provenance reconciliation, Creative Knowledge Harvest, then public gallery pilot and creative-research resumption — each under separate authorization. Release-automation archive compatibility repair is a bounded engineering priority before the next product release.
+Authoritative priorities: [Master Development Roadmap](AIPF_DEVELOPMENT_ROADMAP.md). Immediate post-`3.4.0` sequence: complete master strategy integration → **`AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01`** (before workspace cleanup; required before the next product release) → operational reconciliation / controlled workspace cleanup → provenance reconciliation → Creative Knowledge Harvest → public gallery pilot → creative-research resumption — each under separate authorization.
 
 EXP-019 remains independently governed. PR #12 merged the unchanged EXP-019-MR-20260928-01 addendum. Permanent original-conversation loss prevents its replay path for the blocked next slot. The separate [EXP-019-DHP-20260928-01](../experiments/amendments/EXP-019.v1.1.1.DEGRADED-HOST-PROVENANCE-01.md) publication candidate preserves raw rejected evidence and permits only the exact empty observed host-path defect, with qualified provenance and unchanged scientific rules. Do not treat synthetic checks as an empirical result or as scientific closure of historical V3.4 Transformation Intelligence. Subordinate engineering labels remain in the [capability roadmap](ROADMAP.md).
 ## Open questions

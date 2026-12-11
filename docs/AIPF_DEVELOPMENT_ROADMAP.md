@@ -48,26 +48,26 @@ Re-verify before treating as current release claims:
 ## Immediate roadmap (post–product 3.4.0)
 
 1. **Master strategy documentation integration** (this authorization family) — establish durable ecosystem direction against the verified product baseline.
-2. **Operational-state reconciliation and controlled workspace cleanup** — `AIPF-OPERATIONAL-RECONCILIATION-AND-CONTROLLED-WORKSPACE-CLEANUP-01` (authorized separately).
-3. **Provenance repository reconciliation** — `AIPF-PROVENANCE-REPOSITORY-RECONCILIATION-01` (authorized separately; no scientific gate advancement by default).
-4. **Creative Knowledge Harvest and private library reconciliation** — `AIPF-CREATIVE-KNOWLEDGE-HARVEST-AND-LIBRARY-RECONCILIATION-01` (strategic inventory/analysis; does not authorize private asset import).
-5. **Public Creative Gallery and Prompt Library pilot** — eligibility + architecture plan, then separately authorized publication.
-6. **Resume creative research and justified capability development** — after owner next-stage authorization; CR-026 remains deferred unless separately authorized.
-7. **Evidence-driven engine and compiler enhancements** — Track B items justified by creative need.
-8. **Subsequent product releases** — only after release automation compatibility is repaired (below) and owner authorizes.
+2. **Release automation archive-compatibility repair** — `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` (**immediate engineering priority after strategy integration; before controlled workspace cleanup**; required before the next product release).
+3. **Operational-state reconciliation and controlled workspace cleanup** — `AIPF-OPERATIONAL-RECONCILIATION-AND-CONTROLLED-WORKSPACE-CLEANUP-01` (authorized separately; follows release-automation repair priority).
+4. **Provenance repository reconciliation** — `AIPF-PROVENANCE-REPOSITORY-RECONCILIATION-01` (authorized separately; no scientific gate advancement by default).
+5. **Creative Knowledge Harvest and private library reconciliation** — `AIPF-CREATIVE-KNOWLEDGE-HARVEST-AND-LIBRARY-RECONCILIATION-01` (strategic inventory/analysis; does not authorize private asset import).
+6. **Public Creative Gallery and Prompt Library pilot** — eligibility + architecture plan, then separately authorized publication.
+7. **Resume creative research and justified capability development** — after owner next-stage authorization; CR-026 remains deferred unless separately authorized.
+8. **Evidence-driven engine and compiler enhancements** — Track B items justified by creative need.
+9. **Subsequent product releases** — only after release automation compatibility is repaired and owner authorizes.
 
-Read-only and compatible independent activities may proceed in parallel. Do **not** make every backlog item a prerequisite for creative research.
+Read-only and compatible independent activities may proceed in parallel. Do **not** make every backlog item a prerequisite for creative research. Release-automation repair is intentionally sequenced **ahead of** workspace cleanup so the next product-release path is unblocked before discretionary cleanup work.
 
-### Bounded engineering priority before the next product release
+### Bounded engineering priority — release automation
 
 | Future operation | Priority |
 |---|---|
-| `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` | Required engineering backlog before the next product release |
+| `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` | **Immediate** after master strategy integration; **before** controlled workspace cleanup; required before the next product release |
 
-**Observed (read-only):** tag-triggered GitHub Actions run [48783487601](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/runs/48783487601) failed on `test_sdist_excludes_uninventoried_canary` while validating a non-Git extracted release archive (`git ls-files` → `fatal: not a git repository`).  
+**Observed (read-only):** tag-triggered GitHub Actions run [48783487601](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/runs/48783487601) failed on `test_sdist_excludes_uninventoried_canary` while `scripts/build_release.py` → `validate_packaged_copy` ran full pytest against a **non-Git** `git archive` extract (`git -C <extract> ls-files` → exit 128 / `fatal: not a git repository`). Diagnostic details for the repair operation are retained in private evidence for `AIPF-MASTER-STRATEGY-DOCUMENTATION-INTEGRATION-01`.
 
-**Distinguish:** successful product integration; successful manually verified GitHub publication; successful published-artifact integrity verification; successful installed-wheel smoke tests; **failed automated release workflow**. Do not treat the automation failure as an expected harmless side effect without supporting evidence. Do not weaken packaging tests to force a green release workflow. Repair is **not** authorized by this roadmap document alone.
-
+**Distinguish:** successful product integration; successful manually verified GitHub publication; successful published-artifact integrity verification; successful installed-wheel smoke tests; **failed automated release workflow** (draft GitHub Release step did not run). Do not treat the automation failure as an expected harmless side effect without supporting evidence. Do not weaken packaging canary contracts to force a green release workflow. Repair is **not** authorized by this roadmap document alone.
 ---
 
 ## Subsequent priorities
