@@ -30,17 +30,50 @@ def test_pg02_pg03_creative_gallery_and_prompt_library(tmp_path: Path):
     out = tmp_path / "public"
     _run(["--out", str(out)])
     cards = json.loads((out / "creative_cards.json").read_text(encoding="utf-8"))
-    assert len(cards) == 1
-    assert cards[0]["publication_authorization_status"] == "OWNER_PUBLIC_AUTHORIZED"
+    assert len(cards) == 8
+    assert all(c["publication_authorization_status"] == "OWNER_PUBLIC_AUTHORIZED" for c in cards)
+    ids = {c["id"] for c in cards}
+    expected = {
+        "cr016-baseline-4x5",
+        "cr018-baseline-4x5",
+        "cr019-baseline-16x9",
+        "cr020-baseline-4x5",
+        "cr021-baseline-4x5",
+        "cr022-baseline-1x1",
+        "cr024-baseline-4x5",
+        "cr025-baseline-2x3",
+    }
+    assert ids == expected
+    assert "pub-demo-ink-threshold-01" not in ids
     html = (out / "index.html").read_text(encoding="utf-8")
     assert "Creative Gallery" in html
     assert "Prompt Library" in html
     assert "Copy prompt" in html
-    assert 'data-copy-prompt' in html
-    assert 'data-prompt-viewer' in html
-    assert "pub-demo-ink-threshold-01" in html
-    assert (out / "assets" / "creative" / "pub-demo-ink-threshold-01.svg").exists()
+    assert "data-copy-prompt" in html
+    assert "data-prompt-viewer" in html
+    assert "pub-demo-ink-threshold-01" not in html
+    assert "PUBLIC_CREATIVE_ASSET_LICENSING" in html
+    for cid in expected:
+        assert cid in html
+        assert (out / "assets" / "creative" / f"{cid}.webp").exists()
     assert "aipf-lightbox" in html or "data-lightbox-src" in html
+
+
+def test_pg04_creative_index_launch_census(tmp_path: Path):
+    out = tmp_path / "public"
+    _run(["--out", str(out)])
+    index = json.loads((out / "creative_index.json").read_text(encoding="utf-8"))
+    assert len(index["cards"]) == 8
+    assert all(c["publication_authorization_status"] == "OWNER_PUBLIC_AUTHORIZED" for c in index["cards"])
+    assert all(c.get("has_approved_prompt") for c in index["cards"])
+    assert all(c.get("image", "").endswith(".webp") for c in index["cards"])
+    assert not any("demo" in (c.get("id") or "") for c in index["cards"])
+    cases = json.loads((out / "cases.json").read_text(encoding="utf-8"))
+    assert len(cases) == 29
+    caps = json.loads((out / "capabilities.json").read_text(encoding="utf-8"))
+    assert caps["counts"]["native_runtime"] == 31
+    assert caps["counts"]["discovery_entries"] == 35
+    assert len(caps["skills"]) == 2
 
 
 def test_pg05_capability_linkage(tmp_path: Path):

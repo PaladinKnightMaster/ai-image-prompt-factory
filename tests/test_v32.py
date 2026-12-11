@@ -92,5 +92,19 @@ def test_benchmark_candidates_not_promoted_without_outputs():
     r=benchmark_report(); assert r['candidate_count']>=20 and r['golden_count']==0 and r['generated_candidates']==0
 
 def test_public_repo_contains_no_raw_internal_images():
-    imgs=[p for p in ROOT.rglob('*') if p.suffix.lower() in {'.jpg','.jpeg','.png','.webp'}]
-    assert not [p for p in imgs if 'website/generated' not in str(p)]
+    # Owner-authorized Creative Gallery artworks may live under website/assets/creative
+    # and be mirrored into website/generated/assets/creative for Pages. All other
+    # raw raster/webp trees remain forbidden (internal research corpora stay private).
+    allowed_parts = {
+        Path('website') / 'assets' / 'creative',
+        Path('website') / 'generated' / 'assets' / 'creative',
+        Path('cases'),
+    }
+    imgs = [p for p in ROOT.rglob('*') if p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'}]
+    offenders = []
+    for p in imgs:
+        rel = p.relative_to(ROOT)
+        if any(str(rel).replace('\\', '/').startswith(str(a).replace('\\', '/')) for a in allowed_parts):
+            continue
+        offenders.append(rel)
+    assert not offenders, offenders

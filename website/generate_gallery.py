@@ -185,6 +185,7 @@ def _copy_public_images(cards: list[dict], out: Path) -> dict[str, str]:
     mapping = {}
     dest_root = out / "assets" / "creative"
     dest_root.mkdir(parents=True, exist_ok=True)
+    keep_names: set[str] = set()
     for card in cards:
         img = (card.get("image") or {}).get("path")
         if not img:
@@ -196,6 +197,11 @@ def _copy_public_images(cards: list[dict], out: Path) -> dict[str, str]:
         dest = dest_root / dest_name
         shutil.copy2(src, dest)
         mapping[card["id"]] = f"assets/creative/{dest_name}"
+        keep_names.add(dest_name)
+    # Drop stale fixtures (e.g. retired synthetic demo) from the launch asset dir.
+    for stale in dest_root.iterdir():
+        if stale.is_file() and stale.name not in keep_names:
+            stale.unlink()
     return mapping
 
 
@@ -327,6 +333,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
       <p><b>Compiler (historical):</b> {html.escape(str(c.get("historical_compiler_identity") or "not recorded"))}</p>
     </details>
     <details class="tech"><summary>Provenance &amp; rights</summary>
+      <p><b>Summary:</b> {html.escape("; ".join(c.get("provenance_summary") or []) or "—")}</p>
       <p><b>Rights:</b> {html.escape(str(c.get("rights_and_reuse") or "—"))}</p>
       <p><b>Limitations:</b> {html.escape("; ".join(c.get("known_limitations") or []) or "—")}</p>
     </details>
@@ -448,6 +455,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
       <li><a href="../SKILL.md">Root skill / quick start</a> (<code>skills/ai-image-prompt-factory</code> in repository)</li>
       <li><a href="../docs/CREATIVE_CAPABILITY_DISCOVERY.md">Creative capability discovery</a></li>
       <li><a href="../docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md">Public gallery and prompt library policy</a></li>
+      <li><a href="../docs/PUBLIC_CREATIVE_ASSET_LICENSING.md">Public creative asset licensing notice</a></li>
       <li><a href="../docs/PROMPT_RECIPE.md">PromptRecipe</a></li>
       <li><a href="creative_index.json">Machine-readable public creative index</a></li>
       <li><a href="cases.json">Research cases JSON</a></li>
@@ -459,6 +467,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
 </main>
 <footer>
   <p>AI Image Prompt Factory v{html.escape(str(caps.get("product_version") or "3.4.0"))}. Default public build fails closed for unauthorized creative records. Internal source corpora are never copied by this generator.</p>
+  <p class="meta">Software/docs/recipes: MIT (<a href="../LICENSE">LICENSE</a>). Creative Gallery artworks: public display only — no blanket artwork reuse license. Approved prompts may be copied/adapted for image creation to the extent the owner can grant. See <a href="../docs/PUBLIC_CREATIVE_ASSET_LICENSING.md">public creative asset licensing</a>.</p>
 </footer>
 <script>{PROMPT_VIEWER_JS}</script>
 <script>

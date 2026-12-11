@@ -12,6 +12,9 @@ build/
 *.jpeg
 *.webp
 !cases/**/output.*
+# Owner-authorized public Creative Gallery artworks (exact frozen allowlist binaries).
+!website/assets/creative/**
+!website/generated/assets/creative/**
 # Build-time derived knowledge copy; canonical trees remain at repository root.
 src/aipf/_knowledge/
 # Build-time derived Agent Skills copy; canonical sources remain under skills/.

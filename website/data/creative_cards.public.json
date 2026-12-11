@@ -1,46 +1,638 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "public_creative_cards",
-  "note": "Only cards with publication_authorization_status=OWNER_PUBLIC_AUTHORIZED are emitted by the default public build. Private CR candidates are excluded.",
+  "note": "Genuine launch collection. Only OWNER_PUBLIC_AUTHORIZED cards. Synthetic demo removed from launch set; retained under website/fixtures for tests.",
+  "launch_operation": "AIPF-PUBLIC-CREATIVE-GALLERY-AND-PROMPT-LIBRARY-PRODUCTION-INTEGRATION-01",
   "cards": [
     {
-      "id": "pub-demo-ink-threshold-01",
-      "title": "Threshold Study (Public-safe Demo)",
-      "short_description": "Synthetic fixture demonstrating Creative Gallery + Prompt Library wiring. Not an accepted CR artwork.",
+      "id": "cr016-baseline-4x5",
+      "title": "The Ferry Across Unpainted Water",
+      "short_description": "An original Southern Song-informed monochrome ink landscape featuring a small ferry crossing broad reserved water, mist-softened hills, and a restrained foreground bank, composed as a vertical hanging-scroll painting on silk.",
       "image": {
-        "path": "website/assets/public-demo-card.svg",
-        "alt": "Synthetic gradient demo card labeled Public-safe demo"
+        "path": "website/assets/creative/cr016-baseline-4x5.webp",
+        "alt": "The Ferry Across Unpainted Water",
+        "sha256": "f4213a0d1e1ebe179f54612e3ce1f0352c2eccab2adba470fa73af3d15773e53"
       },
-      "categories": ["demo", "landscape-adjacent"],
-      "artistic_style": "abstract atmospheric study",
-      "medium_or_method": "synthetic vector placeholder",
-      "subject": "threshold / passage motif (demo)",
-      "historical_context": null,
-      "composition": "centered emblem with lower horizon curve",
-      "lighting": "gradient field",
+      "categories": [
+        "new_generation",
+        "scroll",
+        "chinese_ink_painting",
+        "song"
+      ],
+      "artistic_style": "song · chinese ink painting",
+      "medium_or_method": "chinese_ink_painting",
+      "subject": null,
+      "historical_context": "song",
+      "composition": "4:5",
+      "lighting": null,
+      "aspect_ratio": "4:5",
       "approved_prompt": {
-        "identity": "ADAPTED_PROMPT_CANDIDATE",
-        "text": "Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood."
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original historically informed Southern Song Chinese ink landscape as a vertical hanging-scroll painting on silk. The painting itself is the principal image filling a 4:5 field—not a studio photograph of a mounted scroll object, not a living photographic scene, not a timber-corridor fashion editorial, and not a fashion-portrait afterimage. Compose one continuous quiet river crossing with coherent hanging-scroll hierarchy: upper mist-softened distant hills in sparse high-value washes; middle broad river space with substantial reserved unpainted silk and a modest ferry as a controlled narrative anchor; lower nearer bank with more defined dry-brush rocks or sparse reeds/trees and darker accents that establish foreground weight—keep transitions continuous through bank shapes, mist, and brush rhythm rather than three disconnected bands. Place one or two tiny adult travelers in the ferry; keep them readable at gallery scale but clearly subordinate to landscape structure (no portrait close-up, no fashion-figure dominance). Prefer Southern Song lyrical mist and asymmetrical spatial breathing over Northern Song monumental mountain-filling masses. Build atmospheric recession through layered ink values, wet washes dissolving into void, and dry-brush texture on nearer rock and tree forms—not photographic depth of field, Gaussian blur, softbox lighting, or airbrush gradients. Use monochrome carbon ink on silk only. If Song selective living anchors mention robes, hair, or timber interiors, treat them only as optional minimal traveler notation for scale—or omit them—never as corridor fashion staging, architecture spectacle, or costume display. Do not invent calligraphy, seals, signatures, collector marks, dates, dynasty inscriptions, logos, or artist attribution. Do not introduce fantasy architecture, mythology, elaborate costume, modern fashion detail, foxing, cracks, or fake aging. Use a 4:5 composition.\n\nBody/presentation: Permit medium-driven proportion or form stylization when clearly artistic rather than presented as literal anatomy.\n\nHistorical/cultural direction (historically_informed): Song dynasty. subperiod: Southern Song-informed lyrical mist landscape (1127–1279 conventions as creative guidance; not a dated reconstruction of a specific year or surviving masterpiece); region: China; Jiangnan / Hangzhou-region river and hills context as creative inspiration; role: landscape painting with subordinate travelers; occasion: quiet river crossing / travel.\n\nUse Song dynasty anchors selectively: restrained layered robes; exact silhouette and headwear depend on gender/status/subperiod; official/scholar headwear and women’s hair should be selected from dated works rather than Tang/Ming defaults; timber halls, gardens, urban river/canal contexts depending on region; silk.\n\nFor a Song-oriented ink transformation, let brush line, ink density, blank paper/silk and spatial rhythm carry the image; do not simulate a photograph with an ink filter.\n\nIntentional adaptation (do not present as documentary fact): original invented ferry narrative presented as historically informed Southern Song ink landscape painting, not as documentary reconstruction of a named museum object; if selective Song living anchors (robes, hair, timber interiors) appear in compilation, treat them only as optional minimal traveler scale notation—or omit them—never as living fashion editorial or corridor architecture staging.\n\nArt/craft method — Chinese ink painting: Reconstruct the subject with calligraphic brush line, controlled ink dilution, dry/wet stroke contrast and meaningful untouched paper/silk; let brush rhythm describe form rather than tracing a photo under a filter.\n\nArtifact form — scroll: elongated sequential viewing surface with mounting/border logic.\n\nArtifact state — newly created: Fresh fabrication: crisp tool/brush marks, clean joins, minimal dirt or oxidation unless process-native.\n\nMethod variant: vertical hanging-scroll painting on silk; principal image is the painted surface in a 4:5 field; ink on silk only (not paper); not a handscroll unfolding sequence; not a photographed mounted object with rollers/knobs/studio lighting; newly painted digital simulation without foxing, cracks, seals, or collector marks.\n\nMaterial behavior: Absorbent fibers/silk weave subtly affect stroke edges; no thick acrylic impasto. Edges vary by brush speed, moisture and absorbency: decisive calligraphic contours can coexist with dissolved wash edges.\n\nMoment: a quiet mid-crossing pause on still water under soft mist. Action: the ferry drifts slowly between banks while landscape structure and void carry the painting. Gaze: no portrait gaze; travelers are tiny ink notations without readable facial expression. Body weight/support: pictorial weight belongs to landforms and void; human marks are lightest subordinate accents. Hands: no hand close-ups; traveler gestures omitted or reduced to minimal ink tips. Fabric response: if robes appear, they are abbreviated ink shapes continuous with landscape grammar—not satin fashion physics and not Song corridor editorial wardrobe display. Prop interaction: boat is a small structural ink form on water-as-void; no second narrative props; no display furniture. Foreground: nearer bank rocks/reeds/trees with denser dry-brush and texture strokes establishing lower-field weight. Midground: ferry and open river void occupying substantial unpainted silk, continuous with upper mist and lower bank. Background: distant hills dissolving into wet mist washes and reserved silk without monumental Northern Song mountain fill. Camera/framing: vertical hanging-scroll painting field, 4:5, painting surface edge-to-edge as the artwork itself; slight asymmetry allowed; not an eye-level fashion editorial frame and not a museum-object product shot. Motivated light: pictorial value from ink concentration and reserved silk only; no softbox, rim light, god-rays, cyclorama, or photographic beauty lighting. Material response: carbon ink on silk only: wet wash bloom and feathering into reserved silk for water/mist; dry-brush drag on nearer rock and tree; brush-tip taper; tonal hierarchy from untouched silk through pale gray wash to selective dark accents; silk weave may subtly affect stroke edges; do not render paper substrate behavior as the primary support; no acrylic impasto, no multicolor watercolor, no uniform airbrush gradient, no sepia filter, no photo-ink overlay. Emotional micro-story: distance between two shores felt through mist and unpainted water, with a ferry kept small enough that the landscape remains the subject.\n\nAvoid only these likely drift modes: Tang high-waisted court styling copied wholesale; Qing queue hairstyle.\n\nMaterial failure checks: avoid photograph with black watercolor overlay; uniform gray wash; airbrushed gradients.",
+        "sha256": "8d4fcc9af02fb2381b319ea04049740b65bd0f4ac1ec20ad68c0f449b927b492"
       },
-      "recipe_reference": null,
+      "recipe_reference": "recipes/cr-016-ferry-unpainted-water/1.0.0.json",
       "historical_compiler_identity": null,
-      "historically_selected_capabilities": [],
-      "output_classification": "SYNTHETIC_PUBLIC_FIXTURE",
+      "historically_selected_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "song",
+          "version": null
+        },
+        {
+          "family": "ArtMethod",
+          "id": "chinese_ink_painting",
+          "version": null
+        }
+      ],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
       "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
-      "provider_submission_verification_status": "NOT_APPLICABLE_SYNTHETIC",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
       "modern_related_capabilities": [
-        {"family": "EraPack", "id": "song", "role": "modern_related_only"},
-        {"family": "ArtMethod", "id": "chinese_ink_painting", "role": "modern_related_only"}
+        {
+          "family": "EraPack",
+          "id": "song",
+          "version": null,
+          "role": "modern_related_only"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "chinese_ink_painting",
+          "version": null,
+          "role": "modern_related_only"
+        }
       ],
       "related_skills": [
-        {"id": "ai-image-prompt-factory", "role": "product_entry"},
-        {"id": "aipf-fairytale-noir", "version": "0.1.2", "role": "portable_skill_example"}
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
       ],
-      "rights_and_reuse": "PUBLIC_FIXTURE_AIPF_OWNED",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
       "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
       "known_limitations": [
-        "Synthetic demo only; not a private CR admission.",
-        "Modern related capabilities are discovery aids, not historical production claims."
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Silk support is visually plausible but not authenticated; warm-silk and mild-antiquing limitations preserved.",
+        "Not historically authenticated as a Song-period object or workshop product."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr018-baseline-4x5",
+      "title": "Needlelight Vigil",
+      "short_description": "An original Ming-informed silk embroidery hanging panel: one solitary adult court attendant rendered entirely through directional silk stitches on deep indigo woven silk, with sparse couched metallic-thread accents and a newly completed finish.",
+      "image": {
+        "path": "website/assets/creative/cr018-baseline-4x5.webp",
+        "alt": "Needlelight Vigil",
+        "sha256": "407ee62b5c974373a0e509058ad1c6c6d77c3b3174b5840fd7a48497a35fa80d"
+      },
+      "categories": [
+        "new_generation",
+        "scroll",
+        "embroidery_textile",
+        "ming"
+      ],
+      "artistic_style": "ming · embroidery textile",
+      "medium_or_method": "embroidery_textile",
+      "subject": null,
+      "historical_context": "ming",
+      "composition": "4:5",
+      "lighting": null,
+      "aspect_ratio": "4:5",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original historically informed Ming silk embroidery as a vertical hanging textile panel. The embroidered textile itself is the principal image filling a 4:5 field—not a studio photograph of a living fashion model, not a person wearing embroidered clothing, not a painting with a fabric filter, not a printed pattern, and not a museum-room product shot of a distant mounted object. Depict one solitary adult court attendant as a half-to-three-quarter embroidered figure on deep indigo woven silk: calm composed posture, quiet vigilance, restrained gesture, and Ming-informed layered robe silhouette with readable collar and sleeve hierarchy. Build the entire figure, face, hair, and garments from visible silk-thread decisions—satin stitch and long-and-short shaded stitch fields, purposeful stitch-direction changes that model form, tonal modulation through thread color and orientation, and controlled silk sheen that shifts with stitch angle. Keep the indigo woven ground legible between denser stitch zones so the textile support remains materially continuous with the image. Add only sparse couched metallic-thread accents (for example a thin collar edge, a short hair-ornament line, or a narrow robe border)—metallic material must read as stitched or couched thread following fiber orientation, never glitter, spray particles, foil stickers, or painted yellow metal. Prefer decorative flatness with stitch-modeled volume over photographic depth of field. Keep any secondary cloud or floral stitch motifs minimal and subordinate in the negative indigo ground. The artwork is newly created and freshly finished: intact threads, clean completed surface, no fraying, fading, thread loss, dirt, creases-as-damage, tarnish theater, foxing, or invented antiquity. If ArtMethod aging vocabulary mentions wear, treat it as generic method language for other states and obey artifact state newly_created instead. Do not invent calligraphy, seals, signatures, collector marks, dynasty inscriptions, logos, Qing queue hairstyle, Edo geisha styling, Tang court defaults, wuxia theatrical costume, double-sided embroidery display apparatus, or named-workshop provenance claims. Use a 4:5 composition.\n\nBody/presentation: Permit medium-driven proportion or form stylization when clearly artistic rather than presented as literal anatomy.\n\nHistorical/cultural direction (historically_informed): Ming dynasty. subperiod: Ming-informed court-attendant embroidery conventions as creative guidance; not a dated reconstruction of a specific year, workshop, or surviving masterpiece; region: China; Ming material-culture visual language as creative inspiration without claiming a named museum textile; role: solitary adult court attendant; occasion: quiet private vigil / composed attention.\n\nUse Ming dynasty anchors selectively: role-specific Ming robes and civilian garments; do not default to theatrical wuxia robes; select adult hairstyle/headwear by sex/status and subperiod; avoid Qing queue; courtyard/garden/town contexts with timber construction and masonry surfaces; silk and metallic-thread embroidery.\n\nIntentional adaptation (do not present as documentary fact): original invented attendant composition presented as historically informed Ming silk embroidery, not as documentary reconstruction of a named museum object; if selective Ming living anchors (architecture, furniture, porcelain, weapons) appear in compilation, treat them as non-applicable to this textile-principal image—or omit them—never as a living corridor fashion editorial or room staging behind a photographic person.\n\nHistorical integrity: preserve strong evidence anchors while allowing clearly bounded interpretation. Use Ming material anchors while keeping wuxia conventions visibly interpretive.\n\nArt/craft method — Embroidery / textile art: Reconstruct the image with visible thread decisions: stitch direction models form, silk sheen changes with angle, metallic accents are couched/stitched, and the ground weave remains legible between dense areas.\n\nArtifact form — scroll: elongated sequential viewing surface with mounting/border logic.\n\nArtifact state — newly created: Fresh fabrication: crisp tool/brush marks, clean joins, minimal dirt or oxidation unless process-native.\n\nMethod variant: vertical hanging embroidery panel on deep indigo silk using scroll-format textile logic; principal image is the embroidered surface in a 4:5 field; newly completed digital simulation without fraying, fading, dirt, or collector marks; not a folding-screen multi-panel object; not a photographed distant mount.\n\nMaterial behavior: Textile drape/weave and raised stitch relief remain visible; embroidered image is not printed ink. Edges are constructed from thread direction and stitch boundaries; fuzzy thread bloom may soften close edges but not dissolve like watercolor.\n\nMoment: a freshly completed indigo silk embroidery at rest, holding one attendant in quiet vigilance. Action: the embroidered attendant remains composed with a restrained gesture; no living motion in front of the textile. Gaze: calm embroidered gaze constructed from stitch planes—not a photographic camera-stare beauty editorial. Body weight/support: pictorial weight belongs to the embroidered attendant mass on the indigo ground; secondary motifs stay lightest. Hands: simple embroidered hands close to the torso or lightly indicating a small non-competing prop; no extra fingers and no photographic nail/skin detail. Fabric response: robe and ground are one embroidery system: stitch direction, density, and silk sheen define drapery—not photographic cloth physics layered on a living body. Prop interaction: textile only as principal object; no second narrative furniture set; no handheld spectacle that competes with the attendant. Foreground: lower textile field and denser stitch accents establishing the attendant's lower torso or sleeve weight against indigo ground. Midground: the solitary embroidered attendant as the continuous principal program. Background: continuation of deep indigo woven silk with sparse subordinate stitch motifs; no timber corridor, garden photography, or museum room. Camera/framing: artwork-dominant vertical hanging textile field, 4:5, embroidered surface edge-to-edge as the artwork itself; slight asymmetry allowed; not an eye-level living fashion editorial frame and not a distant museum-object product shot. Motivated light: soft directional illumination that reveals stitch-angle silk sheen and woven ground without softbox glamour, rim-light beauty lighting, or cinematic multi-source noir. Material response: newly completed silk embroidery on indigo woven ground: individual thread paths, stitch-direction modeling, raised stitch relief where dense, weave legible between fills, sparse couched metallic thread with directional highlights; ignore generic method aging vocabulary; no printed fabric, no photographic skin, no glitter, no cross-stitch pixels, no acrylic paint film. Emotional micro-story: needlelight—quiet concentration held in directional silk on indigo cloth.\n\nAvoid only these likely drift modes: Qing horse-hoof cuffs / queue hairstyle; fantasy flying sword as historical martial practice.\n\nMaterial failure checks: avoid printed fabric texture; photographic skin with embroidery overlay; random cross-stitch pixels.\n",
+        "sha256": "29e21eb648e47893ebb70c35b922587cc1a52ecba88cadaf7bddfb3e11774fc6"
+      },
+      "recipe_reference": "recipes/cr-018-needlelight-vigil/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "ming",
+          "version": null
+        },
+        {
+          "family": "ArtMethod",
+          "id": "embroidery_textile",
+          "version": null
+        }
+      ],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "ming",
+          "version": null,
+          "role": "modern_related_only"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "embroidery_textile",
+          "version": null,
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Not historically authenticated as a Ming-period object or workshop product."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr019-baseline-16x9",
+      "title": "Threshold Lantern",
+      "short_description": "An original fictional cinematic environmental still of a moonlit rose-garden labyrinth with one lantern-illuminated Gothic-inspired stone threshold as the sole principal narrative focal region, expressing Romantic Fairytale Noir through existing descriptive authoring and director controls (LIGHT TELLS THE STORY; ENCHANTMENT UNDER UNCERTAINTY).",
+      "image": {
+        "path": "website/assets/creative/cr019-baseline-16x9.webp",
+        "alt": "Threshold Lantern",
+        "sha256": "9e6e243c7aa9519a23a6ac52791f86c5fbb89a82cb48028aacc77b375e040016"
+      },
+      "categories": [
+        "new_generation"
+      ],
+      "artistic_style": "Unclassified style",
+      "medium_or_method": "unspecified",
+      "subject": null,
+      "historical_context": null,
+      "composition": "16:9",
+      "lighting": null,
+      "aspect_ratio": "16:9",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original cinematic environmental photograph of a fictional moonlit rose-garden labyrinth. The environment itself is the principal subject filling a 16:9 landscape field—no human protagonist, no portrait figure, no fashion editorial, no museum product shot of a model garden, and no StylePack or named historical-period reconstruction. Place the viewer inside the maze: foreground geometrically clipped yew-like hedges and climbing roses partially conceal the path; midground holds one restrained Gothic-inspired weathered limestone pointed arch threshold with selective wrought-iron detail; a single dominant antique amber lantern beside that threshold forms one combined narrative focal region with the shadowed opening; background hedge-lined pathways recede into a partially concealed, psychologically unresolved destination. Cool directional silver-blue moonlight grazes upper foliage, stone edges, and occasional petals while the warm lantern practical spills locally onto nearby masonry, leaves, metal, and glass with believable falloff. Keep low-key chiaroscuro with readable shadow detail, tonal separation, and silhouette clarity—mysterious rather than horrific. Use a Moonlit Rose tonal family (cool midnight and moon-blue darkness, restrained oxblood rose accents, silver highlights, concentrated amber lantern light) with muted garden greens and neutral limestone as subordinates. Restrained ground mist only where it separates depth layers. Do not invent additional competing light sources, heavy fog, bloom storms, glowing particles, plastic vegetation, oversaturated HDR grading, castle interiors, monumental palaces, monsters, gore, logos, or text. Use a 16:9 composition.\n\nBody/presentation: No anatomy change; permit pose, camera presentation, styling, garment shaping, and posture changes.\n\nMoment: a held nocturnal pause at the illuminated threshold before an unresolved path continues beyond. Action: still environment only—no walking figure, no hand reaching, no narrative action beyond light falling and foliage holding still. Gaze: no portrait gaze; the viewer's implied attention is drawn to the lantern-lit threshold opening. Body weight/support: pictorial weight belongs to the midground threshold-and-lantern focal region; hedges and path support without competing. Hands: no hands; no handheld props beyond the fixed lantern as architectural practical. Fabric response: no garments; rose petals and climbing vines show naturalistic soft mass and thorn structure, not cloth fashion physics. Prop interaction: the lantern is a fixed practical light source at the threshold—not a second hero object and not multiplied into a lantern field. Foreground: partially concealing geometric hedge walls and climbing oxblood roses framing the approach. Midground: one stone threshold and its single warm lantern as the continuous principal narrative region. Background: hedge-lined path continuing into cooler darker unresolved depth beyond the arch. Camera/framing: eye-level cinematic 16:9 landscape frame from within the maze approach, slight controlled asymmetry, clear midground threshold hierarchy; not aerial plan view. Motivated light: dual motivated system only: cool directional moonlight as environmental key with selective silver-blue grazing highlights, plus one dominant warm amber lantern practical at the threshold with localized spill and believable spatial falloff; preserve low-key chiaroscuro, tonal separation, and readable shadows—no beauty rim stack, no competing practicals, no god-rays, no crushed unreadable blacks. Material response: weathered matte and damp limestone; deep green hedge foliage; naturalistic rose petal texture; wrought-iron framework; lantern glass with controlled localized speculars; restrained dew or moisture where motivated; environmental weathering only—not artwork-support deterioration theater; avoid plastic vegetation, stone, or metal. Emotional micro-story: light invites across a beautiful threshold while the destination remains uncertain—enchantment under uncertainty.\n",
+        "sha256": "c56310747ed4dce700684f04ce6d3690944a6b71918a1380970249ee9c73e26b"
+      },
+      "recipe_reference": "recipes/cr-019-threshold-lantern/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Manual ChatGPT Web download; not OpenAI Images API output.",
+        "Local hash consistency and recipe linkage are not provider-origin proof.",
+        "Model identity is unknown; detailed execution attestation incomplete.",
+        "ChatGPT internal effective prompt is not known from this import.",
+        "publication_status remains private_only until separately authorized gallery gate.",
+        "Authoritative original is WebP; conversation-uploaded preview is non-identical.",
+        "Fairytale Noir is author-supplied exploratory aesthetic only — not a StylePack."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr020-baseline-4x5",
+      "title": "The Unspoken Reflection",
+      "short_description": "An original fictional couture Fairytale Noir fashion editorial portrait: one adult figure in a structured contemporary evening gown of obsidian-to-deep-plum silk duchesse satin with selective velvet absorption and limited organza edge, paused before a tall wall mirror whose darker partial reflection of the same person remains subordinate.",
+      "image": {
+        "path": "website/assets/creative/cr020-baseline-4x5.webp",
+        "alt": "The Unspoken Reflection",
+        "sha256": "4c86ff1c6473e3bf047af9ac8f1bd094cbc0abbae4d00b7e6266d8c53c09ab0f"
+      },
+      "categories": [
+        "new_generation"
+      ],
+      "artistic_style": "Unclassified style",
+      "medium_or_method": "unspecified",
+      "subject": null,
+      "historical_context": null,
+      "composition": "4:5",
+      "lighting": null,
+      "aspect_ratio": "4:5",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original contemporary luxury fashion editorial photograph in a Couture Fairytale Noir aesthetic—author-descriptive mood only, not an installed StylePack—of one adult woman as the sole physical subject filling a 4:5 portrait field. Thesis: beauty becomes a form of concealment; enchantment under uncertainty. She wears a fictional contemporary couture-inspired evening gown with a structured corsetry-informed bodice, clean architectural princess seams, and one asymmetric drapery panel falling from the left shoulder across the torso into a controlled column skirt of restrained volume. Principal textile is silk duchesse satin in deep obsidian-to-plum darkness with sculptural folds and refined directional sheen; a selective deep-plum velvet panel at the bodice side provides matte light absorption; a narrow silk-organza edge at the asymmetric shoulder drapery adds crisp translucency only there—do not turn the gown into a veil costume. Hair is a sculptural low chignon with at most one or two controlled face-framing strands; makeup is soft charcoal-to-deep-plum eyes, restrained lip, satin-finish complexion with naturalistic skin texture; no jewelry. Place her in a restrained contemporary interior—quiet dark plaster plane and shallow architectural depth, psychologically ambiguous but not a castle, palace, rose garden, Gothic archway, lanterned threshold, or hedge labyrinth. A single tall wall mirror stands at camera-right, slightly behind her shoulder line; it shows only a partial optical reflection of this same person—cropped by frame edge, angle, and selective shadow—never a second physically present person, never a different face, pose, garment, or identity. Soft directional key light from camera-left reveals facial planes and satin fold crowns while negative fill on the mirror side keeps the reflection tonally subordinate. Keep low-key chiaroscuro with readable shadow detail in skin and dark textiles. Use an Obsidian Reflection tonal family (obsidian darks, deep plum nuance, pewter cool accents, ivory skin highlights, restrained champagne warm detail)—not Moonlit Rose blue-and-amber garden night. Mysterious rather than horrific. No StylePack, EraPack, ArtMethod object semantics, logos, text, monsters, gore, beauty-rim stacks, crushed unreadable blacks, plastic textiles, or competing second portrait-light system inside the mirror. Use a 4:5 composition.\n\nBody/presentation: No anatomy change; permit pose, camera presentation, styling, garment shaping, and posture changes.\n\nMoment: a held introspective pause where composed beauty withholds certainty rather than performing glamour for the viewer. Action: standing in recoverable stillness, torso quietly upright within the bodice architecture, weight settled; no walking, no theatrical gesture, no reaching into the mirror. Gaze: composed introspective gaze slightly off-camera toward the key-light side—aware, unresolved, unsmiling; not terror and not campaign charm. Body weight/support: front foot carries primary weight with a slight three-quarter angle toward camera; rear foot lightly grounded; shoulders relaxed into structured bodice. Hands: near hand rests lightly along a satin skirt fold without pinching; far hand stays quiet at the hip seam; no handheld props; hands do not touch the mirror. Fabric response: duchesse satin shows sculptural folds and continuous directional specular ribbons along fold crowns; velvet side panel absorbs light into deeper matte plum; organza shoulder edge holds a crisp translucent plane without dissolving the gown into veil theater; cloth hangs with gravity, not plastic float. Prop interaction: the tall wall mirror is a fixed supporting optical device only—one mirror, not multiplied; it returns a partial reflection of this same figure and must not be treated as a second character or interactive handheld prop. Foreground: controlled negative space and the nearer satin skirt/hand plane establishing depth without clutter. Midground: principal couture figure as continuous primary narrative subject—face, bodice architecture, and asymmetric drapery reading together. Background: restrained dark contemporary interior plane with shallow ambiguous depth; tall mirror plane at camera-right slightly behind the shoulder line; no garden, arch, lantern, or labyrinth motifs. Camera/framing: eye-level three-quarter medium-full 4:5 editorial frame with slight subject offset from center, enough length to read gown construction and the supporting mirror edge; not a tight beauty close-up that sacrifices silhouette; not an aerial or wide environmental landscape. Motivated light: one dominant soft-directional portrait key from camera-left at upper-chest height with controlled falloff; negative fill toward camera-right so the mirror reflection stays darker and subordinate; preserve low-key chiaroscuro with readable midtones in skin and dark textiles—selective satin highlights, velvet absorption, organza edge translucency; no beauty-rim stack, no second portrait key inside the mirror, no moonlight-plus-lantern dual system, no god-rays, no bloom storm, no crushed unreadable blacks. Material response: duchesse satin: substantial weight with refined directional sheen following fold geometry; velvet: matte deeper absorption at the selective bodice-side panel; organza: crisp limited translucency at the asymmetric shoulder edge only; skin and hair absorb light differently from cloth; dark garment remains separable from darker background via restrained edge separation; avoid plastic sheen, metallic skin, and random seam noise. Emotional micro-story: beauty invites attention while a partial unspoken reflection and withheld expression keep the inner narrative unresolved—enchantment under uncertainty.\n",
+        "sha256": "e7dcdafc92bb45a663cbcbe25336eb804b938e06f06f20771e14a5e1eed82047"
+      },
+      "recipe_reference": "recipes/cr-020-the-unspoken-reflection/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Not historically authenticated as a period atelier or fashion-house product.",
+        "Couture Fairytale Noir is not an installed StylePack."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr021-baseline-4x5",
+      "title": "Stele of Quiet Offering",
+      "short_description": "An original historically informed Classical Attic votive-relief interpretation: one solitary adult worshiper carved in low-to-moderate relief on a continuous marble backing plane, performing a restrained phiale offering toward a low altar. Philosophy: devotion preserved in stone. Aesthetic principle: emotional restraint through carved form. Not a documented archaeological artifact, funerary family stele, freestanding sculpture, or controlled scientific experiment.",
+      "image": {
+        "path": "website/assets/creative/cr021-baseline-4x5.webp",
+        "alt": "Stele of Quiet Offering",
+        "sha256": "bf7d64c65e5e8afc77129f91c630587f915ad1851559181b8d94a48feb8ee848"
+      },
+      "categories": [
+        "new_generation",
+        "relief",
+        "carved_stone_relief",
+        "classical_greek"
+      ],
+      "artistic_style": "classical greek · carved stone relief",
+      "medium_or_method": "carved_stone_relief",
+      "subject": null,
+      "historical_context": "classical_greek",
+      "composition": "4:5",
+      "lighting": null,
+      "aspect_ratio": "4:5",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original historically informed Classical Attic marble votive relief as a physical carved stone artwork filling a 4:5 field. Philosophy: devotion preserved in stone. Aesthetic principle: emotional restraint through carved form. The principal image is the relief slab itself—not a living human portrait, not a freestanding statue photographed against a wall, not a stone-textured painting, not an embossed photograph filter, not plaster ornament, and not a distant museum-room product shot. Depict one solitary adult worshiper carved in low-to-moderate relief and inseparably integrated with a continuous marble backing plane: standing in calm profile-to-mild three-quarter orientation, Classical proportions, peplos or chiton-with-himation drapery translated into carved stone folds, composed unsmiling face, restrained offering gesture holding a shallow phiale for libation toward a low rectangular altar block at the figure's side. Keep the altar and phiale subordinate carved props of the same continuous stone as the figure and slab. Show simple architectural edge moldings that confirm the upright rectangular relief panel boundary without converting the object into a funerary naiskos family stele or a continuous architectural frieze. Depth must remain compressed: readable raised contours and internal modeling, restrained projection from the slab, coherent figure-to-ground transitions, and no fully detached limbs or free-standing silhouette. Material is pale fine-grained marble with subtle crystalline or mica variation, museum-conserved stone-primary surface—cleaned and stabilized, controlled carved finish, faint tool facets only in recesses if present, limited credible high-point softening, coherent stone response to light. Do not assert that historical Greek reliefs were originally unpainted; this is a stone-primary contemporary interpretation that defers assertive polychromy reconstruction. Illuminate with a single controlled raking directional light that reveals actual carved depth, chisel facets, and fold crowns while keeping shadow detail readable—not beauty-editorial wrap light, not cinematic multi-source noir, not heavy theatrical darkness. No second worshiper, no deity or hero recipient, no sacrificial animal spectacle, no dexiosis funerary handshake scene, no readable Greek inscription, no pseudo-Greek lettering, no invented museum accession numbers, no logos, no living skin pores, no living cloth physics, no plastic/resin/porcelain gloss, no excavated mud coat, no exaggerated cracks or dirt theater. Use a 4:5 composition.\n\nBody/presentation: Permit medium-driven proportion or form stylization when clearly artistic rather than presented as literal anatomy.\n\nHistorical/cultural direction (historically_informed): Classical Greek. subperiod: Late 5th–4th century BCE Classical Attic votive-relief conventions as creative guidance; not a dated reconstruction of a specific year, sanctuary, or surviving museum object; region: Attica / Classical Greek sanctuary visual language as creative inspiration without claiming a named excavation find; role: solitary adult worshiper performing a quiet votive libation; occasion: sanctuary dedication / thank-offering context expressed as quiet devotion.\n\nUse Classical Greek anchors selectively: draped garments such as chiton/himation in appropriate contexts; armor for warriors; stone temple/stoa/agora vocabulary must be site and date aware.\n\nUse a coherent load-bearing stance, intentional contrapposto when appropriate, carved/cast surface logic and restrained evidence-aware color state.\n\nIntentional adaptation (do not present as documentary fact): original invented votive-relief composition presented as historically informed Classical Attic carved marble, not as documentary reconstruction of a named archaeological object; museum_conserved describes cleaned/stabilized stone-primary surface condition only—not a requirement to invent an elaborate modern museum gallery interior; stone-primary appearance is a contemporary interpretive choice and must not be asserted as proof that ancient Greek reliefs were originally unpainted.\n\nHistorical integrity: preserve strong evidence anchors while allowing clearly bounded interpretation. When reconstructing a living ancient sculptural environment, do not default every Greek statue to white marble merely because more marble copies survive.\n\nOriginal-vs-surviving appearance (museum_conserved): Survival is selective: bronze was recyclable and often lost, while marble copies survived differently.\n\nArt/craft method — Carved stone relief: Compress the scene into a carved depth hierarchy attached to a stone backing plane; use raking light to reveal chisel facets, raised contours and worn high points.\n\nArtifact form — relief: figures project from a backing plane; depth is compressed and undercuts are limited by relief type.\n\nArtifact state — museum conserved: Stabilized, cleaned and supported with restrained conservation evidence; displayed with museum-appropriate mounts/light if in scene.\n\nMethod variant: upright rectangular Classical Attic votive relief panel in a 4:5 field; one solitary worshiper in low-to-moderate relief on a continuous marble backing plane with subordinate low altar and phiale; museum-conserved stone-primary marble finish without assertive polychromy; not funerary_stele form; not free_standing_statue; not architectural_frieze.\n\nMaterial behavior: Backing plane, carved recesses, worn protrusions and deposits share continuous stone behavior. Contour edges remain tied to a backing plane; silhouettes do not become fully free-standing except in very high relief.\n\nMoment: a museum-conserved marble votive relief at rest, holding one worshiper in quiet devotion. Action: the carved worshiper stands in composed stillness while offering a restrained phiale libation toward the low altar; no living motion in front of the slab. Gaze: calm carved gaze constructed from stone facial planes—profile or mild three-quarter—not a photographic camera-stare beauty editorial. Body weight/support: pictorial and sculptural weight belongs to the raised worshiper mass remaining attached to the backing plane; altar and vessel stay subordinate. Hands: simple carved hands with historically coherent phiale hold; fingers remain plane-bound stone forms without photographic nail/skin detail and without detached free limbs. Fabric response: drapery is carved stone fold systems continuous with the same marble as flesh, hair, altar, and slab—not living cloth physics layered on a person. Prop interaction: phiale and low altar only as subordinate carved ritual props of the same continuous stone; no second narrative furniture set and no spectacle sacrifice. Foreground: lower panel field, altar block, and lower drapery folds establishing slab continuity and compressed depth. Midground: the solitary carved worshiper as the continuous principal relief program. Background: recessed continuous marble backing plane with restrained tool-facet readability; no garden photography, corridor editorial, or deep museum gallery interior. Camera/framing: object-led upright rectangular relief framing, 4:5, showing slab edges and carved depth hierarchy; slight asymmetry allowed; not an eye-level living portrait crop and not a distant museum-object product shot. Motivated light: single controlled raking directional light across the slab that reveals chisel facets, raised contours, and fold crowns while preserving readable shadow detail—no softbox glamour, rim-light beauty stacks, or cinematic multi-source noir. Material response: museum-conserved pale marble relief: crystalline stone grain, controlled carved finish, continuous slab material across figure and ground, faint recessed tool marks if present, limited credible high-point softening only; no living skin, no living textile, no plastic/resin/porcelain, no excavated mud, no assertive polychromy reconstruction. Emotional micro-story: quiet offering—devotion held in compressed carved stone.\n\nAvoid only these likely drift modes: Roman imperial cuirass portrait conventions labeled Classical Greek.\n\nMaterial failure checks: avoid looks like a grayscale photograph embossed by a filter; figures detach from slab; painted shadows replace carved depth.\n",
+        "sha256": "5a81af791786ae9e6dacb778d2192ad5978276cefe741932345ce38ce0c3e13a"
+      },
+      "recipe_reference": "recipes/cr-021-stele-of-quiet-offering/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "classical_greek",
+          "version": "1.1.0"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "carved_stone_relief",
+          "version": "1.0.0"
+        }
+      ],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "classical_greek",
+          "version": "1.1.0",
+          "role": "modern_related_only"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "carved_stone_relief",
+          "version": "1.0.0",
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Not historically authenticated as a named archaeological object.",
+        "Not proof of universal EraPack or ArtMethod reliability."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr022-baseline-1x1",
+      "title": "The Moth at the Veil",
+      "short_description": "An original symbolic fine-art interpretation: one solitary clearwing-inspired fictional moth at the boundary of a delicate translucent silk-gauze veil as a threshold between visibility and concealment. Biological wing membrane and separate textile remain distinguishable. Philosophy: enchantment at the edge of disappearance. Aesthetic principle: fragile luminosity within structural darkness. FN-04 Ethereal Fairytale Noir is exploratory author-descriptive emphasis only — not an installed StylePack or historically established movement.",
+      "image": {
+        "path": "website/assets/creative/cr022-baseline-1x1.webp",
+        "alt": "The Moth at the Veil",
+        "sha256": "9989f66339ae940139deb777b4aabb6d3676683231e068b828de5040305e64e2"
+      },
+      "categories": [
+        "new_generation"
+      ],
+      "artistic_style": "FRAGILE LUMINOSITY WITHIN STRUCTURAL DARKN…",
+      "medium_or_method": "unspecified",
+      "subject": null,
+      "historical_context": null,
+      "composition": "frame--contain",
+      "lighting": null,
+      "aspect_ratio": "1:1",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original intimate fine-art photograph of Ethereal Fairytale Noir centered on one solitary clearwing-inspired fictional moth at the boundary of a delicate translucent silk-gauze veil inside a 1:1 square composition. The moth is the sole principal living subject; the veil is a separate material object and symbolic threshold between visibility and disappearance. Exclude any human protagonist, human face, hands, fashion figure, clothing on a body, or fairy-human hybrid; exclude StylePack claims and named historical-period reconstruction. Prefer a physically plausible resting posture with a credible contact point where the moth clings to or rests against the veil, rather than unsupported free-floating anatomy unless coherent flight is clearly shown. Preserve coherent moth organization: head, thorax, abdomen, two antennae, six legs where visible with credible attachment, two wing pairs with coherent attachment and bilateral wing structure, visible wing venation, selectively translucent wing regions, defined margins, and restrained opaque scale-bearing areas with credible body-to-wing proportions; natural occlusion may hide some parts. Keep moth wings and veil visually and physically distinguishable as two material systems—fine biological membrane with venation and selective translucency versus continuous silk-gauze textile with folds, drape, tension, and subtle weave cues—without wing-to-fabric fusion or textile transforming into extra wings. Use fragile luminosity through selective transmitted and partially reflected illumination inside substantial dark tonal masses of charcoal and smoke-gray negative space; allow pearl and muted silver accents with optional restrained cool spectral notes. Keep selective clarity on the moth-and-veil focal region, restrained atmospheric diffusion, subtle tonal transitions, and controlled edge dissolution. Do not rely on pastel saturation, strong bloom, fog blankets, glowing particle showers, neon self-luminescence, heavy glamour lighting, flat product-advertising light, Gothic ornament theater, couture conventions, Romantic garden scenery, surreal anatomy, butterfly-mascot spectacle, or a generic insect-macro catalog look. Express enchantment under uncertainty: wonder coexists with isolation, concealment, and impermanence. Mysterious rather than horrific. Exclude logos, watermarks, readable branding, and text. Use a 1:1 composition.\n\nBody/presentation: No anatomy change; permit pose, camera presentation, styling, garment shaping, and posture changes.\n\nMoment: a fragile held pause where a solitary moth meets a translucent veil at the edge of visibility before darkness reclaims certainty. Action: still moth presence only, without human gesture; moth rests or lightly clings at the veil with credible contact rather than chaotic flight thrash. Gaze: no human portrait gaze and no facial-expression direction; viewer attention is drawn to the moth-and-veil threshold relationship. Body weight/support: pictorial weight belongs to the moth as principal living subject; the veil supports as separate threshold plane without becoming a second equal protagonist or fashion garment. Hands: no human hands; if moth legs are visible, show insect legs with credible attachment and contact on the veil rather than fingers, gloves, or handheld fashion props. Fabric response: veil behaves as fine continuous silk-gauze textile with believable folds, drape, tension, and subtle weave cues; moth wings remain biological membrane with venation and selective translucency, remaining separate from the textile rather than fusing into fabric or growing extra wings from cloth. Prop interaction: the veil is the sole major non-living object and symbolic threshold; exclude perfume-bottle, crown, jewelry-display, lantern-field, or luxury-product staging. Foreground: dark negative space and/or soft partial veil edge establishing concealment without erasing the moth silhouette. Midground: one unmistakable moth at the veil boundary as the continuous principal focal region; wing and veil planes remain separable where they overlap. Background: substantial unresolved darkness with restrained detail—concealment without crushing all readable structure on the moth. Camera/framing: intimate fine-art 1:1 square framing with restrained asymmetry, readable overall moth silhouette, distinct veil structure, and clear focal hierarchy; not an extreme scientific macro crop, not clipped principal wings, and not a beauty-editorial portrait crop. Motivated light: one selective transmitted/directional illumination system creating fragile luminosity through wing membrane and veil while leaving large dark tonal masses; restrained reflected accents only; preserve readable moth structure—avoid multi-key glamour stacks, neon emission, god-rays, particle showers, heavy bloom, fog blankets, and flat product-catalog lighting. Material response: biological wing membrane with venation, selective transparency/translucency, and restrained scale-bearing margins; moth body with credible texture; silk-gauze veil with textile continuity and soft scattering; pearl/muted-silver/smoke-gray/charcoal tonal family with optional restrained cool spectral accents—avoid plastic wings, chrome luxury styling, and decorative glitter overload. Emotional micro-story: enchantment at the edge of disappearance—fragile luminosity within structural darkness; wonder coexists with uncertainty as the veil withholds what lies beyond.\n",
+        "sha256": "b2014038d3d4ca6c2194df1313aa7829724b1b5caeb50677da18d03188155eb3"
+      },
+      "recipe_reference": "recipes/cr-022-the-moth-at-the-veil/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Not a verified biological species reconstruction.",
+        "Not proof of Fairytale Noir StylePack readiness or controlled differentiation."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr024-baseline-4x5",
+      "title": "Cast Quietude",
+      "short_description": "An original contemporary cast bronze portrait bust as the principal sculptural object — one fictional adult presence fully translated into continuous copper-alloy sculptural objecthood with intentional warm dark-brown finished surface, deliberate bust termination, and credible mount. Philosophy: stillness made permanent. Aesthetic: human presence preserved through cast-metal objecthood. Not authenticated physical bronze or metallurgical claim.",
+      "image": {
+        "path": "website/assets/creative/cr024-baseline-4x5.webp",
+        "alt": "Cast Quietude",
+        "sha256": "6d1dbee7332b17066c411c8cf36c92cbb73043cac535b5fe8577d109d85f5ef6"
+      },
+      "categories": [
+        "new_generation",
+        "bust",
+        "bronze_sculpture"
+      ],
+      "artistic_style": "bronze sculpture",
+      "medium_or_method": "bronze_sculpture",
+      "subject": null,
+      "historical_context": null,
+      "composition": "frame_cover_ordinary_portrait",
+      "lighting": null,
+      "aspect_ratio": "4:5",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original contemporary cast bronze portrait bust as a physical sculptural object filling a 4:5 field. Philosophy: stillness made permanent. Aesthetic principle: human presence preserved through cast-metal objecthood. The principal image is the bronze bust itself—not a living beauty portrait, not a person coated in metallic skin or body paint, not chrome fashion metal, not marble recolored as bronze, and not an excavated archaeological wreck. Depict one fictional adult human presence fully translated into volumetric cast copper-alloy sculpture: deliberately modeled facial planes, coherent sculptural mass, quiet unsmiling expression, controlled silhouette, hair treated as chased or modeled metal masses continuous with the head, and any collar or upper drapery treated as cast metal volumes continuous with the same bronze. Terminate the form deliberately at the chest or shoulders as a true bust, resting on a credible pedestal or mount with stable contact. Prefer an intentional warm dark-brown finished bronze surface with restrained copper-alloy metallic response: controlled specular highlights on raised planes, subtle tonal deepening in recesses, fine surface texture where appropriate, and continuous material behavior across face, hair, neck, shoulders, and any drapery. Present the object as newly finished workshop sculpture in quiet museum light—museum-quality presentation without claiming antiquity, conservation history, or archaeological provenance. No second figure, no unrelated costume narrative, no historical identity claim, no logos, no readable text, no watermarks, no QR codes, and no invented branding. Use a 4:5 composition.\n\nBody/presentation: Permit medium-driven proportion or form stylization when clearly artistic rather than presented as literal anatomy.\n\nArt/craft method — Bronze sculpture: Render a cast copper-alloy object with true metallic reflection, chased surface detail, plausible joins and state-specific patina; model hair/cloth as cast masses, not living strands.\n\nArtifact form — bust: head, neck and upper torso; terminate deliberately at chest/shoulders or pedestal.\n\nArtifact state — newly created: Fresh fabrication: crisp tool/brush marks, clean joins, minimal dirt or oxidation unless process-native.\n\nMethod variant: contemporary portrait bust in a 4:5 field with intentional warm dark-brown finished copper-alloy surface, deliberate chest/shoulder termination, and credible pedestal or mount; newly created workshop finish rather than excavated or aged archaeological condition.\n\nMaterial behavior: Metal reflects environment; aged patina may be brown/black/green in varied layers, with rubbed high points and localized corrosion. Cast edges can be crisp but transition through modeled volumes; thin projections require casting/support logic rather than carved-stone mass.\n\nMoment: a newly finished bronze portrait bust at rest under quiet museum light. Action: the bust remains still on its mount; no living motion, breath, or fashion posing. Gaze: quiet sculpted gaze constructed from metal facial planes—not a living camera-stare beauty editorial. Body weight/support: sculptural mass settles through head, neck, and shoulders into the deliberate bust termination and mount; the pedestal bears the object with a soft contact shadow. Hands: no free hands; composition ends at the bust truncation—do not invent detached limbs below the termination. Fabric response: any collar or drapery is cast bronze volume continuous with the same metal as flesh and hair—not living cloth drape or fashion textile sheen. Prop interaction: bust and mount/plinth only; no handheld props, no second narrative objects. Foreground: mount or pedestal front edge with soft contact shadow establishing object support. Midground: the bronze bust as one coherent copper-alloy object with readable facial planes, hair masses, and shoulder termination. Background: restrained contemporary gallery wall or quiet warm-neutral negative space; no didactic labels, no deep museum-room product spectacle. Camera/framing: eye-level refined three-quarter object-led 4:5 frame showing head, neck, shoulder termination, and mount contact; keep essential bust geometry complete; avoid living portrait close-crop and avoid distant catalog product shot. Motivated light: soft directional museum key from one side revealing facial plane transitions, cast volume, and controlled specular highlights on raised metal, with gentle fill that preserves recess toning—no beauty softbox wrap, no chrome rim stacks, no theatrical multi-source glamour. Material response: intentional warm dark-brown finished bronze with restrained copper-alloy metallic reflection: specular high points on raised planes, subtle darker toning in recesses, fine surface texture where appropriate, continuous metal across all visible forms; forbid orange plastic, mirror chrome, gold-decorative glare, stone-like diffuse shading, living skin inside metal, and dominant excavated green corrosion. Emotional micro-story: stillness made permanent—human presence held as quiet cast-metal objecthood.\n\nMaterial failure checks: avoid orange plastic surface; stone-like diffuse shading; uniform green corrosion.\n",
+        "sha256": "329678d07a94f685933b2e37940205a09895efcea5aaef085c450f0af7dd87f9"
+      },
+      "recipe_reference": "recipes/cr-024-cast-quietude/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "bronze_sculpture",
+          "version": "1.2.0"
+        }
+      ],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "bronze_sculpture",
+          "version": "1.2.0",
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Not authenticated physical bronze metallurgy, casting, or patination.",
+        "Not proof of universal ArtMethod reliability or CQA causal effectiveness."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
+      ]
+    },
+    {
+      "id": "cr025-baseline-2x3",
+      "title": "The Illuminated Silence",
+      "short_description": "An original historically informed Northern French / Parisian Gothic illuminated parchment folio as the principal artistic object — one contemplative miniature held within a newly finished book-page field. Philosophy: eternity held within the page. Aesthetic: narrative presence through pigment, gold and sacred miniature space. Not an authenticated historical manuscript.",
+      "image": {
+        "path": "website/assets/creative/cr025-baseline-2x3.webp",
+        "alt": "The Illuminated Silence",
+        "sha256": "a9c24d342e7bcbbbcfc9e639b191a1042f36c2e7db186a616eaf6ed272ab29f5"
+      },
+      "categories": [
+        "new_generation",
+        "book_page",
+        "manuscript_miniature"
+      ],
+      "artistic_style": "manuscript miniature",
+      "medium_or_method": "manuscript_miniature",
+      "subject": null,
+      "historical_context": null,
+      "composition": "frame--contain",
+      "lighting": null,
+      "aspect_ratio": "2:3",
+      "approved_prompt": {
+        "identity": "HISTORICAL_SOURCE_PROMPT",
+        "text": "Create a coherent visual production from the user's request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Create an original historically informed Northern French / Parisian Gothic illuminated manuscript folio from the late 13th to early 14th century as a physical parchment book-page object filling a vertical 2:3 portrait composition (width:height 2:3, taller than wide). Philosophy: eternity held within the page. Aesthetic principle: narrative presence through pigment, gold and sacred miniature space. The principal artistic mechanism is human narrative presence communicated through miniature pictorial space, opaque painted pigment, reflective leaf-gold, and physical parchment page organization. The folio itself must remain a recognizable artistic object with clearly bounded page edges and margins—not a free digital medieval illustration, not a photorealistic living portrait placed inside a decorative border, and not a modern poster. Inside a dominant miniature field, depict one restrained contemplative scene with a fictional painted adult figure treated entirely in historically appropriate Gothic miniature pictorial language: fine contours, controlled stylized proportions, opaque tempera-like local color, and quiet unsmiling presence. Surrounding ornament and framing must support the miniature without becoming decorative wallpaper. Use burnished gold leaf that reads as applied metallic leaf, visibly differentiated from painted pigment—never flat yellow paint, neon glow, digital bloom, or chrome glare. Keep the support as newly finished parchment with warm cream tone and subtle material irregularity, without dramatic aging theater. This is an original invented illumination-focused folio, not a reconstruction of a named historical manuscript, saint identification, workshop attribution, or authenticated religious narrative. Page hierarchy means miniature field, margins, and controlled ornament—not a written text column. Absolutely no readable text, no written text blocks, no simulated Latin, no invented scripture, no pseudo-calligraphy, no meaningless letter-like writing, no logos, no watermarks, no QR codes, and no invented branding. Optional faint non-letter ruling only if it remains clearly non-alphabetic and subordinate. Use a 2:3 composition.\n\nBody/presentation: Permit medium-driven proportion or form stylization when clearly artistic rather than presented as literal anatomy.\n\nArt/craft method — Manuscript miniature: Design a real manuscript page: bounded miniature field, parchment margins, controlled tempera detail and physically reflective gold, with text/border hierarchy planned before ornament.\n\nArtifact form — book page: page edges, margins, text/image hierarchy, binding relationship.\n\nArtifact state — newly created: Fresh fabrication: crisp tool/brush marks, clean joins, minimal dirt or oxidation unless process-native.\n\nMethod variant: vertical 2:3 portrait parchment folio with a dominant contemplative Northern French Gothic miniature, opaque tempera-like pigment, burnished leaf-gold accents or grounds, controlled supporting ornament, newly created finish, and no readable or simulated writing.\n\nMaterial behavior: Parchment has fine skin texture/translucency and can cockle; gold reflects sharply and differently from paint. Fine controlled edges and ornament; page boundaries and text-image relationships matter more than photographic depth.\n\nMoment: a newly finished historically informed illuminated parchment folio at rest, holding one quiet contemplative miniature. Action: the painted miniature figure remains still within the pictorial field; the folio itself is presented as a stable physical page object with no living motion outside the painting. Gaze: quiet painted contemplative gaze constructed from miniature facial planes—not a photographic camera-stare beauty editorial. Body weight/support: pictorial weight belongs to the miniature figure and sacred miniature space nested inside the parchment page hierarchy; margins and ornament remain supportive. Hands: if hands appear, keep them simple painted miniature forms with historically coherent gesture; no photographic nails, pores, or living-hand realism. Fabric response: any garment is opaque painted pigment and contour within the miniature—not living textile drape, satin fashion sheen, or embroidered-photo overlay. Prop interaction: folio, miniature field, and controlled ornament only; no visually dominant external props, modern furniture, or museum-label apparatus. Foreground: lower parchment margin and page edge establishing physical folio boundaries. Midground: the contemplative miniature as the principal pictorial program, with fine contours, opaque local color, and leaf-gold accents. Background: restrained quiet void or soft neutral surround that keeps the folio object readable; no deep room spectacle and no competing decorative wallpaper field. Camera/framing: near-frontal object-led vertical 2:3 portrait frame showing complete essential page edges, margins, miniature field, and supporting ornament; slight oblique tilt allowed only if page geometry remains unambiguous; forbid landscape framing, square poster crop, and miniature-only crop that erases folio objecthood. Motivated light: soft directional museum-like key that distinguishes burnished gold-leaf reflectance from comparatively opaque painted pigment while revealing parchment support character—no beauty softbox wrap, no neon bloom, no cinematic multi-source glamour, no god-rays. Material response: newly created parchment with warm cream tone and subtle irregularity; opaque tempera-like painted surfaces; burnished metallic leaf-gold distinct from yellow paint; fine miniature contours; forbid fantasy digital painting pasted on texture, flat yellow gold, chrome glare, photographic skin, heavy artificial aging, stains, tears, and worm-damage theater. Emotional micro-story: eternity held within the page—narrative presence through pigment, gold, and sacred miniature space.\n\nMaterial failure checks: avoid fantasy digital painting pasted on parchment; gold rendered as flat yellow; nonsense readable text.\n",
+        "sha256": "94a69f2fe0322ce79352706ab58e1d7514a848c093118429de09705138754787"
+      },
+      "recipe_reference": "recipes/cr-025-the-illuminated-silence/1.0.0.json",
+      "historical_compiler_identity": null,
+      "historically_selected_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "manuscript_miniature",
+          "version": null
+        }
+      ],
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "modern_related_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "manuscript_miniature",
+          "version": null,
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "known_limitations": [
+        "AI-generated creative artwork; not an authenticated historical museum object.",
+        "Archived associated prompt retained with the card.",
+        "Prompt–image correspondence is owner-attested, not independently verified historical provider submission.",
+        "Historical provider submission was operator-attested/uncaptured where recorded.",
+        "Provider effective prompt unknown/not captured where recorded.",
+        "Model identity may be unknown where recorded.",
+        "Historically selected capabilities describe production-time selection only.",
+        "Modern related capabilities are discovery aids only — not historical production claims.",
+        "Artwork: public gallery display only; no blanket artwork reuse license.",
+        "Locally verified manual-import evidence is not independent provider-origin proof.",
+        "ChatGPT internal effective prompt is not known.",
+        "Model identity is unknown unless separately attested.",
+        "Does not participate in EXP-019, ESR, or AIPF-AIQ scientific evaluation.",
+        "Not authenticated medieval manuscript or material manufacture proof.",
+        "Bounded owner attestation is not independently instrumented historical submission."
+      ],
+      "provenance_summary": [
+        "AI-generated creative artwork",
+        "Archived associated prompt",
+        "Owner-attested prompt–image correspondence",
+        "Provider submission: operator_attested_uncaptured",
+        "Provider effective prompt unknown/not captured where recorded",
+        "Model identity may be unknown where recorded"
       ]
     }
   ]

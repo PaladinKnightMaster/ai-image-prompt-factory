@@ -10,11 +10,13 @@ Outputs land in `website/generated/` and are what Pages deploys.
 
 ## Sections
 
-1. **Creative Gallery** — owner-authorized creative cards only  
+1. **Creative Gallery** — eight owner-authorized CR artworks (genuine launch; no synthetic demo in the launch set)  
 2. **Prompt Library** — approved prompts with copy controls  
 3. **Capability Explorer** — registry-backed native packs, manual refs, skills  
 4. **Research Lab** — preserved scientific / benchmark cases  
 5. **Docs / Quick Start** — links to product documentation and JSON indexes  
+
+Artwork reuse is display-only; software remains MIT. See `docs/PUBLIC_CREATIVE_ASSET_LICENSING.md`.
 
 ## Publication boundary (fail-closed)
 

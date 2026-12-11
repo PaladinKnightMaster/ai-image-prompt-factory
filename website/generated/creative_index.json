@@ -4,30 +4,45 @@
   "kind": "aipf_public_creative_index",
   "cards": [
     {
-      "id": "pub-demo-ink-threshold-01",
-      "title": "Threshold Study (Public-safe Demo)",
+      "id": "cr016-baseline-4x5",
+      "title": "The Ferry Across Unpainted Water",
       "categories": [
-        "demo",
-        "landscape-adjacent"
+        "new_generation",
+        "scroll",
+        "chinese_ink_painting",
+        "song"
       ],
-      "artistic_style": "abstract atmospheric study",
-      "medium_or_method": "synthetic vector placeholder",
-      "subject": "threshold / passage motif (demo)",
-      "historical_context": null,
-      "image": "assets/creative/pub-demo-ink-threshold-01.svg",
-      "prompt_identity": "ADAPTED_PROMPT_CANDIDATE",
+      "artistic_style": "song · chinese ink painting",
+      "medium_or_method": "chinese_ink_painting",
+      "subject": null,
+      "historical_context": "song",
+      "image": "assets/creative/cr016-baseline-4x5.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
       "has_approved_prompt": true,
-      "recipe_reference": null,
-      "historically_selected_capabilities": [],
+      "recipe_reference": "recipes/cr-016-ferry-unpainted-water/1.0.0.json",
+      "historically_selected_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "song",
+          "version": null
+        },
+        {
+          "family": "ArtMethod",
+          "id": "chinese_ink_painting",
+          "version": null
+        }
+      ],
       "modern_related_capabilities": [
         {
           "family": "EraPack",
           "id": "song",
+          "version": null,
           "role": "modern_related_only"
         },
         {
           "family": "ArtMethod",
           "id": "chinese_ink_painting",
+          "version": null,
           "role": "modern_related_only"
         }
       ],
@@ -35,18 +50,293 @@
         {
           "id": "ai-image-prompt-factory",
           "role": "product_entry"
-        },
-        {
-          "id": "aipf-fairytale-noir",
-          "version": "0.1.2",
-          "role": "portable_skill_example"
         }
       ],
       "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
-      "provider_submission_verification_status": "NOT_APPLICABLE_SYNTHETIC",
-      "rights_and_reuse": "PUBLIC_FIXTURE_AIPF_OWNED",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
       "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
-      "output_classification": "SYNTHETIC_PUBLIC_FIXTURE"
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr018-baseline-4x5",
+      "title": "Needlelight Vigil",
+      "categories": [
+        "new_generation",
+        "scroll",
+        "embroidery_textile",
+        "ming"
+      ],
+      "artistic_style": "ming · embroidery textile",
+      "medium_or_method": "embroidery_textile",
+      "subject": null,
+      "historical_context": "ming",
+      "image": "assets/creative/cr018-baseline-4x5.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-018-needlelight-vigil/1.0.0.json",
+      "historically_selected_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "ming",
+          "version": null
+        },
+        {
+          "family": "ArtMethod",
+          "id": "embroidery_textile",
+          "version": null
+        }
+      ],
+      "modern_related_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "ming",
+          "version": null,
+          "role": "modern_related_only"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "embroidery_textile",
+          "version": null,
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr019-baseline-16x9",
+      "title": "Threshold Lantern",
+      "categories": [
+        "new_generation"
+      ],
+      "artistic_style": "Unclassified style",
+      "medium_or_method": "unspecified",
+      "subject": null,
+      "historical_context": null,
+      "image": "assets/creative/cr019-baseline-16x9.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-019-threshold-lantern/1.0.0.json",
+      "historically_selected_capabilities": [],
+      "modern_related_capabilities": [],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr020-baseline-4x5",
+      "title": "The Unspoken Reflection",
+      "categories": [
+        "new_generation"
+      ],
+      "artistic_style": "Unclassified style",
+      "medium_or_method": "unspecified",
+      "subject": null,
+      "historical_context": null,
+      "image": "assets/creative/cr020-baseline-4x5.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-020-the-unspoken-reflection/1.0.0.json",
+      "historically_selected_capabilities": [],
+      "modern_related_capabilities": [],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr021-baseline-4x5",
+      "title": "Stele of Quiet Offering",
+      "categories": [
+        "new_generation",
+        "relief",
+        "carved_stone_relief",
+        "classical_greek"
+      ],
+      "artistic_style": "classical greek · carved stone relief",
+      "medium_or_method": "carved_stone_relief",
+      "subject": null,
+      "historical_context": "classical_greek",
+      "image": "assets/creative/cr021-baseline-4x5.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-021-stele-of-quiet-offering/1.0.0.json",
+      "historically_selected_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "classical_greek",
+          "version": "1.1.0"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "carved_stone_relief",
+          "version": "1.0.0"
+        }
+      ],
+      "modern_related_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "classical_greek",
+          "version": "1.1.0",
+          "role": "modern_related_only"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "carved_stone_relief",
+          "version": "1.0.0",
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr022-baseline-1x1",
+      "title": "The Moth at the Veil",
+      "categories": [
+        "new_generation"
+      ],
+      "artistic_style": "FRAGILE LUMINOSITY WITHIN STRUCTURAL DARKN…",
+      "medium_or_method": "unspecified",
+      "subject": null,
+      "historical_context": null,
+      "image": "assets/creative/cr022-baseline-1x1.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-022-the-moth-at-the-veil/1.0.0.json",
+      "historically_selected_capabilities": [],
+      "modern_related_capabilities": [],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr024-baseline-4x5",
+      "title": "Cast Quietude",
+      "categories": [
+        "new_generation",
+        "bust",
+        "bronze_sculpture"
+      ],
+      "artistic_style": "bronze sculpture",
+      "medium_or_method": "bronze_sculpture",
+      "subject": null,
+      "historical_context": null,
+      "image": "assets/creative/cr024-baseline-4x5.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-024-cast-quietude/1.0.0.json",
+      "historically_selected_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "bronze_sculpture",
+          "version": "1.2.0"
+        }
+      ],
+      "modern_related_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "bronze_sculpture",
+          "version": "1.2.0",
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "cr025-baseline-2x3",
+      "title": "The Illuminated Silence",
+      "categories": [
+        "new_generation",
+        "book_page",
+        "manuscript_miniature"
+      ],
+      "artistic_style": "manuscript miniature",
+      "medium_or_method": "manuscript_miniature",
+      "subject": null,
+      "historical_context": null,
+      "image": "assets/creative/cr025-baseline-2x3.webp",
+      "prompt_identity": "HISTORICAL_SOURCE_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": "recipes/cr-025-the-illuminated-silence/1.0.0.json",
+      "historically_selected_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "manuscript_miniature",
+          "version": null
+        }
+      ],
+      "modern_related_capabilities": [
+        {
+          "family": "ArtMethod",
+          "id": "manuscript_miniature",
+          "version": null,
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_attested_uncaptured",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
     }
   ]
 }
