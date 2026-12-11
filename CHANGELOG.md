@@ -1,15 +1,18 @@
 # Changelog
 
-## Unreleased (engineering on `main` — not a tagged release)
+## 3.4.0 — 2026-12-10
 
-- PR1–PR4 (#30–#33): GPT Image 2 request-contract / CI guardrails; installed-wheel
-  knowledge packaging and portability; PromptRecipe v1.0 static foundation;
-  PromptRecipe v1.1 constrained enum variables (PR #33 merge `b7b6f80`).
-- v1.0 recipes remain valid; no compiler or EXP-019 scientific-status change;
-  no PyPI publication in this workstream. V3.3 (`3.3.0` / `v3.3.0`) remains the
-  latest stable release.
+- Product consolidation release: creative capability discovery, native StylePack
+  Fairytale Noir foundation, PromptRecipe workflows already on `main`, and Agent
+  Skills installation with wheel-packaged skill sources (Alternative B).
+- Adds `docs/QUICK_START.md` and release-candidate distribution documentation.
+- Default creative compiler remains `3.2.0`; StylePack-selected compiler remains
+  `3.7.0`. Fairytale Noir skill remains `0.1.2`.
+- Does not change EXP-019 scientific status, activate APCC/`state_aware_v1`, or
+  claim automatic host skill discovery. Tag/PyPI publication remain separate owner
+  decisions after integration.
 
-## 3.3.0 â€” 2026-09-23
+## 3.3.0 — 2026-09-23
 - Added the V3.3 Empirical Lab execution framework with preregistration, frozen fixtures, controlled review, and evidence classification.
 - Added task commitments, execution receipts, SHA-256 artifact bindings, replication, ceiling/floor safeguards, and external-validity testing.
 - Published empirical results through EXP-018 and the authoritative synthesis in `docs/V3.3_EVIDENCE_SYNTHESIS.md`.

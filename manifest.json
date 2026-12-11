@@ -1,6 +1,6 @@
 {
   "name": "ai-image-prompt-factory",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "category": "Image Prompt Engineering / Visual Direction",
   "description": "Evidence-backed GPT Image 2 prompt compiler and Empirical Lab with preregistered experiments, frozen fixtures, provenance-aware execution, controlled review, replication, transfer testing, and regression coverage.",
   "primary_output": "prompt",

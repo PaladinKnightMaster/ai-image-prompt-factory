@@ -27,7 +27,11 @@ Do not edit installed copies under `.agents/skills/` as authoritative sources. C
 
 ## Engine-enabled path (project-local)
 
-From an AIPF checkout with the package available:
+Skill **sources** resolve in this order:
+
+1. Explicit `--source-root` (checkout or directory containing skill folders)
+2. Current AIPF source checkout (`skills/`)
+3. Packaged wheel copy (`aipf/_skills`, staged at build time)
 
 ```bash
 # inspect plan (no writes)
@@ -39,9 +43,17 @@ aipf skills install --project-root .
 aipf skills status --project-root .
 ```
 
+Wheel-only users (no checkout) can run the same commands after `pip install ai-image-prompt-factory`; the installer reads packaged `_skills`. Optional override:
+
+```bash
+aipf skills install --project-root . --source-root /path/to/checkout
+```
+
 Then open a **fresh** Agent chat in that project. Confirm skills appear under Customize → Skills. Invoke with `/ai-image-prompt-factory` or ask for an image prompt naturally.
 
 Engine location inside the skill uses PATH / `python -m aipf.cli` / open-workspace checkout detection — not absolute paths.
+
+See also [QUICK_START.md](QUICK_START.md).
 
 ## Portable FN path
 
