@@ -1,9 +1,10 @@
 # AI Image Prompt Factory V3.4 — Release Notes
 
-**Status:** version-finalized for production integration. Not tagged. Not published to PyPI/GitHub Releases until a separate owner publication decision.
+**Status:** Published as GitHub Release tag `v3.4.0` on approved release commit `c786152d9b001af2842edc3cf1cca6da60ef8101`. **Not** published to PyPI or marketplaces.
 
 **Product version:** `3.4.0` (minor — additive creative discovery, StylePack surface, Agent Skills installation; no intentional breaking schema/compiler defaults).
 
+**Important distinction:** Product `3.4.0` is the consolidated software release. It does **not** establish scientific completion of historical V3.4 Transformation Intelligence or EXP-019.
 ## Overview
 
 V3.4 consolidates post-V3.3 engineering into a coherent creative-intelligence product: capability discovery, native StylePack Fairytale Noir foundation, PromptRecipe workflows, and standard Agent Skills entry points with safe project-local installation — including wheel-packaged skill sources for installer use.
@@ -49,8 +50,8 @@ V3.4 consolidates post-V3.3 engineering into a coherent creative-intelligence pr
 - E01 demonstrated relative entry + compile, not host `/` slash-command proof
 - Provider image adherence not validated by this release
 - No claim of universal artistic quality improvement
+- Automated release workflow (`release.yml`) failed archive validation on the tag-triggered run (`test_sdist_excludes_uninventoried_canary` in a non-Git extract). Published wheel/sdist identities were manually verified independently. Future repair: `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01`.
 - Backlog retained: EraPack multi-version, MCP/semantic search, CR-026, EXP-019 science, etc.
-
 ## Upgrade instructions
 
 ```bash

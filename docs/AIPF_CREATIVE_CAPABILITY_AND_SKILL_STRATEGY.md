@@ -56,8 +56,7 @@ Future CR applications should increasingly serve as:
 
 They should not remain an indefinitely repeated gallery-production sequence. Ordinary CR expansion remains suspended until the owner authorizes the next stage after this assessment.
 
-A proportionate multi-class CR workflow (exploratory / capability-development / enhancement-evaluation / production admission) is proposed in private strategic evidence and requires separate policy approval before any mandatory process change.
-
+A proportionate multi-class CR workflow is defined in [Creative Research Workflow](CREATIVE_RESEARCH_WORKFLOW.md): Creative Exploration · Capability Development · Enhancement Evaluation · Production Admission. Ordinary CR expansion remains suspended until the owner authorizes the next stage; adopting the class model does not by itself lift that suspension.
 ---
 
 ## D. Existing engineering foundation
@@ -78,10 +77,11 @@ Do **not** treat operational decisions that retained CQA Option A and compiler 3
 
 ## E. Future user-facing objective
 
-Investigate natural-language creative skills that make advanced artistic workflows accessible without requiring users to author every internal AIPF field. Skills are a **proposed** accessibility and reuse layer — not currently implemented product functionality beyond the existing runtime contract in [`SKILL.md`](../SKILL.md).
+Continue developing natural-language creative skills that make advanced artistic workflows accessible without requiring users to author every internal AIPF field.
+
+**Integrated today (product `3.4.0`):** general AIPF skill; portable Fairytale Noir skill `0.1.2`; `aipf skills` installation tooling; wheel-packaged skill sources; independent explicit-entry agent workflow evidence. Skill installation is verified; **automatic host discovery is not verified**. Do not claim universal artistic effectiveness.
 
 External open Agent Skills ecosystems (`SKILL.md` packages, prompt libraries, image-generation wrappers) inform distribution and UX patterns. AIPF should not silently depend on developer-only tools that ordinary users cannot access.
-
 ---
 
 ## F. Evidence-driven enhancement
@@ -104,12 +104,12 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 
 | Category | Meaning | Examples |
 |---|---|---|
-| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 default path; StylePack opt-in compiler 3.7.0; EraPacks; ArtMethods; TransformationPacks; native StylePack `fairytale_noir_foundation@1.0.0`; PromptRecipe; CLI (`aipf stylepacks`); provenance tooling; root `SKILL.md`; Fairytale Noir creative skill source package `skills/aipf-fairytale-noir/` (pilot `0.1.2`, Path A/B; positive-constraint/lighting authoring guidance) |
+| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 default path; StylePack opt-in compiler 3.7.0; EraPacks (including Gothic); ArtMethods; TransformationPacks; native StylePack architecture + `fairytale_noir_foundation@1.0.0`; Heian garment authoring reference (`1.0.0`); unified capability discovery; PromptRecipe; CLI; provenance tooling; general AIPF skill; Fairytale Noir skill `0.1.2`; skill installation tooling; wheel-packaged skills; explicit-entry agent workflow evidence |
 | **Owner-approved strategic objectives** | Direction accepted; broader work not yet complete | Reusable creative intelligence; accessible skills; evidence-driven enhancement; capability-oriented gallery |
-| **Proposed architecture** | Research recommendation partially instantiated | Coordinated hybrid: skill layer + focused pack/engine improvements (FN skill + first native StylePack foundation) |
-| **Research hypotheses** | Testable claims needing evidence | StylePack vs skill-orchestrated knowledge; comparative advantage vs direct prompting; provider visual adherence |
-| **Future implementation candidates** | Backlog items needing separate authorization | Gothic/Heian knowledge enrichment; additional StylePacks; targeted emission fixes; multi-skill expansion; held-out image evaluation |
-| **Not yet authorized** | Explicitly out of scope until owner decides | Additional StylePacks beyond foundation; CR-026; `state_aware_v1` activation; PFR; APCC release; gallery CSS/publication; scientific protocol changes; remote skill merge/eval generation; default compiler switch |
+| **Proposed architecture** | Research recommendation partially instantiated | Broader multi-skill ecosystem; gallery-to-skill discovery; deeper specialist libraries |
+| **Research hypotheses** | Testable claims needing evidence | StylePack vs skill-orchestrated knowledge; comparative advantage vs direct prompting; provider visual adherence; automatic host discovery |
+| **Future implementation candidates** | Backlog items needing separate authorization | Additional StylePacks; further Gothic/Heian knowledge deepening; targeted emission fixes; multi-skill expansion; held-out image evaluation |
+| **Not yet authorized** | Explicitly out of scope until owner decides | Additional StylePacks beyond foundation; CR-026; `state_aware_v1` activation; PFR; APCC release; gallery CSS/publication; scientific protocol changes; default compiler switch; claims of automatic host discovery or universal artistic effectiveness |
 
 ---
 

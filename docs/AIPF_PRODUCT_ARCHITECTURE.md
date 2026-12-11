@@ -1,10 +1,20 @@
 # AIPF Product Architecture
 
-**Authorization:** `AIPF-MASTER-STRATEGY-AND-ECOSYSTEM-CONSOLIDATION-01`  
-**Baseline:** Verified production `main` at documentation preparation (product label still V3.3 / package `3.3.0` until a separately authorized V3.4.0 release integration).  
-**Related:** [Master strategy](AIPF_MASTER_STRATEGY.md) · [CCSE strategy](AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) · [Capability discovery](CREATIVE_CAPABILITY_DISCOVERY.md) · [StylePacks](STYLEPACKS.md) · [V3.4 architecture freeze](V3.4_ARCHITECTURE_FREEZE.md)
+**Authorization:** `AIPF-MASTER-STRATEGY-AND-ECOSYSTEM-CONSOLIDATION-01` (integrated under `AIPF-MASTER-STRATEGY-DOCUMENTATION-INTEGRATION-01`)  
+**Baseline:** Verified published product `3.4.0` (`v3.4.0` on approved release commit).  
+**Related:** [Master strategy](AIPF_MASTER_STRATEGY.md) · [CCSE strategy](AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) · [Capability discovery](CREATIVE_CAPABILITY_DISCOVERY.md) · [StylePacks](STYLEPACKS.md) · [V3.4 architecture freeze](V3.4_ARCHITECTURE_FREEZE.md) · [Release notes](RELEASE_NOTES_V3.4.md)
 
 This document distinguishes **implemented** architecture from **proposed** future architecture. Do not treat planned gallery features, semantic discovery, or automatic skill activation as already shipped.
+
+### Product release vs scientific / engineering milestones
+
+| Identity | Meaning | Status |
+|---|---|---|
+| **Product `3.4.0` / tag `v3.4.0`** | Published consolidated software release (discovery, StylePack, skills, packaging) | Published on GitHub Releases; PyPI/marketplace still unauthorized |
+| **Historical V3.4 Transformation Intelligence** | Engineering + research milestone (four-family MVP architecture) | Implementation merged earlier; **empirical / scientific closure not established** by product publication |
+| **EXP-019** | Independently governed scientific validation | Incomplete; product publication does **not** establish scientific completion |
+
+Incomplete scientific validation does **not** invalidate the independently verified product release. Product publication does **not** rewrite sealed scientific evidence.
 
 ---
 
@@ -12,16 +22,16 @@ This document distinguishes **implemented** architecture from **proposed** futur
 
 | Contract | Actual status |
 |---|---|
-| Stable tagged product release | `v3.3.0` (V3.3 Empirical Lab) |
-| Package / `__version__` on production `main` | `3.3.0` |
+| Stable tagged product release | `v3.4.0` (product `3.4.0`) |
+| Package / `__version__` | `3.4.0` |
 | Default creative compiler path | `COMPILER_VERSION` **3.2.0** |
 | StylePack-selected compiler | **3.7.0** when a StylePack is selected |
-| Transformation path | Implemented (V3.4 four-family MVP merged); empirical validation pending |
-| Recommended next product label | `3.4.0` prepared on release-readiness branch; **not tagged / not published** |
-| Discoverable inventory (summary) | EraPack 14 · StylePack 1 · ArtMethod 12 · TransformationPack 4 · manual/shared authoring refs · portable creative skill 1 |
+| Fairytale Noir skill | Pilot **0.1.2** |
+| Native Heian EraPack document | **1.0.0** |
+| Transformation path | Implemented (historical V3.4 four-family MVP); empirical validation still pending |
+| Discoverable inventory (summary) | Native packs 31 (EraPack 14 · StylePack 1 · ArtMethod 12 · TransformationPack 4); discovery entries 35 (+2 manual refs · +1 shared guidance · +1 portable skill); inventoried knowledge resources 110; installable skill packages 2 |
 
-Exact live counts should be re-verified with `aipf capabilities --summary` before making release claims.
-
+Do not conflate native capability families, discovery entries, knowledge-resource inventory counts, and distributable skills. Re-verify with `aipf capabilities --summary` and `aipf_packaging/resource_inventory.json` before release claims.
 ---
 
 ## Ecosystem layers
@@ -61,15 +71,13 @@ Exact live counts should be re-verified with `aipf capabilities --summary` befor
 
 ### F. Specialist authoring references
 
-**Implemented:** Manual authoring index; Heian garment authoring path; positive-constraint / lighting guidance under `references/authoring/`.  
+**Implemented:** Manual authoring index (discovery); Heian garment authoring reference (native Heian `1.0.0`); positive-constraint / lighting guidance under `references/authoring/`.  
 **Proposed:** Broader specialist libraries (fashion construction, textile relationships) without indiscriminate new pack creation.
-
 ### G. Creative Agent Skills
 
-**Implemented:** Root `SKILL.md` runtime contract; portable Fairytale Noir skill source `skills/aipf-fairytale-noir/` (pilot `0.1.2`); `aipf skills` install/status/uninstall for project-local `.agents/skills/`.  
+**Implemented:** Root `SKILL.md` / general installable skill `skills/ai-image-prompt-factory/`; portable Fairytale Noir skill `skills/aipf-fairytale-noir/` (pilot `0.1.2`); `aipf skills` list/status/install/uninstall for project-local `.agents/skills/`; wheel-packaged skill sources under `aipf/_skills` for installer use; independent explicit-entry agent workflow evidence (installation verified).  
 **Proposed:** Multi-skill expansion; richer gallery-to-skill discovery.  
-**Not implemented:** Automatic skill activation from gallery browsing; `pip install` auto-registering Cursor skills.
-
+**Not implemented / not verified:** Automatic host skill discovery; universal artistic effectiveness; `pip install` auto-registering Cursor skills.
 ### H. Capability discovery
 
 **Implemented:** `aipf capabilities`, `docs/CREATIVE_CAPABILITY_DISCOVERY.md`, registry-derived inventory, progressive disclosure.  
@@ -84,14 +92,14 @@ Exact live counts should be re-verified with `aipf capabilities --summary` befor
 
 **Implemented:** Empirical Lab infrastructure; EXP inventory tooling; EXP-019 preregistration and execution infrastructure; remote provenance checkpoint protocol documented in [EXP-019_REMOTE_PROVENANCE.md](EXP-019_REMOTE_PROVENANCE.md).  
 **Separate private provenance repository:** `aipf-exp-provenance` (GitHub, private) for EXP-019 remote checkpoint refs — complementary to main repo definitions.  
-**Not established:** General scientific superiority claims; EXP-019 empirical completion / V3.4 scientific release.
+**Not established:** General scientific superiority claims; EXP-019 empirical completion; scientific closure of historical V3.4 Transformation Intelligence. Product `3.4.0` publication does not close those scientific gates.
 
 ### K. Package distribution, product releases, and governance
 
-**Implemented:** Wheel/sdist packaging; knowledge packaging portability; CI; Pages deploy of generated website.  
-**Prepared, not finalized:** Consolidated product release readiness for recommended `3.4.0` (local branch only until owner integration).  
+**Implemented:** Wheel/sdist packaging; knowledge packaging portability; CI; Pages deploy of generated website; GitHub Release `v3.4.0` with manually verified published wheel/sdist identities.  
+**Known limitation:** Automated `release.yml` archive validation failed on the tag-triggered run (see [development roadmap](AIPF_DEVELOPMENT_ROADMAP.md) engineering backlog `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01`). Published artifact integrity was verified independently of that workflow failure.  
+**Not authorized by product release alone:** PyPI or marketplace publication.  
 **Governance:** See [Repository and Asset Governance](REPOSITORY_AND_ASSET_GOVERNANCE.md).
-
 ---
 
 ## Research-to-capability routing

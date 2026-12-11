@@ -37,26 +37,28 @@ Preserve Research Lab functionality while Creative Gallery grows.
 
 A public creative card should include, as applicable:
 
-- Original approved image (AIPF-generated or clearly classified substitute — never silent stock substitution)
-- Creative title and short artistic description
-- Style / medium categories
-- Historical context when relevant
-- Subject and composition categories
-- Associated prompt text actually used
-- Recipe identity when applicable
-- Compiler and capability provenance when applicable
-- Accurate output classification (`AIPF_COMPILED_PROMPT` vs skill-authored, etc.)
-- Relevant creative research findings (proportionate)
-- Related capabilities and skills
-- Public reuse / licensing information
-- Known limitations
+- Stable identifier
+- Shared creative taxonomy (style / medium / subject / composition / historical context)
+- Actual eligible image (AIPF-generated or clearly classified substitute — never silent stock substitution)
+- Copy-ready eligible prompt
+- Original versus adapted prompt identity
+- Prompt/image correspondence classification
+- Provider submission verification status (owner-attested correspondence ≠ independently verified original provider submission)
+- Historical recipe, compiler, and capability identities actually used
+- Modern related capabilities and skills (discovery aids only)
+- Rights and reuse classification
+- Research limitations
 
 **Honesty rules:**
 
 - Distinguish original historical prompts from later adapted prompts.
-- Do not retroactively attribute newer packs or compilers to older artworks.
+- Do not retroactively attribute newer capabilities, packs, or compilers to historical artworks.
+- Do not represent owner-attested correspondence as independently verified original provider submission.
 - Do not classify an image as AIPF-generated without evidence.
 
+### Machine-readable public creative index
+
+Prefer extending the existing `website/` / `website/generate_gallery.py` data architecture with a machine-readable public creative index when implementation is authorized. Preserve existing technical benchmark gallery functionality. No website implementation or creative asset publication is authorized by this strategy document alone.
 ---
 
 ## Admission policy

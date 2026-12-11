@@ -75,19 +75,30 @@ Do not defer all public-facing development until every technical backlog item is
 
 CCSE does not by itself authorize new packs, engine changes, gallery publication, or scientific-protocol changes. Separate owner authorization remains required for implementation gates.
 
-## Document authority
+## Document authority (single source per responsibility)
 
-| Document class | Authority |
+| Responsibility | Authoritative document |
 |---|---|
-| Master strategy (this file) | Durable mission and principles |
-| Product architecture | Implemented vs proposed system responsibilities |
-| Development roadmap | Prioritized future direction (not automatic authorization) |
-| Workflow and governance | How research, assets, and publication are managed |
-| Session handoff | Current operational snapshot only |
-| Sealed evidence | Historical facts and completed-operation identities |
+| Durable mission and principles | This file (`AIPF_MASTER_STRATEGY.md`) |
+| System responsibilities and maturity (implemented vs proposed) | [Product architecture](AIPF_PRODUCT_ARCHITECTURE.md) |
+| Authoritative future priorities | [Development roadmap](AIPF_DEVELOPMENT_ROADMAP.md) |
+| Subordinate engineering / historical planning index | [ROADMAP.md](ROADMAP.md) (must not compete with the master roadmap) |
+| Verified current project state | [PROJECT_STATE.md](PROJECT_STATE.md) |
+| Operational continuity | [SESSION_HANDOFF.md](SESSION_HANDOFF.md) |
+| Architectural decisions | [DECISIONS.md](DECISIONS.md) |
+| Historical facts / operation identities | Sealed private evidence packages |
 
-Stale roadmap entries do not override current owner authorization. Session handoff is never the sole source of long-term strategy.
+Avoid unnecessary duplication of changing versions, counts, and operation identities across durable strategy documents. Stale roadmap entries do not override current owner authorization. Session handoff is never the sole source of long-term strategy.
+
+## Remote-action authorization ladder
+
+Local commit does **not** imply remote push.  
+Push does **not** imply PR creation.  
+PR does **not** imply merge.  
+Merge does **not** independently imply tagging, artifact publication, or unrelated deployment.
+
+Inspect automatic CI/CD side effects before remote actions. Do not interpret authorization for one operation as blanket permission for subsequent operations. See [Repository and Asset Governance](REPOSITORY_AND_ASSET_GOVERNANCE.md).
 
 ## Non-goals for this document
 
-This strategy does **not** authorize destructive cleanup, private asset publication, v3.4.0 finalization, EXP-019 advancement, APCC/PFR execution, CR-026 execution, or new native capability implementation.
+This strategy does **not** authorize destructive cleanup, private asset publication, PyPI/marketplace publication, EXP-019 advancement, APCC/PFR execution, CR-026 execution, release-automation repair, or new native capability implementation. Product `3.4.0` publication (when separately authorized and completed) does not by itself authorize those gates.

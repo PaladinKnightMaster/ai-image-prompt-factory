@@ -7,6 +7,33 @@ This workflow is the intended **Creative Factory** loop: research → evaluate �
 
 ---
 
+## Four proportionate CR classes
+
+| Class | Purpose |
+|---|---|
+| **Creative Exploration** | Artistic exploration and prompt discovery without implying new architecture |
+| **Capability Development** | Targeted work that may justify a small native or skill enhancement (separate authorization) |
+| **Enhancement Evaluation** | Did an authorized improvement help? Compare against prior baseline with proportionate rigor |
+| **Production Admission** | Recipe / library / gallery candidacy gates after creative acceptance |
+
+Not every CR requires a new native pack, skill, or engine change. Choose the **smallest justified enhancement layer**.
+
+### Evaluation types (keep separate)
+
+| Evaluation | Establishes |
+|---|---|
+| Software validation | Tests, packaging, and repo contracts pass |
+| Prompt-level evaluation | Compiled / authored prompt quality and structure |
+| Generated-image evaluation | Visual artistic result for a specific attempt |
+| Independent agent workflow evaluation | Agent can follow explicit skill/entry guidance |
+| Controlled scientific evidence | Comparative or causal claims under EXP-style controls |
+
+An artistic success does **not** automatically establish generalized capability effectiveness.  
+Passing software tests does **not** establish artistic quality.  
+Preserve formal scientific controls when making comparative or causal claims.
+
+---
+
 ## Intended twelve-step loop
 
 1. **Creative intention and research** — clarify artistic goal, constraints, and references.

@@ -177,7 +177,7 @@ V3.3 targets `gpt-image-2` first and records the dated model snapshot when known
 
 ## Project state / development
 
-For the current release boundary and next planned scope, start with [project state](docs/PROJECT_STATE.md) and the [capability roadmap](docs/ROADMAP.md). The owner-approved creative-capability direction is documented in [Creative Capability & Skill Strategy](docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) (AIPF-CCSE). The first creative-skill pilot lives at [skills/aipf-fairytale-noir](skills/aipf-fairytale-noir/README.md) (Fairytale Noir `0.1.0`; not a StylePack). Contributors and agents should follow the [repository operating contract](AGENTS.md).
+For the current release boundary and next planned scope, start with [project state](docs/PROJECT_STATE.md), the [Master Development Roadmap](docs/AIPF_DEVELOPMENT_ROADMAP.md), and the subordinate [capability roadmap index](docs/ROADMAP.md). Durable mission: [Master Product Strategy](docs/AIPF_MASTER_STRATEGY.md). Nested creative-capability direction: [Creative Capability & Skill Strategy](docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) (AIPF-CCSE). The first creative-skill pilot lives at [skills/aipf-fairytale-noir](skills/aipf-fairytale-noir/README.md) (Fairytale Noir `0.1.2`; optional native StylePack `fairytale_noir_foundation@1.0.0`). Contributors and agents should follow the [repository operating contract](AGENTS.md).
 
 ## Scope boundary
 

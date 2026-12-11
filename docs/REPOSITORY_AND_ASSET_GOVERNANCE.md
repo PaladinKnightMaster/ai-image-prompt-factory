@@ -108,10 +108,41 @@ Cleanup plans must list exact targets, commands, risk class, backups, and post-a
 
 ## Documentation authority
 
-See authority table in [Master strategy](AIPF_MASTER_STRATEGY.md). Prefer concise pointers from agent entry points; do not paste the full strategy into every skill file.
+See the single-authority table in [Master strategy](AIPF_MASTER_STRATEGY.md). Prefer concise pointers from agent entry points; do not paste the full strategy into every skill file. Avoid duplicating changing version/count/operation identities across durable strategy docs.
+
+## Remote-action authorization ladder
+
+| Step | Does not imply |
+|---|---|
+| Local commit | Remote push |
+| Push | PR creation |
+| PR | Merge |
+| Merge | Tagging, artifact publication, or unrelated deployment |
+
+Inspect automatic CI/CD side effects before remote actions. Authorization for one step is never blanket permission for later steps.
+
+## Workspace cleanup register and closure disposition
+
+Retain the existing workspace cleanup register in private custody. Future substantial operations must record **workspace closure disposition** (retain / reviewable removal candidate / unique-artifact recovery required). Merged clean worktrees may become individually reviewable removal candidates. Dirty, unmerged, detached, or evidence-bearing worktrees must **not** be automatically removed.
+
+Future operation (not authorized here): `AIPF-OPERATIONAL-RECONCILIATION-AND-CONTROLLED-WORKSPACE-CLEANUP-01`.
+
+## Provenance repository
+
+Future operation (not authorized here): `AIPF-PROVENANCE-REPOSITORY-RECONCILIATION-01`. Do not initiate provenance-repository mutation or scientific gate advancement from governance documentation alone.
+
+## Creative Knowledge Harvest (direction only)
+
+Future operation (not authorized here): `AIPF-CREATIVE-KNOWLEDGE-HARVEST-AND-LIBRARY-RECONCILIATION-01`.
+
+Intended responsibilities: private creative collection inventory; prompt-family analysis; prompt/image correspondence; artistic and historical knowledge extraction; comparison with existing capabilities; reusable recipe candidates; specialist reference candidates; pack/skill opportunities; engine semantic gaps; rights and public eligibility; prioritized future CR investigations.
+
+This is a strategic milestone, **not** authorization to import private assets. Preserve original Materials archives and other private collections. Do **not** publish actual private paths, prompts, images, or detailed private inventories in the public repository.
 
 ## Agent handoff responsibility
 
 - Update session handoff only when authorized for that operational document.
+- When handoff is protected or excluded, preserve it and supply a proposed operational-state delta elsewhere.
+- Explicit operation-specific restrictions outrank generic handoff guidance.
 - Do not use handoff as the only long-term strategy record.
 - Future agents must re-verify live git identities before executing gates.

@@ -28,4 +28,10 @@ Before substantial work, read [current state](docs/PROJECT_STATE.md), [capabilit
 
 From the repository root, run `python -m pytest -q` and `python scripts/validate_repo.py` for a full change. The validator regenerates some checked-in case and regression artifacts; inspect the diff afterward and do not commit unrelated changes. CI runs these same commands. For module changes, follow [docs/CONTRIBUTING_MODULES.md](docs/CONTRIBUTING_MODULES.md).
 
-At the end of meaningful work, update [docs/SESSION_HANDOFF.md](docs/SESSION_HANDOFF.md) with the current branch, worktree, validation, findings, and next task. Keep it concise; Git history is the detailed log.
+### SESSION_HANDOFF policy
+
+Update [docs/SESSION_HANDOFF.md](docs/SESSION_HANDOFF.md) **only when authorized** for that operation. When the handoff is protected or excluded, preserve it unchanged and provide a **proposed operational-state delta** in private evidence or the operation report instead. Explicit operation-specific restrictions take precedence over this generic guidance. Keep authorized updates concise; Git history is the detailed log.
+
+### Remote-action authorization ladder
+
+Local commit ≠ remote push ≠ PR creation ≠ merge ≠ tagging / artifact publication / unrelated deployment. Inspect automatic CI/CD side effects before remote actions. Do not treat authorization for one step as blanket permission for later steps. See [Repository and Asset Governance](docs/REPOSITORY_AND_ASSET_GOVERNANCE.md) and [Master Strategy](docs/AIPF_MASTER_STRATEGY.md).
