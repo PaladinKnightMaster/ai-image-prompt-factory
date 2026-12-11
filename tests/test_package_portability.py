@@ -37,6 +37,82 @@ from aipf_packaging.stage_knowledge import (
 
 ROOT = Path(__file__).resolve().parents[1]
 
+# Directories pruned when exporting a non-Git source tree for packaging fixtures.
+# Git checkouts prefer `git ls-files` so untracked dirty files are not copied.
+_EXPORT_SKIP_DIR_NAMES = {
+    ".git",
+    ".hg",
+    ".svn",
+    ".venv",
+    "venv",
+    ".pytest_cache",
+    ".pytest_tmp",
+    "__pycache__",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".tox",
+    "dist",
+    "build",
+    ".eggs",
+    "node_modules",
+    ".idea",
+    ".vscode",
+}
+
+
+def _is_git_work_tree(root: Path) -> bool:
+    probe = _run(
+        ["git", "-C", str(root), "rev-parse", "--is-inside-work-tree"],
+        cwd=root,
+    )
+    return probe.returncode == 0 and probe.stdout.strip() == "true"
+
+
+def _list_export_source_files(root: Path) -> list[str]:
+    """Return repo-relative file paths for packaging export fixtures.
+
+    Prefer ``git ls-files`` inside a Git working tree so untracked local files are
+    excluded. In non-Git source archives (``git archive`` extracts used by
+    ``scripts/build_release.py`` validation), walk the on-disk tree with packaging-
+    irrelevant directories pruned. The substantive canary-exclusion assertions remain
+    active in both environments.
+    """
+    if _is_git_work_tree(root):
+        listed = _run(
+            ["git", "-C", str(root), "ls-files", "-z"],
+            cwd=root,
+        )
+        assert listed.returncode == 0, listed.stderr
+        return [rel.replace("\\", "/") for rel in listed.stdout.split("\0") if rel]
+
+    files: list[str] = []
+    root = root.resolve()
+    for dirpath, dirnames, filenames in os.walk(root):
+        dirnames[:] = sorted(
+            d
+            for d in dirnames
+            if d not in _EXPORT_SKIP_DIR_NAMES and not d.endswith(".egg-info")
+        )
+        for name in sorted(filenames):
+            if name.endswith((".pyc", ".pyo")):
+                continue
+            full = Path(dirpath) / name
+            if not full.is_file():
+                continue
+            files.append(full.relative_to(root).as_posix())
+    return files
+
+
+def _copy_export_tree(root: Path, export: Path) -> None:
+    for rel in _list_export_source_files(root):
+        src = root / rel
+        if not src.is_file():
+            continue
+        dest = export / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dest)
+
+
 PARITY_CASES = [
     ("legacy", "cases/golden/01-classical-greek-heroic-living/case.json"),
     ("greek_marble", "cases/candidates/v34-greek-marble-bust/case.json"),
@@ -432,24 +508,48 @@ def test_sdist_archive_matches_inventory_exactly(built_artifacts):
         _assert_no_private_archive_members([n[len(prefix) :] for n in names if n.startswith(prefix)])
 
 
+def test_export_source_listing_works_without_git_metadata(tmp_path: Path):
+    """Non-Git trees must still yield exportable files (release-archive path)."""
+    tree = tmp_path / "nongit"
+    (tree / "references" / "eras").mkdir(parents=True)
+    (tree / "pyproject.toml").write_text("[project]\nname='demo'\n", encoding="utf-8")
+    (tree / "references" / "eras" / "sample.json").write_text("{}\n", encoding="utf-8")
+    (tree / ".venv" / "ignore.bin").parent.mkdir(parents=True)
+    (tree / ".venv" / "ignore.bin").write_bytes(b"x")
+    (tree / "__pycache__" / "x.pyc").parent.mkdir(parents=True)
+    (tree / "__pycache__" / "x.pyc").write_bytes(b"x")
+
+    listed = _list_export_source_files(tree)
+    assert "pyproject.toml" in listed
+    assert "references/eras/sample.json" in listed
+    assert not any(p.startswith(".venv/") for p in listed)
+    assert not any("__pycache__" in p for p in listed)
+    assert not _is_git_work_tree(tree)
+
+
+def test_sdist_filter_negative_probe_keeps_canary_without_filtering():
+    """Controlled negative probe: without inventory filtering the canary remains."""
+    canary = "references/eras/uninventoried_packaging_canary.json"
+    inv = load_inventory()
+    allowed = {row["path"] for row in inv["files"]}
+    sample = next(iter(allowed))
+    files = ["setup.py", sample, canary]
+    assert canary in files
+    assert canary not in filter_sdist_knowledge_files(files, inv)
+    # Identity "filter" would retain the canary — proves the assertion surface.
+    assert any(n.endswith(canary) for n in files)
+
+
 def test_sdist_excludes_uninventoried_canary(tmp_path: Path):
-    """Isolated tree + synthetic canary must not enter sdist or wheel-from-sdist."""
+    """Isolated tree + synthetic canary must not enter sdist or wheel-from-sdist.
+
+    Export listing is Git-aware when available and filesystem-based in non-Git
+    archives so ``build_release.validate_packaged_copy`` can run this assertion
+    after ``git archive`` extraction.
+    """
     export = tmp_path / "export"
     export.mkdir()
-    listed = _run(
-        ["git", "-C", str(ROOT), "ls-files", "-z"],
-        cwd=ROOT,
-    )
-    assert listed.returncode == 0, listed.stderr
-    for rel in listed.stdout.split("\0"):
-        if not rel:
-            continue
-        src = ROOT / rel
-        if not src.is_file():
-            continue
-        dest = export / rel
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dest)
+    _copy_export_tree(ROOT, export)
 
     canary_rel = "references/eras/uninventoried_packaging_canary.json"
     canary = export / canary_rel

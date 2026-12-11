@@ -31,6 +31,13 @@ other byte changes are rejected. Wheel staging writes only inventory paths into
 inventory so uninventoried JSON under knowledge trees cannot enter the source
 distribution.
 
+Release automation (`scripts/build_release.py`) validates a clean `git archive`
+extract that intentionally has **no** `.git` metadata. Packaging canary fixtures
+must therefore enumerate exportable files without requiring Git, while still
+asserting that an uninventoried canary is excluded from sdist and wheel-from-sdist.
+`release.yml` creates a **draft** GitHub Release only on tag pushes and refuses to
+overwrite an existing release for the same tag; it does not publish to PyPI.
+
 ## Supported installed commands
 
 - `aipf classify`
