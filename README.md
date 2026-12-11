@@ -11,6 +11,8 @@
 
 **Empirical Lab** - an installable, agentic GPT Image 2 prompt compiler and controlled visual-research environment combining evidence-backed historical/material reasoning, preregistered prompt experiments, frozen fixtures, reviewer/blind evaluation, execution provenance, replication, transfer testing, and first-party benchmarks.
 
+**Product direction:** AIPF is a research-driven creative image intelligence ecosystem (capabilities, compiler, skills, gallery, and scientific provenance) — see [Master Product Strategy](docs/AIPF_MASTER_STRATEGY.md), [Product Architecture](docs/AIPF_PRODUCT_ARCHITECTURE.md), and [Development Roadmap](docs/AIPF_DEVELOPMENT_ROADMAP.md).
+
 V3.4 (like V3.3) does **not** ship the private 606-image research corpus or private frozen reference images in the public release. It ships public metadata, eligible fixture specifications, result records, provenance-aware tooling, and reconnects to private development assets through configured paths.
 
 ## V3.3 in one sentence
@@ -175,7 +177,7 @@ V3.3 targets `gpt-image-2` first and records the dated model snapshot when known
 
 ## Project state / development
 
-For the current release boundary and next planned scope, start with [project state](docs/PROJECT_STATE.md) and the [capability roadmap](docs/ROADMAP.md). The owner-approved creative-capability direction is documented in [Creative Capability & Skill Strategy](docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) (AIPF-CCSE). The first creative-skill pilot lives at [skills/aipf-fairytale-noir](skills/aipf-fairytale-noir/README.md) (Fairytale Noir `0.1.0`; not a StylePack). Contributors and agents should follow the [repository operating contract](AGENTS.md).
+For the current release boundary and next planned scope, start with [project state](docs/PROJECT_STATE.md), the [Master Development Roadmap](docs/AIPF_DEVELOPMENT_ROADMAP.md), and the subordinate [capability roadmap index](docs/ROADMAP.md). Durable mission: [Master Product Strategy](docs/AIPF_MASTER_STRATEGY.md). Nested creative-capability direction: [Creative Capability & Skill Strategy](docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) (AIPF-CCSE). The first creative-skill pilot lives at [skills/aipf-fairytale-noir](skills/aipf-fairytale-noir/README.md) (Fairytale Noir `0.1.2`; optional native StylePack `fairytale_noir_foundation@1.0.0`). Contributors and agents should follow the [repository operating contract](AGENTS.md).
 
 ## Scope boundary
 
