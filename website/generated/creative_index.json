@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "product_version": "3.4.0",
+  "kind": "aipf_public_creative_index",
+  "cards": [
+    {
+      "id": "pub-demo-ink-threshold-01",
+      "title": "Threshold Study (Public-safe Demo)",
+      "categories": [
+        "demo",
+        "landscape-adjacent"
+      ],
+      "artistic_style": "abstract atmospheric study",
+      "medium_or_method": "synthetic vector placeholder",
+      "subject": "threshold / passage motif (demo)",
+      "historical_context": null,
+      "image": "assets/creative/pub-demo-ink-threshold-01.svg",
+      "prompt_identity": "ADAPTED_PROMPT_CANDIDATE",
+      "has_approved_prompt": true,
+      "recipe_reference": null,
+      "historically_selected_capabilities": [],
+      "modern_related_capabilities": [
+        {
+          "family": "EraPack",
+          "id": "song",
+          "role": "modern_related_only"
+        },
+        {
+          "family": "ArtMethod",
+          "id": "chinese_ink_painting",
+          "role": "modern_related_only"
+        }
+      ],
+      "related_skills": [
+        {
+          "id": "ai-image-prompt-factory",
+          "role": "product_entry"
+        },
+        {
+          "id": "aipf-fairytale-noir",
+          "version": "0.1.2",
+          "role": "portable_skill_example"
+        }
+      ],
+      "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+      "provider_submission_verification_status": "NOT_APPLICABLE_SYNTHETIC",
+      "rights_and_reuse": "PUBLIC_FIXTURE_AIPF_OWNED",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "SYNTHETIC_PUBLIC_FIXTURE"
+    }
+  ]
+}

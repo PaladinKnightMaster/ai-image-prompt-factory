@@ -1,14 +1,110 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Image Prompt Factory V3.2 Gallery</title><style>
-:root{--bg:#f6f4ef;--ink:#1f2328;--muted:#656d76;--card:#fff;--line:#d8d2c8;--accent:#5b4b3a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}header,main{max-width:1180px;margin:auto;padding:32px 24px}header{padding-top:56px}h1{font-size:clamp(38px,6vw,70px);letter-spacing:-.04em;line-height:1;margin:.15em 0}header p{max-width:820px;color:var(--muted);font-size:18px}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}select{padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}.case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 7px 24px rgba(0,0,0,.04)}.case img{width:100%;border-radius:12px}.noimg{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--muted);font-size:13px}.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted)}h2{font-size:23px;line-height:1.2}.request{min-height:64px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:12px;color:var(--accent)}details{margin-top:14px}summary{cursor:pointer;font-weight:650}pre{white-space:pre-wrap;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f2ed;padding:14px;border-radius:10px;max-height:420px;overflow:auto}.audit{margin-top:14px;color:var(--muted);font-size:12px}code{font-size:11px}</style></head><body>
-<header><div class="eyebrow">Evidence-backed case gallery</div><h1>AI Image Prompt Factory V3.2</h1><p>Generated from the same case records, evidence snapshots, compatibility audits and model metadata used by the compiler/regression suite. Internal source-corpus images are never published by this page.</p><div class="filters"><select id="group"><option value="">All groups</option><option>golden</option><option>public</option><option>experimental</option><option>regression</option></select><select id="era"><option value="">All eras/overlays</option><option>classical_greek</option><option>dunhuang</option><option>edo</option><option>hellenistic_greek</option><option>ming</option><option>roman_imperial</option><option>song</option><option>tang</option><option>wuxia</option><option>xianxia</option></select><select id="method"><option value="">All art methods</option><option>blue_white_ceramic</option><option>bronze_sculpture</option><option>chinese_ink_painting</option><option>japanese_woodblock_print</option><option>marble_sculpture</option><option>mineral_pigment_mural</option></select></div></header>
-<main class="grid"><article class="case" data-group="golden" data-era="classical_greek" data-method="living / non-artifact">
-  <div class="eyebrow">golden · historical_portrait</div>
-  <h2>Classical Greek heroic living portrait</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Make this person a Classical Greek heroic figure standing alive before a sanctuary at dawn.”</p>
-  <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Make this person a Classical Greek heroic figure standing alive before a sanctuary at dawn. Use a 4:5 composition.
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Image Prompt Factory 3.4.0</title>
+<style>
+:root{--bg:#f3efe7;--ink:#1c232b;--muted:#5c6570;--card:#fffdf8;--line:#d9d0c3;--accent:#6a4e35;--accent2:#2f4a5f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#efe8dc,#f7f4ee 28%,#f3efe7);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+a{color:var(--accent2)}header,main,footer{max-width:1180px;margin:auto;padding:28px 22px}
+.topnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.topnav a{text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font:13px/1.2 system-ui,Segoe UI,sans-serif;color:var(--ink)}
+.topnav a.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font:12px/1.2 system-ui,Segoe UI,sans-serif;color:var(--muted)}
+h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.03em;line-height:1.02;margin:.2em 0}
+.lede{max-width:46rem;color:var(--muted);font-size:18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+input[type=search],select,button{font:14px/1.2 system-ui,Segoe UI,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+button{cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(40,30,20,.05);display:flex;flex-direction:column}
+.card .media{background:#e8e1d5;aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card.landscape .media{aspect-ratio:16/9}.card.square .media{aspect-ratio:1/1}.card.portrait23 .media{aspect-ratio:2/3}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:22px;line-height:1.2;margin:0}
+.meta{color:var(--muted);font:12px/1.4 system-ui,Segoe UI,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 8px;font:11px/1.2 system-ui,Segoe UI,sans-serif;color:var(--accent)}
+details{margin-top:6px}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:#f4f0e8;padding:12px;border-radius:10px;max-height:320px;overflow:auto}
+.copyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;color:var(--muted);background:rgba(255,255,255,.45)}
+.section{display:none}.section.active{display:block}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}
+.list{display:grid;gap:10px}.list article{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+footer{color:var(--muted);font:13px/1.45 system-ui,Segoe UI,sans-serif}
+@media (max-width:640px){header,main,footer{padding:20px 14px}.card h2{font-size:20px}}
+</style></head><body>
+<header>
+<nav class="topnav" aria-label="Primary"><a class="active" href="#creative" data-nav="creative">Creative Gallery</a><a class="" href="#prompts" data-nav="prompts">Prompt Library</a><a class="" href="#capabilities" data-nav="capabilities">Capability Explorer</a><a class="" href="#research" data-nav="research">Research Lab</a><a class="" href="#docs" data-nav="docs">Docs / Quick Start</a></nav>
+
+<div class="eyebrow">Public creative product · AIPF v3.4.0</div>
+<h1>Creative Factory Gallery</h1>
+<p class="lede">Browse authorized creative examples, copy approved prompts, discover capabilities and skills, and keep the research benchmark lab intact. Private corpora are never published by the default site build.</p>
+</header>
+<main>
+<section id="creative" class="section active" aria-label="Creative Gallery">
+  <h2>Creative Gallery</h2>
+  <p class="meta">Image-led authorized creative cards. Historical production capabilities stay distinct from modern related discovery links.</p>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search titles and descriptions" aria-label="Search creative cards">
+    <select id="f-style" aria-label="Filter style"><option value="">All styles</option></select>
+    <select id="f-medium" aria-label="Filter medium"><option value="">All media</option></select>
+    <select id="f-cat" aria-label="Filter category"><option value="">All categories</option></select>
+    <button type="button" id="reset-filters">Reset</button>
+  </div>
+  <div class="grid" id="creative-grid"><article class="card portrait" data-style="abstract atmospheric study" data-medium="synthetic vector placeholder" data-subject="threshold / passage motif (demo)" data-era="" data-categories="demo landscape-adjacent" data-text="threshold study (public-safe demo) synthetic fixture demonstrating creative gallery + prompt library wiring. not an accepted cr artwork." data-card-id="pub-demo-ink-threshold-01">
+  <div class="media"><img src="assets/creative/pub-demo-ink-threshold-01.svg" alt="Synthetic gradient demo card labeled Public-safe demo"></div>
+  <div class="body">
+    <div class="eyebrow">SYNTHETIC_PUBLIC_FIXTURE</div>
+    <h2>Threshold Study (Public-safe Demo)</h2>
+    <p>Synthetic fixture demonstrating Creative Gallery + Prompt Library wiring. Not an accepted CR artwork.</p>
+    <div class="chips"><span>demo</span><span>landscape-adjacent</span><span>synthetic vector placeholder</span></div>
+    <div class="meta">Correspondence: OWNER_ATTESTED_CORRESPONDENCE · Provider verification: NOT_APPLICABLE_SYNTHETIC</div>
+    <div class="copyrow"><button type="button" data-copy="Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood.">Copy prompt</button><span class="meta">ADAPTED_PROMPT_CANDIDATE</span></div>
+    <details><summary>Prompt</summary><pre>Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood.</pre></details>
+    <details><summary>Provenance</summary>
+      <p><b>Historical capabilities:</b> none recorded</p>
+      <p><b>Modern related (discovery only):</b> EraPack:song, ArtMethod:chinese_ink_painting</p>
+      <p><b>Skills:</b> ai-image-prompt-factory, aipf-fairytale-noir</p>
+      <p><b>Recipe:</b> none</p>
+      <p><b>Compiler (historical):</b> not recorded</p>
+      <p><b>Rights:</b> PUBLIC_FIXTURE_AIPF_OWNED</p>
+      <p><b>Limitations:</b> Synthetic demo only; not a private CR admission.; Modern related capabilities are discovery aids, not historical production claims.</p>
+    </details>
+  </div>
+</article></div>
+  <div class="empty" id="creative-empty" hidden>No creative cards match the current filters.</div>
+</section>
+
+<section id="prompts" class="section" aria-label="Prompt Library">
+  <h2>Prompt Library</h2>
+  <p class="meta">Approved prompts from authorized cards. Copy text locally; recipe links are repository-relative references.</p>
+  <div class="list" id="prompt-list"></div>
+</section>
+
+<section id="capabilities" class="section" aria-label="Capability Explorer">
+  <h2>Capability Explorer</h2>
+  <p class="meta">Authoritative registry summary — EraPacks 14, StylePacks 1, ArtMethods 12, TransformationPacks 4, native 31, discovery entries 35. Compilers: default 3.2.0; StylePack route 3.7.0.</p>
+  <div class="panel"><h3>Native runtime</h3><div class="list"><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">han</h3><div class="meta"><code>han</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">tang</h3><div class="meta"><code>tang</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">song</h3><div class="meta"><code>song</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">ming</h3><div class="meta"><code>ming</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">qing</h3><div class="meta"><code>qing</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">dunhuang</h3><div class="meta"><code>dunhuang</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">wuxia</h3><div class="meta"><code>wuxia</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">xianxia</h3><div class="meta"><code>xianxia</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">heian</h3><div class="meta"><code>heian</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">edo</h3><div class="meta"><code>edo</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">classical_greek</h3><div class="meta"><code>classical_greek</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">hellenistic_greek</h3><div class="meta"><code>hellenistic_greek</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">roman_imperial</h3><div class="meta"><code>roman_imperial</code> · v—</div></article><article><div class="eyebrow">EraPack</div><h3 style="margin:4px 0">gothic_northern_france</h3><div class="meta"><code>gothic_northern_france</code> · v—</div></article><article><div class="eyebrow">StylePack</div><h3 style="margin:4px 0">fairytale_noir_foundation</h3><div class="meta"><code>fairytale_noir_foundation</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">marble_sculpture</h3><div class="meta"><code>marble_sculpture</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">bronze_sculpture</h3><div class="meta"><code>bronze_sculpture</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">carved_stone_relief</h3><div class="meta"><code>carved_stone_relief</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">chinese_ink_painting</h3><div class="meta"><code>chinese_ink_painting</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">gongbi_painting</h3><div class="meta"><code>gongbi_painting</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">mineral_pigment_mural</h3><div class="meta"><code>mineral_pigment_mural</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">watercolor</h3><div class="meta"><code>watercolor</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">japanese_woodblock_print</h3><div class="meta"><code>japanese_woodblock_print</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">blue_white_ceramic</h3><div class="meta"><code>blue_white_ceramic</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">manuscript_miniature</h3><div class="meta"><code>manuscript_miniature</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">paper_cut_layered</h3><div class="meta"><code>paper_cut_layered</code> · v—</div></article><article><div class="eyebrow">ArtMethod</div><h3 style="margin:4px 0">embroidery_textile</h3><div class="meta"><code>embroidery_textile</code> · v—</div></article><article><div class="eyebrow">TransformationPack</div><h3 style="margin:4px 0">portrait_to_volumetric_sculpture</h3><div class="meta"><code>portrait_to_volumetric_sculpture</code> · v—</div></article><article><div class="eyebrow">TransformationPack</div><h3 style="margin:4px 0">portrait_to_architectural_mural</h3><div class="meta"><code>portrait_to_architectural_mural</code> · v—</div></article><article><div class="eyebrow">TransformationPack</div><h3 style="margin:4px 0">portrait_to_relief_print</h3><div class="meta"><code>portrait_to_relief_print</code> · v—</div></article><article><div class="eyebrow">TransformationPack</div><h3 style="margin:4px 0">portrait_to_decorated_artifact</h3><div class="meta"><code>portrait_to_decorated_artifact</code> · v—</div></article></div></div>
+  <div class="panel"><h3>Manual / shared authoring</h3><div class="list"><article><div class="eyebrow">MANUAL_AUTHORING_REFERENCE</div><h3 style="margin:4px 0">Heian court garment layering and textile relationships</h3><div class="meta"><code>heian-court-garment-layering-v1</code></div></article><article><div class="eyebrow">MANUAL_AUTHORING_REFERENCE</div><h3 style="margin:4px 0">Generic wardrobe assembly rules</h3><div class="meta"><code>wardrobe-assembly-rules</code></div></article><article><div class="eyebrow">SHARED_AUTHORING_GUIDANCE</div><h3 style="margin:4px 0">Positive constraint preservation and lighting topology (CCI)</h3><div class="meta"><code>positive-constraints-and-lighting</code></div></article><article><div class="eyebrow">PORTABLE_CREATIVE_SKILL</div><h3 style="margin:4px 0">Fairytale Noir portable creative skill</h3><div class="meta"><code>aipf-fairytale-noir-skill</code></div></article></div></div>
+  <div class="panel"><h3>Installable skills</h3><div class="list"><article><div class="eyebrow">root_skill</div><h3 style="margin:4px 0">AI Image Prompt Factory</h3><div class="meta"><code>ai-image-prompt-factory</code></div></article><article><div class="eyebrow">portable_skill</div><h3 style="margin:4px 0">Fairytale Noir</h3><div class="meta"><code>aipf-fairytale-noir</code> · v0.1.2</div></article></div></div>
+</section>
+
+<section id="research" class="section" aria-label="Research Lab">
+  <h2>Research Lab</h2>
+  <p class="meta">Preserved scientific / engineering / benchmark cases from project case records. Not creative-gallery admissions.</p>
+  <div class="toolbar">
+    <select id="r-group"><option value="">All groups</option><option>golden</option><option>public</option><option>experimental</option><option>regression</option></select>
+    <select id="r-era"><option value="">All eras/overlays</option><option>classical_greek</option><option>dunhuang</option><option>edo</option><option>hellenistic_greek</option><option>ming</option><option>roman_imperial</option><option>song</option><option>tang</option><option>wuxia</option><option>xianxia</option></select>
+    <select id="r-method"><option value="">All art methods</option><option>blue_white_ceramic</option><option>bronze_sculpture</option><option>chinese_ink_painting</option><option>japanese_woodblock_print</option><option>marble_sculpture</option><option>mineral_pigment_mural</option></select>
+  </div>
+  <div class="grid"><article class="card case" data-group="golden" data-era="classical_greek" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">golden · historical_portrait</div>
+    <h2>Classical Greek heroic living portrait</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Make this person a Classical Greek heroic figure standing alive before a sanctuary at dawn.”</p>
+    <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Make this person a Classical Greek heroic figure standing alive before a sanctuary at dawn. Use a 4:5 composition.
 
 Identity: Keep the person clearly recognizable while allowing moderate styling, age-neutral grooming, and medium translation.
 
@@ -27,15 +123,17 @@ Original-vs-surviving appearance (living/in-period scene): Survival is selective
 Moment: a breath before stepping down from the sanctuary terrace. Action: standing in controlled contrapposto-like balance, cloak caught by a light breeze. Gaze: past the camera toward an implied approach. Body weight/support: one leg bears weight, the free leg relaxed but ready. Hands: one hand gathers the cloak; the other rests near a sheathed sword without drawing it. Foreground: worn stone step edge. Midground: subject and restrained votive architecture. Background: sunlit sanctuary columns and distant dry landscape. Camera/framing: eye-to-slightly-low three-quarter full portrait. Motivated light: low dawn sun from one side, reflected fill from pale stone. Emotional micro-story: a civic hero before action, dignified rather than theatrical.
 
 Avoid only these likely drift modes: Roman imperial cuirass portrait conventions labeled Classical Greek.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> greek-bronze-survival-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 1, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/01-classical-greek-heroic-living/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="classical_greek" data-method="marble_sculpture">
-  <div class="eyebrow">golden · artifact_transform</div>
-  <h2>Greek marble artifact transformation</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn the portrait into a museum-quality Classical Greek marble statue while keeping the person recognizable.”</p>
-  <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn the portrait into a museum-quality Classical Greek marble statue while keeping the person recognizable. Use a 4:5 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> greek-bronze-survival-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 1, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/01-classical-greek-heroic-living/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="classical_greek" data-method="marble_sculpture">
+  <div class="body">
+    <div class="eyebrow">golden · artifact_transform</div>
+    <h2>Greek marble artifact transformation</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn the portrait into a museum-quality Classical Greek marble statue while keeping the person recognizable.”</p>
+    <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn the portrait into a museum-quality Classical Greek marble statue while keeping the person recognizable. Use a 4:5 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -70,15 +168,17 @@ Moment: museum display after conservation. Action: stable free-standing heroic p
 Avoid only these likely drift modes: Roman imperial cuirass portrait conventions labeled Classical Greek.
 
 Material failure checks: avoid living skin patches; plastic/resin gloss; floating hair strands.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> greek-marble-polychromy-001, greek-bronze-survival-001</p><p><b>Sources:</b> The British Museum, The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 2, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/02-greek-marble-artifact/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="roman_imperial" data-method="bronze_sculpture">
-  <div class="eyebrow">golden · artifact_transform</div>
-  <h2>Roman bronze bust</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Transform this person into a conserved Roman Imperial bronze portrait bust.”</p>
-  <div class="chips"><span>roman_imperial</span><span>historically_informed</span><span>bronze_sculpture</span><span>bust</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Transform this person into a conserved Roman Imperial bronze portrait bust. Use a 4:5 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> greek-marble-polychromy-001, greek-bronze-survival-001</p><p><b>Sources:</b> The British Museum, The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 2, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/02-greek-marble-artifact/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="roman_imperial" data-method="bronze_sculpture">
+  <div class="body">
+    <div class="eyebrow">golden · artifact_transform</div>
+    <h2>Roman bronze bust</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Transform this person into a conserved Roman Imperial bronze portrait bust.”</p>
+    <div class="chips"><span>roman_imperial</span><span>historically_informed</span><span>bronze_sculpture</span><span>bust</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Transform this person into a conserved Roman Imperial bronze portrait bust. Use a 4:5 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -111,15 +211,17 @@ Moment: newly installed in a museum case. Action: frontal-three-quarter bust wit
 Avoid only these likely drift modes: Renaissance neoclassical costume presented as Roman evidence.
 
 Material failure checks: avoid orange plastic surface; stone-like diffuse shading; uniform green corrosion.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> roman-bronze-portrait-001, roman-bronze-inlay-001, roman-portrait-hair-date-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 3, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/03-roman-bronze-bust/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="tang" data-method="living / non-artifact">
-  <div class="eyebrow">golden · historical_portrait</div>
-  <h2>Tang court lantern portrait</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Make me a Tang dynasty princess at a lantern festival.”</p>
-  <div class="chips"><span>tang</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Make me a Tang dynasty princess at a lantern festival. Use a 4:5 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> roman-bronze-portrait-001, roman-bronze-inlay-001, roman-portrait-hair-date-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 3, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/03-roman-bronze-bust/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="tang" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">golden · historical_portrait</div>
+    <h2>Tang court lantern portrait</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Make me a Tang dynasty princess at a lantern festival.”</p>
+    <div class="chips"><span>tang</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Make me a Tang dynasty princess at a lantern festival. Use a 4:5 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -138,15 +240,17 @@ Historical integrity: preserve strong evidence anchors while allowing clearly bo
 Moment: she pauses midway through a lantern-lit courtyard while attendants continue behind her. Action: one measured step forward, sleeve and sash responding to motion. Gaze: brief direct glance as if recognizing someone across the courtyard. Body weight/support: front foot receiving weight, rear foot still engaged. Hands: one hand lightly steadies a small lantern handle; other hand gathers sleeve away from the flame. Fabric response: silk layers move with the step and night breeze. Foreground: soft out-of-focus lantern edge. Midground: subject and one nearby attendant. Background: timber palace garden corridor and layered lanterns. Camera/framing: three-quarter portrait, slightly below eye level, enough space for garment silhouette. Motivated light: warm practical lanterns plus cool night ambient. Emotional micro-story: a private recognition inside a public festival.
 
 Avoid only these likely drift modes: Qing Manchu court robe; Ming blue-and-white as default Tang tableware.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> tang-court-leisure-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 1, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/04-tang-court-lantern/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="dunhuang tang" data-method="mineral_pigment_mural">
-  <div class="eyebrow">golden · artifact_transform</div>
-  <h2>Tang/Dunhuang mural transformation</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this portrait into a Tang-period Dunhuang-inspired cave mural artifact.”</p>
-  <div class="chips"><span>dunhuang, tang</span><span>historically_informed</span><span>mineral_pigment_mural</span><span>architectural_frieze</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this portrait into a Tang-period Dunhuang-inspired cave mural artifact. Use a 4:5 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> tang-court-leisure-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 1, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/04-tang-court-lantern/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="dunhuang tang" data-method="mineral_pigment_mural">
+  <div class="body">
+    <div class="eyebrow">golden · artifact_transform</div>
+    <h2>Tang/Dunhuang mural transformation</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this portrait into a Tang-period Dunhuang-inspired cave mural artifact.”</p>
+    <div class="chips"><span>dunhuang, tang</span><span>historically_informed</span><span>mineral_pigment_mural</span><span>architectural_frieze</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this portrait into a Tang-period Dunhuang-inspired cave mural artifact. Use a 4:5 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -161,8 +265,6 @@ Use Dunhuang / Mogao visual tradition anchors selectively: garment/iconography m
 Translate the subject into a wall-bound painted figure: flattened but graceful contour logic, mineral/earth pigment behavior, plaster/cave-wall texture, period-specific iconographic restraint, and physically plausible age state.
 
 Use Tang dynasty anchors selectively: high-waisted long skirts and layered court dress appear in Tang visual culture; exact ensemble varies by decade/status; elaborate updos are well represented; choose ornament density by status and date; palace/courtyard architecture with timber construction and tiled roofs; silk and patterned textiles.
-
-Render an adult Tang court subject as a living person in a coherent, role-specific ensemble; keep ornament, furniture and light motivated by occasion.
 
 Intentional adaptation (do not present as documentary fact): modern identity translated into a Tang-period Dunhuang-inspired non-sacred figure.
 
@@ -185,15 +287,17 @@ Moment: surviving wall section under conservation lighting. Action: graceful thr
 Avoid only these likely drift modes: a single timeless “Dunhuang dynasty outfit”; random modern fantasy runes; Qing Manchu court robe; Ming blue-and-white as default Tang tableware.
 
 Material failure checks: avoid digital fresco filter; uniform cracked overlay; neon pigments.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> mogao-pigment-variation-001, mogao-multicentury-001, mogao-discoloration-001, mogao-cave55-layering-001, tang-court-leisure-001</p><p><b>Sources:</b> Dunhuang Academy, UNESCO World Heritage Centre, The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 5, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/05-tang-dunhuang-mural/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="ming wuxia" data-method="living / non-artifact">
-  <div class="eyebrow">golden · historical_portrait</div>
-  <h2>Ming grounded Wuxia portrait</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Give this person a grounded Ming-era wuxia portrait: a traveling swordswoman at an inn, no magic.”</p>
-  <div class="chips"><span>ming, wuxia</span><span>period_drama</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Give this person a grounded Ming-era wuxia portrait: a traveling swordswoman at an inn, no magic. Use a 4:5 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> mogao-pigment-variation-001, mogao-multicentury-001, mogao-discoloration-001, mogao-cave55-layering-001, tang-court-leisure-001</p><p><b>Sources:</b> Dunhuang Academy, UNESCO World Heritage Centre, The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 5, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/05-tang-dunhuang-mural/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="ming wuxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">golden · historical_portrait</div>
+    <h2>Ming grounded Wuxia portrait</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Give this person a grounded Ming-era wuxia portrait: a traveling swordswoman at an inn, no magic.”</p>
+    <div class="chips"><span>ming, wuxia</span><span>period_drama</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Give this person a grounded Ming-era wuxia portrait: a traveling swordswoman at an inn, no magic. Use a 4:5 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -216,15 +320,17 @@ Historical integrity: maintain a coherent period base while treating familiar dr
 Moment: a heartbeat after she hears movement from the upper balcony. Action: half-turn from walking, one hand near sword guard but blade still sheathed. Gaze: upward past camera toward the sound. Body weight/support: rear leg brakes movement while front foot pivots. Hands: weapon hand near guard; free hand controls travel cloak, not a second prop. Fabric response: damp outer layer hangs heavier; hem moves from the stopped turn. Foreground: wet stone threshold and rain drip. Midground: subject beside timber inn post. Background: dim upper balcony, stable lantern, one indistinct patron. Camera/framing: slightly low three-quarter medium-full shot. Motivated light: warm inn lantern against cool overcast/rain ambient. Emotional micro-story: danger is inferred from attention and posture rather than VFX.
 
 Avoid only these likely drift modes: Qing horse-hoof cuffs / queue hairstyle; fantasy flying sword as historical martial practice; using wuxia as a dynasty name; unmotivated xianxia magic in grounded wuxia.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> ming-wuxia-overlay-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 1, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/06-ming-grounded-wuxia/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="edo" data-method="japanese_woodblock_print">
-  <div class="eyebrow">golden · reference_transform</div>
-  <h2>Edo ukiyo-e transformation</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this portrait into an Edo-period ukiyo-e woodblock print while preserving my recognizable face.”</p>
-  <div class="chips"><span>edo</span><span>historically_informed</span><span>japanese_woodblock_print</span><span>album_leaf</span><span>3:4</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this portrait into an Edo-period ukiyo-e woodblock print while preserving my recognizable face. Use a 3:4 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> ming-wuxia-overlay-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 1, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/06-ming-grounded-wuxia/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="edo" data-method="japanese_woodblock_print">
+  <div class="body">
+    <div class="eyebrow">golden · reference_transform</div>
+    <h2>Edo ukiyo-e transformation</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this portrait into an Edo-period ukiyo-e woodblock print while preserving my recognizable face.”</p>
+    <div class="chips"><span>edo</span><span>historically_informed</span><span>japanese_woodblock_print</span><span>album_leaf</span><span>3:4</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this portrait into an Edo-period ukiyo-e woodblock print while preserving my recognizable face. Use a 3:4 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -257,15 +363,17 @@ Moment: fresh impression pulled from the blocks. Action: three-quarter bust with
 Avoid only these likely drift modes: Heian multilayer court dress used for ordinary Edo townswoman; modern school-uniform styling in strict reconstruction.
 
 Material failure checks: avoid anime screenshot with paper texture; smooth vector outlines; 3D photoreal shading.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> edo-ukiyoe-blocks-001, edo-ukiyoe-collaboration-001</p><p><b>Sources:</b> The Metropolitan Museum of Art, The British Museum</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 2, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/07-edo-ukiyoe-transform/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="edo" data-method="blue_white_ceramic">
-  <div class="eyebrow">golden · artifact_transform</div>
-  <h2>Edo blue-and-white ceramic transformation</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this portrait into an Edo-period blue-and-white ceramic artwork on a plate.”</p>
-  <div class="chips"><span>edo</span><span>historically_informed</span><span>blue_white_ceramic</span><span>plate</span><span>1:1</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this portrait into an Edo-period blue-and-white ceramic artwork on a plate. Use a 1:1 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> edo-ukiyoe-blocks-001, edo-ukiyoe-collaboration-001</p><p><b>Sources:</b> The Metropolitan Museum of Art, The British Museum</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 2, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/07-edo-ukiyoe-transform/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="edo" data-method="blue_white_ceramic">
+  <div class="body">
+    <div class="eyebrow">golden · artifact_transform</div>
+    <h2>Edo blue-and-white ceramic transformation</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this portrait into an Edo-period blue-and-white ceramic artwork on a plate.”</p>
+    <div class="chips"><span>edo</span><span>historically_informed</span><span>blue_white_ceramic</span><span>plate</span><span>1:1</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this portrait into an Edo-period blue-and-white ceramic artwork on a plate. Use a 1:1 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -298,15 +406,17 @@ Moment: historic plate shown in a museum study view. Action: portrait motif rend
 Avoid only these likely drift modes: Heian multilayer court dress used for ordinary Edo townswoman; modern school-uniform styling in strict reconstruction.
 
 Material failure checks: avoid photo printed as blue decal; blue paint floats above glaze; flat poster shaped like a vase.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> edo-arita-porcelain-001, edo-ceramic-not-print-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 2, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/08-edo-blue-white-ceramic/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="song" data-method="chinese_ink_painting">
-  <div class="eyebrow">golden · art_style_transform</div>
-  <h2>Song / Chinese ink transformation</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this reference into a Song-dynasty-informed Chinese ink painting memory.”</p>
-  <div class="chips"><span>song</span><span>historically_informed</span><span>chinese_ink_painting</span><span>scroll</span><span>2:3</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this reference into a Song-dynasty-informed Chinese ink painting memory. Use a 2:3 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> edo-arita-porcelain-001, edo-ceramic-not-print-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 2, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/08-edo-blue-white-ceramic/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="song" data-method="chinese_ink_painting">
+  <div class="body">
+    <div class="eyebrow">golden · art_style_transform</div>
+    <h2>Song / Chinese ink transformation</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this reference into a Song-dynasty-informed Chinese ink painting memory.”</p>
+    <div class="chips"><span>song</span><span>historically_informed</span><span>chinese_ink_painting</span><span>scroll</span><span>2:3</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Turn this reference into a Song-dynasty-informed Chinese ink painting memory. Use a 2:3 composition.
 
 Reference discipline: ref-source-01 supplies identity, environment only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -337,15 +447,17 @@ Moment: the traveler pauses under a tree before a distant waterside path. Action
 Avoid only these likely drift modes: Tang high-waisted court styling copied wholesale; Qing queue hairstyle.
 
 Material failure checks: avoid photograph with black watercolor overlay; uniform gray wash; airbrushed gradients.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 0, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/09-song-ink-transform/case.json</code></div>
-</article><article class="case" data-group="golden" data-era="roman_imperial" data-method="bronze_sculpture">
-  <div class="eyebrow">golden · new_generation</div>
-  <h2>Historical artifact → modern museum encounter</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Show a modern person encountering an ancient Roman bronze bust that resembles them in a museum, as if meeting a historical echo.”</p>
-  <div class="chips"><span>roman_imperial</span><span>historically_informed</span><span>bronze_sculpture</span><span>bust</span><span>3:2</span></div>
-  <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Show a modern person encountering an ancient Roman bronze bust that resembles them in a museum, as if meeting a historical echo. Use a 3:2 composition.
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 0, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/09-song-ink-transform/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="golden" data-era="roman_imperial" data-method="bronze_sculpture">
+  <div class="body">
+    <div class="eyebrow">golden · new_generation</div>
+    <h2>Historical artifact → modern museum encounter</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Show a modern person encountering an ancient Roman bronze bust that resembles them in a museum, as if meeting a historical echo.”</p>
+    <div class="chips"><span>roman_imperial</span><span>historically_informed</span><span>bronze_sculpture</span><span>bust</span><span>3:2</span></div>
+    <details><summary>Compiled prompt</summary><pre>Create a coherent visual production from the user&#x27;s request. Apply explicit locks and the compatibility corrections below; when a compatibility clause adapts a requested element, render the adapted element instead of reasserting the raw request. User request: Show a modern person encountering an ancient Roman bronze bust that resembles them in a museum, as if meeting a historical echo. Use a 3:2 composition.
 
 Reference discipline: ref-identity-01 supplies identity only. Do not import unassigned identity, body, clothing, objects, layout, or style across references; also do not import unassigned palette, hairstyle, or environment.
 
@@ -378,177 +490,307 @@ Moment: the visitor stops in profile when the resemblance becomes obvious. Actio
 Avoid only these likely drift modes: Renaissance neoclassical costume presented as Roman evidence.
 
 Material failure checks: avoid orange plastic surface; stone-like diffuse shading; uniform green corrosion.</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> roman-bronze-portrait-001, roman-bronze-inlay-001, roman-portrait-hair-date-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 3, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/10-artifact-modern-museum/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="dunhuang tang" data-method="mineral_pigment_mural">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Dunhuang strict without cave/date</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a strict Dunhuang mural artifact.”</p>
-  <div class="chips"><span>dunhuang, tang</span><span>strict_reconstruction</span><span>mineral_pigment_mural</span><span>architectural_frieze</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-dunhuang-strict-unbounded/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="edo" data-method="blue_white_ceramic">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Edo porcelain without ukiyo-e leakage</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this portrait into an Edo Arita blue-and-white porcelain plate decoration.”</p>
-  <div class="chips"><span>edo</span><span>historically_informed</span><span>blue_white_ceramic</span><span>plate</span><span>1:1</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-edo-ceramic-no-print-leak/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="edo" data-method="japanese_woodblock_print">
-  <div class="eyebrow">regression · reference_transform</div>
-  <h2>Edo ukiyo-e production logic</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this portrait into an Edo ukiyo-e woodblock print.”</p>
-  <div class="chips"><span>edo</span><span>historically_informed</span><span>japanese_woodblock_print</span><span>album_leaf</span><span>3:4</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-edo-ukiyoe-process/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="classical_greek" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Greek living hero</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Show me as a living Classical Greek heroic figure, not a statue.”</p>
-  <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-living-not-artifact/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="classical_greek" data-method="marble_sculpture">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Greek marble — excavated</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Classical Greek marble hero as a excavated artifact.”</p>
-  <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-marble-excavated/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="classical_greek" data-method="marble_sculpture">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Greek marble — museum_conserved</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Classical Greek marble hero as a museum conserved artifact.”</p>
-  <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-marble-museum-conserved/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="classical_greek" data-method="marble_sculpture">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Greek marble — newly_created</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Classical Greek marble hero as a newly created artifact.”</p>
-  <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-marble-newly-created/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="hellenistic_greek" data-method="marble_sculpture">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Hellenistic reconstruction from later copy</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Reconstruct a lost Hellenistic Greek marble ruler statue from a later Roman copy, historically informed.”</p>
-  <div class="chips"><span>hellenistic_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-hellenistic-copy-survival-bias/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Layout reference does not alter identity</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Create a historically informed Ming swordswoman using five references with isolated identity, outfit, pose, style, and layout roles.”</p>
-  <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-layout-no-identity-leak/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Ming base + Wuxia overlay</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Create a historically informed Ming swordswoman at a roadside inn, grounded wuxia, no magic.”</p>
-  <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-ming-wuxia-overlay/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="ming xianxia" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Ming + Xianxia explicit hybrid</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Create a Ming-inspired xianxia swordswoman with deliberately supernatural floating talismans.”</p>
-  <div class="chips"><span>ming, xianxia</span><span>fantasy_hybrid</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-ming-xianxia-hybrid/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Five-reference role isolation</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Create a historically informed Ming swordswoman using five references with isolated identity, outfit, pose, style, and layout roles.”</p>
-  <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-reference-five-role-isolation/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="roman_imperial" data-method="bronze_sculpture">
-  <div class="eyebrow">regression · artifact_transform</div>
-  <h2>Roman bronze material behavior</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn this portrait into a Roman Imperial bronze bust with realistic ancient metalworking.”</p>
-  <div class="chips"><span>roman_imperial</span><span>historically_informed</span><span>bronze_sculpture</span><span>bust</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-roman-bronze-material/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Style reference does not import objects</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Create a historically informed Ming swordswoman using five references with isolated identity, outfit, pose, style, and layout roles.”</p>
-  <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-style-no-object-leak/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="tang" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Tang blue-and-white — fantasy_hybrid</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
-  <div class="chips"><span>tang</span><span>fantasy_hybrid</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-fantasy-hybrid/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="tang" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Tang blue-and-white — historically_informed</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
-  <div class="chips"><span>tang</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-historically-informed/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="tang" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Tang blue-and-white — period_drama</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
-  <div class="chips"><span>tang</span><span>period_drama</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-period-drama/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="tang" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Tang blue-and-white — strict_reconstruction</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
-  <div class="chips"><span>tang</span><span>strict_reconstruction</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-strict-reconstruction/case.json</code></div>
-</article><article class="case" data-group="regression" data-era="wuxia" data-method="living / non-artifact">
-  <div class="eyebrow">regression · historical_portrait</div>
-  <h2>Wuxia without base</h2>
-  <div class="noimg">No publishable output image attached</div>
-  <p class="request">“Create a grounded wuxia swordswoman.”</p>
-  <div class="chips"><span>wuxia</span><span>period_drama</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
-  <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
-  <details><summary>Evidence & audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
-  <div class="audit">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-wuxia-no-base/case.json</code></div>
-</article></main><script>const byId=id=>document.getElementById(id);for(const id of ['group','era','method'])byId(id).addEventListener('change',()=>{const g=byId('group').value,e=byId('era').value,m=byId('method').value;for(const c of document.querySelectorAll('.case'))c.style.display=(!g||c.dataset.group===g)&&(!e||c.dataset.era.split(' ').includes(e))&&(!m||c.dataset.method===m)?'block':'none'});</script></body></html>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> roman-bronze-portrait-001, roman-bronze-inlay-001, roman-portrait-hair-date-001</p><p><b>Sources:</b> The Metropolitan Museum of Art</p><p><b>Compatibility:</b> {&quot;accepted&quot;: 3, &quot;qualified&quot;: 0, &quot;adapted&quot;: 0, &quot;rejected&quot;: 0, &quot;hybrids&quot;: 0}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/golden/10-artifact-modern-museum/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="dunhuang tang" data-method="mineral_pigment_mural">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Dunhuang strict without cave/date</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a strict Dunhuang mural artifact.”</p>
+    <div class="chips"><span>dunhuang, tang</span><span>strict_reconstruction</span><span>mineral_pigment_mural</span><span>architectural_frieze</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-dunhuang-strict-unbounded/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="edo" data-method="blue_white_ceramic">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Edo porcelain without ukiyo-e leakage</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this portrait into an Edo Arita blue-and-white porcelain plate decoration.”</p>
+    <div class="chips"><span>edo</span><span>historically_informed</span><span>blue_white_ceramic</span><span>plate</span><span>1:1</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-edo-ceramic-no-print-leak/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="edo" data-method="japanese_woodblock_print">
+  <div class="body">
+    <div class="eyebrow">regression · reference_transform</div>
+    <h2>Edo ukiyo-e production logic</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this portrait into an Edo ukiyo-e woodblock print.”</p>
+    <div class="chips"><span>edo</span><span>historically_informed</span><span>japanese_woodblock_print</span><span>album_leaf</span><span>3:4</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-edo-ukiyoe-process/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="classical_greek" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Greek living hero</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Show me as a living Classical Greek heroic figure, not a statue.”</p>
+    <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-living-not-artifact/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="classical_greek" data-method="marble_sculpture">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Greek marble — excavated</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Classical Greek marble hero as a excavated artifact.”</p>
+    <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-marble-excavated/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="classical_greek" data-method="marble_sculpture">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Greek marble — museum_conserved</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Classical Greek marble hero as a museum conserved artifact.”</p>
+    <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-marble-museum-conserved/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="classical_greek" data-method="marble_sculpture">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Greek marble — newly_created</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Classical Greek marble hero as a newly created artifact.”</p>
+    <div class="chips"><span>classical_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-greek-marble-newly-created/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="hellenistic_greek" data-method="marble_sculpture">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Hellenistic reconstruction from later copy</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Reconstruct a lost Hellenistic Greek marble ruler statue from a later Roman copy, historically informed.”</p>
+    <div class="chips"><span>hellenistic_greek</span><span>historically_informed</span><span>marble_sculpture</span><span>free_standing_statue</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-hellenistic-copy-survival-bias/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Layout reference does not alter identity</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Create a historically informed Ming swordswoman using five references with isolated identity, outfit, pose, style, and layout roles.”</p>
+    <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-layout-no-identity-leak/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Ming base + Wuxia overlay</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Create a historically informed Ming swordswoman at a roadside inn, grounded wuxia, no magic.”</p>
+    <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-ming-wuxia-overlay/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="ming xianxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Ming + Xianxia explicit hybrid</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Create a Ming-inspired xianxia swordswoman with deliberately supernatural floating talismans.”</p>
+    <div class="chips"><span>ming, xianxia</span><span>fantasy_hybrid</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-ming-xianxia-hybrid/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Five-reference role isolation</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Create a historically informed Ming swordswoman using five references with isolated identity, outfit, pose, style, and layout roles.”</p>
+    <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-reference-five-role-isolation/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="roman_imperial" data-method="bronze_sculpture">
+  <div class="body">
+    <div class="eyebrow">regression · artifact_transform</div>
+    <h2>Roman bronze material behavior</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn this portrait into a Roman Imperial bronze bust with realistic ancient metalworking.”</p>
+    <div class="chips"><span>roman_imperial</span><span>historically_informed</span><span>bronze_sculpture</span><span>bust</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-roman-bronze-material/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="ming wuxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Style reference does not import objects</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Create a historically informed Ming swordswoman using five references with isolated identity, outfit, pose, style, and layout roles.”</p>
+    <div class="chips"><span>ming, wuxia</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-style-no-object-leak/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="tang" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Tang blue-and-white — fantasy_hybrid</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
+    <div class="chips"><span>tang</span><span>fantasy_hybrid</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-fantasy-hybrid/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="tang" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Tang blue-and-white — historically_informed</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
+    <div class="chips"><span>tang</span><span>historically_informed</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-historically-informed/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="tang" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Tang blue-and-white — period_drama</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
+    <div class="chips"><span>tang</span><span>period_drama</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-period-drama/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="tang" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Tang blue-and-white — strict_reconstruction</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Turn my portrait into a Tang princess holding a mature blue-and-white porcelain vase.”</p>
+    <div class="chips"><span>tang</span><span>strict_reconstruction</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-tang-bluewhite-strict-reconstruction/case.json</code></div>
+  </div>
+</article><article class="card case" data-group="regression" data-era="wuxia" data-method="living / non-artifact">
+  <div class="body">
+    <div class="eyebrow">regression · historical_portrait</div>
+    <h2>Wuxia without base</h2>
+    <div class="media" style="aspect-ratio:auto;min-height:120px"><div class="empty">No publishable output image attached</div></div>
+    <p class="request">“Create a grounded wuxia swordswoman.”</p>
+    <div class="chips"><span>wuxia</span><span>period_drama</span><span>living / non-artifact</span><span>—</span><span>4:5</span></div>
+    <details><summary>Compiled prompt</summary><pre>Not compiled yet</pre></details>
+    <details><summary>Evidence &amp; audit</summary><p><b>Claims:</b> none selected</p><p><b>Sources:</b> none selected</p><p><b>Compatibility:</b> {}</p></details>
+    <div class="meta">Model: gpt-image-2-2026-04-21 · Evaluation: not run · Revisions: 0<br>Spec: <code>cases/regression/reg-wuxia-no-base/case.json</code></div>
+  </div>
+</article></div>
+</section>
+
+<section id="docs" class="section" aria-label="Documentation">
+  <h2>Documentation and Quick Start</h2>
+  <div class="panel">
+    <ul>
+      <li><a href="../SKILL.md">Root skill / quick start</a> (<code>skills/ai-image-prompt-factory</code> in repository)</li>
+      <li><a href="../docs/CREATIVE_CAPABILITY_DISCOVERY.md">Creative capability discovery</a></li>
+      <li><a href="../docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md">Public gallery and prompt library policy</a></li>
+      <li><a href="../docs/PROMPT_RECIPE.md">PromptRecipe</a></li>
+      <li><a href="creative_index.json">Machine-readable public creative index</a></li>
+      <li><a href="cases.json">Research cases JSON</a></li>
+      <li><a href="capabilities.json">Capabilities JSON</a></li>
+    </ul>
+    <p class="meta">Host skill discovery is not claimed by this website. Installable skills: <code>ai-image-prompt-factory</code>, <code>aipf-fairytale-noir@0.1.2</code>.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <p>AI Image Prompt Factory v3.4.0. Default public build fails closed for unauthorized creative records. Internal source corpora are never copied by this generator.</p>
+</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const sections = [...document.querySelectorAll('.section')];
+const nav = [...document.querySelectorAll('[data-nav]')];
+function show(key){
+  sections.forEach(s => s.classList.toggle('active', s.id === key));
+  nav.forEach(a => a.classList.toggle('active', a.dataset.nav === key));
+}
+nav.forEach(a => a.addEventListener('click', (e) => { e.preventDefault(); show(a.dataset.nav); history.replaceState(null,'','#'+a.dataset.nav); }));
+if (location.hash) show(location.hash.slice(1));
+
+function fillSelect(sel, values){
+  const cur = sel.value;
+  for (const v of [...values].sort()) {
+    const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o);
+  }
+  sel.value = cur;
+}
+const cards = [...document.querySelectorAll('#creative-grid .card')];
+fillSelect($('f-style'), new Set(cards.map(c => c.dataset.style).filter(Boolean)));
+fillSelect($('f-medium'), new Set(cards.map(c => c.dataset.medium).filter(Boolean)));
+fillSelect($('f-cat'), new Set(cards.flatMap(c => (c.dataset.categories||'').split(/\s+/)).filter(Boolean)));
+function applyCreativeFilters(){
+  const q = ($('q').value || '').trim().toLowerCase();
+  const st = $('f-style').value, md = $('f-medium').value, cat = $('f-cat').value;
+  let shown = 0;
+  for (const c of cards) {
+    const ok = (!q || (c.dataset.text||'').includes(q))
+      && (!st || c.dataset.style === st)
+      && (!md || c.dataset.medium === md)
+      && (!cat || (c.dataset.categories||'').split(/\s+/).includes(cat));
+    c.style.display = ok ? '' : 'none';
+    if (ok) shown += 1;
+  }
+  const empty = $('creative-empty'); if (empty) empty.hidden = shown !== 0 || cards.length === 0;
+}
+['q','f-style','f-medium','f-cat'].forEach(id => $(id).addEventListener('input', applyCreativeFilters));
+$('reset-filters').addEventListener('click', () => { $('q').value=''; $('f-style').value=''; $('f-medium').value=''; $('f-cat').value=''; applyCreativeFilters(); });
+
+// Prompt library derived from creative cards
+const plist = $('prompt-list');
+for (const c of cards) {
+  const title = c.querySelector('h2')?.textContent || c.dataset.cardId;
+  const pre = c.querySelector('details pre');
+  const prompt = pre ? pre.textContent : '';
+  const art = document.createElement('article');
+  art.innerHTML = `<h3>${title}</h3><div class="meta">Card <code>${c.dataset.cardId}</code></div><div class="copyrow"><button type="button" data-copy="">Copy prompt</button><a href="#creative">View artwork</a></div><pre></pre>`;
+  art.querySelector('pre').textContent = prompt;
+  art.querySelector('button').dataset.copy = prompt;
+  plist.appendChild(art);
+}
+
+document.body.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-copy]');
+  if (!btn) return;
+  const text = btn.getAttribute('data-copy') || '';
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy prompt', 1200); }
+  catch { btn.textContent = 'Copy failed'; }
+});
+
+for (const id of ['r-group','r-era','r-method']) {
+  $(id).addEventListener('change', () => {
+    const g=$('r-group').value, e=$('r-era').value, m=$('r-method').value;
+    for (const c of document.querySelectorAll('#research .case')) {
+      c.style.display = (!g||c.dataset.group===g)&&(!e||c.dataset.era.split(' ').includes(e))&&(!m||c.dataset.method===m) ? '' : 'none';
+    }
+  });
+}
+</script>
+</body></html>

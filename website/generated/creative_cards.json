@@ -1,0 +1,60 @@
+[
+  {
+    "id": "pub-demo-ink-threshold-01",
+    "title": "Threshold Study (Public-safe Demo)",
+    "short_description": "Synthetic fixture demonstrating Creative Gallery + Prompt Library wiring. Not an accepted CR artwork.",
+    "image": {
+      "path": "website/assets/public-demo-card.svg",
+      "alt": "Synthetic gradient demo card labeled Public-safe demo"
+    },
+    "categories": [
+      "demo",
+      "landscape-adjacent"
+    ],
+    "artistic_style": "abstract atmospheric study",
+    "medium_or_method": "synthetic vector placeholder",
+    "subject": "threshold / passage motif (demo)",
+    "historical_context": null,
+    "composition": "centered emblem with lower horizon curve",
+    "lighting": "gradient field",
+    "approved_prompt": {
+      "identity": "ADAPTED_PROMPT_CANDIDATE",
+      "text": "Create a quiet atmospheric threshold study: a soft passage between cool dusk blue-grey and warm stone ochre, centered contemplative emblem, minimal landscape suggestion, no logos, no readable text, museum-calm mood."
+    },
+    "recipe_reference": null,
+    "historical_compiler_identity": null,
+    "historically_selected_capabilities": [],
+    "output_classification": "SYNTHETIC_PUBLIC_FIXTURE",
+    "prompt_image_correspondence": "OWNER_ATTESTED_CORRESPONDENCE",
+    "provider_submission_verification_status": "NOT_APPLICABLE_SYNTHETIC",
+    "modern_related_capabilities": [
+      {
+        "family": "EraPack",
+        "id": "song",
+        "role": "modern_related_only"
+      },
+      {
+        "family": "ArtMethod",
+        "id": "chinese_ink_painting",
+        "role": "modern_related_only"
+      }
+    ],
+    "related_skills": [
+      {
+        "id": "ai-image-prompt-factory",
+        "role": "product_entry"
+      },
+      {
+        "id": "aipf-fairytale-noir",
+        "version": "0.1.2",
+        "role": "portable_skill_example"
+      }
+    ],
+    "rights_and_reuse": "PUBLIC_FIXTURE_AIPF_OWNED",
+    "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+    "known_limitations": [
+      "Synthetic demo only; not a private CR admission.",
+      "Modern related capabilities are discovery aids, not historical production claims."
+    ]
+  }
+]
