@@ -106,6 +106,46 @@
       "distribution": "source_and_skill_mirrors; see also skills/aipf-fairytale-noir/references/positive-constraints-and-lighting.md"
     },
     {
+      "id": "selective-visual-hierarchy",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Selective visual hierarchy and layered focus",
+      "path": "references/authoring/selective_visual_hierarchy.md",
+      "index_path": "references/authoring/selective_visual_hierarchy.md",
+      "version": "0.1.0-candidate",
+      "runtime_loader": false,
+      "selection": "Load when the brief needs a controlled primary/secondary visual hierarchy, layered focus, or medium-appropriate recession (optical defocus, motion, tone, painterly edges)—without forcing blur or monochrome",
+      "applicable_intentions": [
+        "selective visual attention and narrative emphasis",
+        "primary versus secondary focal subjects",
+        "optical depth of field distinct from motion blur",
+        "painterly hard/soft/lost-edge hierarchy",
+        "relational or dual-presence portraits and scenes"
+      ],
+      "exclusions": [
+        "new StylePack or lighting pack",
+        "mandatory black-and-white or mandatory blur",
+        "automatic compiler emission",
+        "forcing layered-focus grammar onto every brief"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements positive-constraints-and-lighting; does not replace lighting topology",
+        "Compatible with Fairytale Noir selective revelation when FN is requested; not FN-exclusive",
+        "Authoring-layer only; not a claim of provider optical enforcement"
+      ],
+      "documentation": [
+        "references/authoring/selective_visual_hierarchy.md",
+        "references/authoring/positive_constraints_and_lighting.md",
+        "SKILL.md"
+      ],
+      "evidence_maturity": "candidate_shared_authoring_guidance; awaiting owner visual evaluation",
+      "distribution": "source_checkout_authoring; not wheel-knowledge packaged as a separate inventory row in this candidate"
+    },
+    {
       "id": "aipf-fairytale-noir-skill",
       "classification": "PORTABLE_CREATIVE_SKILL",
       "title": "Fairytale Noir portable creative skill",

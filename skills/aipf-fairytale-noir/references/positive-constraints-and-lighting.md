@@ -2,6 +2,8 @@
 
 Authoring-layer guidance for AIPF Creative Constraint Intelligence (CCI). Applies to general AIPF authoring and creative skills. Not a StylePack, not a compiler change, not a claim of physical light-transport accuracy.
 
+For selective subject priority, optical vs painterly recession, and layered-focus hierarchy (without forcing blur or monochrome), see also `references/authoring/selective_visual_hierarchy.md`.
+
 Use when the user states **mandatory visual requirements**—especially singular emitters, exclusivity, or required dark/uncertain regions. Do **not** force cardinality analysis onto flexible aesthetic briefs.
 
 ## Positive constraints vs other instruction classes
