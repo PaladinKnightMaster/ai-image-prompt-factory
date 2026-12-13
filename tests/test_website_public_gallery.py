@@ -72,7 +72,7 @@ def test_pg04_creative_index_launch_census(tmp_path: Path):
     assert len(cases) == 29
     caps = json.loads((out / "capabilities.json").read_text(encoding="utf-8"))
     assert caps["counts"]["native_runtime"] == 31
-    assert caps["counts"]["discovery_entries"] == 35
+    assert caps["counts"]["discovery_entries"] == 36
     assert len(caps["skills"]) == 2
 
 
@@ -85,7 +85,7 @@ def test_pg05_capability_linkage(tmp_path: Path):
     assert caps["counts"]["ArtMethod"] == 12
     assert caps["counts"]["TransformationPack"] == 4
     assert caps["counts"]["native_runtime"] == 31
-    assert caps["counts"]["discovery_entries"] == 35
+    assert caps["counts"]["discovery_entries"] == 36
     assert {s["id"] for s in caps["skills"]} >= {"ai-image-prompt-factory", "aipf-fairytale-noir"}
 
 

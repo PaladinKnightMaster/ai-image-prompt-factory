@@ -26,10 +26,10 @@ Incomplete scientific validation does **not** invalidate the independently verif
 | Package / `__version__` | `3.4.0` |
 | Default creative compiler path | `COMPILER_VERSION` **3.2.0** |
 | StylePack-selected compiler | **3.7.0** when a StylePack is selected |
-| Fairytale Noir skill | Pilot **0.1.2** |
+| Fairytale Noir skill | Pilot **0.1.3** (current source). Published `v3.4.0` assets shipped **0.1.2**. |
 | Native Heian EraPack document | **1.0.0** |
 | Transformation path | Implemented (historical V3.4 four-family MVP); empirical validation still pending |
-| Discoverable inventory (summary) | Native packs 31 (EraPack 14 · StylePack 1 · ArtMethod 12 · TransformationPack 4); discovery entries 35 (+2 manual refs · +1 shared guidance · +1 portable skill); inventoried knowledge resources 110; installable skill packages 2 |
+| Discoverable inventory (summary) | Native packs 31 (EraPack 14 · StylePack 1 · ArtMethod 12 · TransformationPack 4); discovery entries 36 (+2 manual refs · +2 shared guidance · +1 portable skill); inventoried knowledge resources 112; installable skill packages 2 |
 
 Do not conflate native capability families, discovery entries, knowledge-resource inventory counts, and distributable skills. Re-verify with `aipf capabilities --summary` and `aipf_packaging/resource_inventory.json` before release claims.
 ---
@@ -71,11 +71,11 @@ Do not conflate native capability families, discovery entries, knowledge-resourc
 
 ### F. Specialist authoring references
 
-**Implemented:** Manual authoring index (discovery); Heian garment authoring reference (native Heian `1.0.0`); positive-constraint / lighting guidance under `references/authoring/`.  
+**Implemented:** Manual authoring index (discovery); Heian garment authoring reference (native Heian `1.0.0`); positive-constraint / lighting guidance and Selective Visual Hierarchy under `references/authoring/` (wheel-inventoried).  
 **Proposed:** Broader specialist libraries (fashion construction, textile relationships) without indiscriminate new pack creation.
 ### G. Creative Agent Skills
 
-**Implemented:** Root `SKILL.md` / general installable skill `skills/ai-image-prompt-factory/`; portable Fairytale Noir skill `skills/aipf-fairytale-noir/` (pilot `0.1.2`); `aipf skills` list/status/install/uninstall for project-local `.agents/skills/`; wheel-packaged skill sources under `aipf/_skills` for installer use; independent explicit-entry agent workflow evidence (installation verified).  
+**Implemented:** Root `SKILL.md` / general installable skill `skills/ai-image-prompt-factory/`; portable Fairytale Noir skill `skills/aipf-fairytale-noir/` (pilot `0.1.3`); `aipf skills` list/status/install/uninstall for project-local `.agents/skills/`; wheel-packaged skill sources under `aipf/_skills` for installer use; independent explicit-entry agent workflow evidence (installation verified).  
 **Proposed:** Multi-skill expansion; richer gallery-to-skill discovery.  
 **Not implemented / not verified:** Automatic host skill discovery; universal artistic effectiveness; `pip install` auto-registering Cursor skills.
 ### H. Capability discovery

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 110,
-  "total_bytes": 482901,
+  "file_count": 112,
+  "total_bytes": 500094,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -375,6 +375,16 @@
       "size": 1472
     },
     {
+      "path": "references/authoring/positive_constraints_and_lighting.md",
+      "sha256": "4f48df885911f7810a726172afb8967eb78252b903683e8ae67f3ed0007c4e2b",
+      "size": 5443
+    },
+    {
+      "path": "references/authoring/selective_visual_hierarchy.md",
+      "sha256": "815cd9cd312279c99644f9ed55f15a2801db6199f3cbcac3248a5868cdc70cb9",
+      "size": 9805
+    },
+    {
       "path": "references/core/body_modes.json",
       "sha256": "329f1453192eab01bbebcdb77e0bcb6f059eba501b9dfae589c079c753012f43",
       "size": 891
@@ -426,8 +436,8 @@
     },
     {
       "path": "references/discovery/manual_authoring_index.json",
-      "sha256": "c14f0e21fb21bc4b5fb3248c85f208a39a1e7bf56a58d7b66045b418fc5c81de",
-      "size": 6554
+      "sha256": "882176b27f0b16fe2db07cc4b01a11b6bc0ff15a54888ee9aea0b90fbcad3d1d",
+      "size": 8499
     },
     {
       "path": "references/eras/classical_greek.json",

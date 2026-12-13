@@ -103,7 +103,7 @@
         "SKILL.md"
       ],
       "evidence_maturity": "shared_authoring_convention",
-      "distribution": "source_and_skill_mirrors; see also skills/aipf-fairytale-noir/references/positive-constraints-and-lighting.md"
+      "distribution": "packaged_in_resource_inventory; portable FN skill mirrors the same file"
     },
     {
       "id": "selective-visual-hierarchy",
@@ -111,7 +111,7 @@
       "title": "Selective visual hierarchy and layered focus",
       "path": "references/authoring/selective_visual_hierarchy.md",
       "index_path": "references/authoring/selective_visual_hierarchy.md",
-      "version": "0.1.0-candidate",
+      "version": "1.0.0",
       "runtime_loader": false,
       "selection": "Load when the brief needs a controlled primary/secondary visual hierarchy, layered focus, or medium-appropriate recession (optical defocus, motion, tone, painterly edges)—without forcing blur or monochrome",
       "applicable_intentions": [
@@ -142,8 +142,8 @@
         "references/authoring/positive_constraints_and_lighting.md",
         "SKILL.md"
       ],
-      "evidence_maturity": "candidate_shared_authoring_guidance; awaiting owner visual evaluation",
-      "distribution": "source_checkout_authoring; not wheel-knowledge packaged as a separate inventory row in this candidate"
+      "evidence_maturity": "shared_authoring_guidance; exploratory six-image evaluation supported integration, not causal visual proof",
+      "distribution": "packaged_in_resource_inventory; portable FN skill mirrors the same file"
     },
     {
       "id": "aipf-fairytale-noir-skill",
@@ -151,7 +151,7 @@
       "title": "Fairytale Noir portable creative skill",
       "path": "skills/aipf-fairytale-noir/SKILL.md",
       "index_path": "skills/aipf-fairytale-noir/README.md",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "runtime_loader": false,
       "selection": "Activate only when the user wants Fairytale Noir / enchanted-noir atmosphere; do not force onto unrelated modern-only or non-FN briefs",
       "applicable_intentions": [
@@ -179,7 +179,7 @@
         "skills/aipf-fairytale-noir/references/intent-to-capability.md",
         "docs/STYLEPACKS.md"
       ],
-      "evidence_maturity": "pilot_skill_0.1.2; prompt clarity is not proven provider visual adherence",
+      "evidence_maturity": "pilot_skill_0.1.3; prompt clarity is not proven provider visual adherence",
       "distribution": "repository_skill_package; not in aipf wheel knowledge inventory"
     }
   ]

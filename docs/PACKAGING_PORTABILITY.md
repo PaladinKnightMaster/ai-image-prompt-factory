@@ -3,8 +3,12 @@
 PR2–PR4 make the V3.4 prompt-authoring core installable as a self-contained
 Python wheel, including PromptRecipe v1.0/v1.1 schemas and the `aipf recipe`
 CLI. Canonical knowledge remains the repository trees. Installed wheels receive
-a derived, read-only copy of an allowlisted public subset (currently **110**
-inventory resources). Versioned recipe and bindings contracts are documented in
+a derived, read-only copy of an allowlisted public subset (count in
+`aipf_packaging/resource_inventory.json`; currently **112** resources including
+two shared authoring Markdown files). Published `v3.4.0` wheels used **110**
+JSON resources and did not include Selective Visual Hierarchy. `MANIFEST.in`
+lists `references/authoring/*.md` as sdist candidates; the inventory still
+filters what ships. Versioned recipe and bindings contracts are documented in
 [PROMPT_RECIPE.md](PROMPT_RECIPE.md). See also
 [CREATIVE_CAPABILITY_DISCOVERY.md](CREATIVE_CAPABILITY_DISCOVERY.md).
 

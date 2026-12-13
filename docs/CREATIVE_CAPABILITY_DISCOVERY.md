@@ -41,7 +41,7 @@ then verify named `/` invocation and (separately) contextual automatic invocatio
 | Classification | Meaning | Selection |
 |---|---|---|
 | `NATIVE_RUNTIME_CAPABILITY` | EraPack / StylePack / ArtMethod / TransformationPack loaded by the compiler when selected | Spec fields (`historical.packs`, `style.packs`, `art.method`, `transformation`) |
-| `PORTABLE_CREATIVE_SKILL` | Distributable skill package (Fairytale Noir `0.1.2`) | Client skill install / Path A or B workflow |
+| `PORTABLE_CREATIVE_SKILL` | Distributable skill package (Fairytale Noir `0.1.3`) | Client skill install / Path A or B workflow |
 | `MANUAL_AUTHORING_REFERENCE` | Authoring JSON/MD that is **not** auto-loaded | Open file; translate into request/director |
 | `SHARED_AUTHORING_GUIDANCE` | CCI / CQA conventions | Load when mandatories/prohibitions require it |
 | `ILLUSTRATIVE_EXAMPLE` | Examples/recipes for learning | Do not copy private gallery assets |
@@ -156,7 +156,10 @@ same packaged path.
 - Do not duplicate full pack knowledge into the catalog.
 - Prefer deriving native summaries from registries; update the manual index only
   for non-registry resources.
-- Packaging: if a discoverable packaged JSON is added under allowlisted trees,
+- Packaging: if a discoverable packaged resource is added under allowlisted trees,
   update `aipf_packaging/resource_inventory.json` with canonical LF SHA-256.
+  Discovery entries must not advertise paths missing from the corresponding
+  installed inventory. Shared authoring Markdown for lighting and Selective
+  Visual Hierarchy is inventoried for wheel resolution.
 
 Focused tests: `tests/test_creative_capability_discovery.py`.

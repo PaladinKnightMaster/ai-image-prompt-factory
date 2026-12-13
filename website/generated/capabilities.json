@@ -8,9 +8,9 @@
     "ArtMethod": 12,
     "TransformationPack": 4,
     "native_runtime": 31,
-    "manual_index": 4,
+    "manual_index": 5,
     "skills": 2,
-    "discovery_entries": 35
+    "discovery_entries": 36
   },
   "native": [
     {
@@ -220,6 +220,12 @@
       "path": "references/authoring/positive_constraints_and_lighting.md"
     },
     {
+      "id": "selective-visual-hierarchy",
+      "title": "Selective visual hierarchy and layered focus",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "path": "references/authoring/selective_visual_hierarchy.md"
+    },
+    {
       "id": "aipf-fairytale-noir-skill",
       "title": "Fairytale Noir portable creative skill",
       "classification": "PORTABLE_CREATIVE_SKILL",
@@ -237,7 +243,7 @@
       "id": "aipf-fairytale-noir",
       "title": "Fairytale Noir",
       "kind": "portable_skill",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "path": "skills/aipf-fairytale-noir/SKILL.md"
     }
   ],

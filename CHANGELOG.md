@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased (product version remains 3.4.0)
+
+- Integrate Selective Visual Hierarchy as shared manual-authoring guidance, package it in the knowledge inventory with lighting topology, and bump the portable Fairytale Noir skill to `0.1.3`. Published `v3.4.0` wheel assets are unchanged.
+
 ## 3.4.0 — 2026-12-10
 
 - Product consolidation release: creative capability discovery, native StylePack

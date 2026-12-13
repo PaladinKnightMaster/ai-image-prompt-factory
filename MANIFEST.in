@@ -19,6 +19,8 @@ recursive-include references/styles *.json
 recursive-include references/lexicon *.json
 recursive-include references/wardrobe *.json
 recursive-include references/discovery *.json
+# Shared CCI authoring Markdown (inventory-filtered; do not graft all repo Markdown).
+recursive-include references/authoring *.md
 include evidence/registry.json
 include evidence/conflicts/registry.json
 include evidence/sources/registry.json
