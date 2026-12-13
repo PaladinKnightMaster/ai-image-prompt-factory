@@ -20,7 +20,7 @@ Python `pip install` does **not** register Agent Skills with Cursor.
 | Skill | Canonical path | Role |
 | --- | --- | --- |
 | `ai-image-prompt-factory` | `skills/ai-image-prompt-factory/` | Host-installable general entry point |
-| `aipf-fairytale-noir` | `skills/aipf-fairytale-noir/` | Portable FN pilot 0.1.2 |
+| `aipf-fairytale-noir` | `skills/aipf-fairytale-noir/` | Portable FN pilot 0.1.3 |
 | Root runtime contract | `SKILL.md` (repository root) | In-checkout full compiler contract |
 
 Do not edit installed copies under `.agents/skills/` as authoritative sources. Change canonical trees, then reinstall.

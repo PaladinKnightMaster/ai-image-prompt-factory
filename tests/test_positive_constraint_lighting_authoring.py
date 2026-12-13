@@ -23,6 +23,8 @@ def test_shared_and_skill_guidance_present_and_aligned():
         "Multiple deliberate actives",
         "Unlit fixture",
         "Reflected / bounce",
+        "Environmental illumination",
+        "Artificial active emitter",
         "Secondary ambient",
         "Do **not** invent a single-source lock",
         "Visual-effectiveness caveat",

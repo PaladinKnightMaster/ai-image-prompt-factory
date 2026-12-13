@@ -1,4 +1,4 @@
-"""Offline tests for skills/aipf-fairytale-noir pilot 0.1.2."""
+"""Offline tests for skills/aipf-fairytale-noir pilot 0.1.3."""
 
 from __future__ import annotations
 
@@ -55,6 +55,7 @@ def test_skill_package_structure_and_metadata():
         "authoring-and-cqa.md",
         "examples-index.md",
         "positive-constraints-and-lighting.md",
+        "selective_visual_hierarchy.md",
     ]
     for name in refs:
         assert (SKILL_DIR / "references" / name).is_file(), name
@@ -63,8 +64,9 @@ def test_skill_package_structure_and_metadata():
     assert "Path A" in readme and "Path B" in readme
     assert "SKILL_AUTHORED_PROMPT" in skill_text
     assert "AIPF_COMPILED_PROMPT" in skill_text
-    assert 'pilot_version: "0.1.2"' in skill_text
+    assert 'pilot_version: "0.1.3"' in skill_text
     assert "positive-constraints-and-lighting.md" in skill_text
+    assert "selective_visual_hierarchy.md" in skill_text
     assert "fairytale_noir_foundation" in skill_text
 
 

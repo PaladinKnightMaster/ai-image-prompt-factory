@@ -36,7 +36,7 @@ def _normalize_repo_path(path: str) -> str:
 
 
 def filter_sdist_knowledge_files(files: list[str], inventory: dict | None = None) -> list[str]:
-    """Keep non-knowledge files plus only inventory-authorized knowledge JSON."""
+    """Keep non-knowledge files plus only inventory-authorized knowledge paths."""
     inventory = inventory or load_inventory()
     allowed = {_normalize_repo_path(row["path"]) for row in inventory["files"]}
     kept: list[str] = []

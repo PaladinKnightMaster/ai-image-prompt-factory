@@ -79,7 +79,7 @@ Do **not** treat operational decisions that retained CQA Option A and compiler 3
 
 Continue developing natural-language creative skills that make advanced artistic workflows accessible without requiring users to author every internal AIPF field.
 
-**Integrated today (product `3.4.0`):** general AIPF skill; portable Fairytale Noir skill `0.1.2`; `aipf skills` installation tooling; wheel-packaged skill sources; independent explicit-entry agent workflow evidence. Skill installation is verified; **automatic host discovery is not verified**. Do not claim universal artistic effectiveness.
+**Integrated today (product `3.4.0` plus later source increments):** general AIPF skill; portable Fairytale Noir skill `0.1.3`; shared Selective Visual Hierarchy authoring guidance; `aipf skills` installation tooling; wheel-packaged skill sources; independent explicit-entry agent workflow evidence. Skill installation is verified; **automatic host discovery is not verified**. Do not claim universal artistic effectiveness. Published `v3.4.0` wheels remain the frozen product snapshot (`0.1.2`).
 
 External open Agent Skills ecosystems (`SKILL.md` packages, prompt libraries, image-generation wrappers) inform distribution and UX patterns. AIPF should not silently depend on developer-only tools that ordinary users cannot access.
 ---
@@ -104,7 +104,7 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 
 | Category | Meaning | Examples |
 |---|---|---|
-| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 default path; StylePack opt-in compiler 3.7.0; EraPacks (including Gothic); ArtMethods; TransformationPacks; native StylePack architecture + `fairytale_noir_foundation@1.0.0`; Heian garment authoring reference (`1.0.0`); unified capability discovery; PromptRecipe; CLI; provenance tooling; general AIPF skill; Fairytale Noir skill `0.1.2`; skill installation tooling; wheel-packaged skills; explicit-entry agent workflow evidence |
+| **Implemented capabilities** | Present in committed code/registries and usable today | Compiler 3.2.0 default path; StylePack opt-in compiler 3.7.0; EraPacks (including Gothic); ArtMethods; TransformationPacks; native StylePack architecture + `fairytale_noir_foundation@1.0.0`; Heian garment authoring reference (`1.0.0`); unified capability discovery; PromptRecipe; CLI; provenance tooling; general AIPF skill; Fairytale Noir skill `0.1.3`; Selective Visual Hierarchy shared authoring; skill installation tooling; wheel-packaged skills; explicit-entry agent workflow evidence |
 | **Owner-approved strategic objectives** | Direction accepted; broader work not yet complete | Reusable creative intelligence; accessible skills; evidence-driven enhancement; capability-oriented gallery |
 | **Proposed architecture** | Research recommendation partially instantiated | Broader multi-skill ecosystem; gallery-to-skill discovery; deeper specialist libraries |
 | **Research hypotheses** | Testable claims needing evidence | StylePack vs skill-orchestrated knowledge; comparative advantage vs direct prompting; provider visual adherence; automatic host discovery |
@@ -134,7 +134,8 @@ The gallery should increasingly demonstrate discoverable and transferable capabi
 - [Creative recipe library](CREATIVE_RECIPE_LIBRARY.md) — recipe engineering docs (not strategic direction).
 - [Agent operating contract](../AGENTS.md) — agent entry point; references this strategy as active development priority.
 - [Runtime skill contract](../SKILL.md) — general AIPF compiler orchestration skill.
-- [Fairytale Noir creative skill](../skills/aipf-fairytale-noir/README.md) — first CCSE hybrid creative-skill pilot (`0.1.2`).
+- [Fairytale Noir creative skill](../skills/aipf-fairytale-noir/README.md) — first CCSE hybrid creative-skill pilot (`0.1.3`).
+- [Selective Visual Hierarchy](../references/authoring/selective_visual_hierarchy.md) — shared manual-authoring guidance (not a native pack).
 - [Native StylePacks](STYLEPACKS.md) — selection, versioning, and foundation pack contract.
 - [Positive constraints and lighting topology](../references/authoring/positive_constraints_and_lighting.md) — authoring-layer CCI guidance (not a new engine subsystem).
 

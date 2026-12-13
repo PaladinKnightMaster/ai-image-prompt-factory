@@ -36,7 +36,7 @@ Re-verify before treating as current release claims:
 - V3.3 Empirical Lab remains a closed scientific release (`v3.3.0`) with its own evidence boundary.
 - PromptRecipe v1.0/v1.1 and packaging portability on `main`.
 - Creative recipe library CR-001–CR-025 (CR-008 research-only / not recipe-admitted by design).
-- Native StylePack architecture; Fairytale Noir foundation `fairytale_noir_foundation@1.0.0`; FN skill pilot `0.1.2`.
+- Native StylePack architecture; Fairytale Noir foundation `fairytale_noir_foundation@1.0.0`; FN skill pilot `0.1.3`; Selective Visual Hierarchy shared authoring.
 - Gothic EraPack and Heian garment authoring reference (Heian `1.0.0`) integrated.
 - Unified capability discovery; general AIPF skill; portable FN skill; skill installation tooling; wheel-packaged skills; independent explicit-entry agent workflow evidence.
 - Private creative gallery: 23 accepted cards / 22 rollback epochs (offline; re-verify before cleanup claims).

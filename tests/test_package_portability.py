@@ -243,8 +243,16 @@ def test_inventory_matches_canonical_bytes():
     errors = verify_canonical()
     assert errors == []
     inv = load_inventory()
-    assert inv["file_count"] == len(inv["files"]) == 110
-    assert inv["total_bytes"] == 482901
+    assert inv["file_count"] == len(inv["files"]) == 112
+    assert inv["total_bytes"] == 500094
+    assert any(
+        row["path"] == "references/authoring/selective_visual_hierarchy.md"
+        for row in inv["files"]
+    )
+    assert any(
+        row["path"] == "references/authoring/positive_constraints_and_lighting.md"
+        for row in inv["files"]
+    )
     assert any(row["path"] == "data/schemas/style_pack.schema.json" for row in inv["files"])
     assert any(row["path"] == "references/styles/registry.json" for row in inv["files"])
     assert any(
@@ -441,7 +449,9 @@ def _knowledge_json_members(archive_names: list[str], *, strip_prefix: str | Non
         if strip_prefix and rel.startswith(strip_prefix):
             rel = rel[len(strip_prefix) :]
         rel = rel.replace("\\", "/")
-        if any(rel == p.rstrip("/") or rel.startswith(p) for p in knowledge_prefixes) and rel.endswith(".json"):
+        if any(rel == p.rstrip("/") or rel.startswith(p) for p in knowledge_prefixes) and (
+            rel.endswith(".json") or rel.endswith(".md")
+        ):
             out.add(rel)
     return out
 

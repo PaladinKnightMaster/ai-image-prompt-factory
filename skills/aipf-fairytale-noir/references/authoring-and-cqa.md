@@ -1,6 +1,6 @@
 # Authoring and CQA (provider-facing)
 
-Also apply [positive-constraints-and-lighting.md](positive-constraints-and-lighting.md) when mandatories, exclusivity, or lighting cardinality apply.
+Also apply [positive-constraints-and-lighting.md](positive-constraints-and-lighting.md) when mandatories, exclusivity, or lighting cardinality apply. Apply [selective_visual_hierarchy.md](selective_visual_hierarchy.md) when the brief needs a primary/secondary visual hierarchy; do not force blur, ghosting, or a universal light-count.
 
 ## Rules
 

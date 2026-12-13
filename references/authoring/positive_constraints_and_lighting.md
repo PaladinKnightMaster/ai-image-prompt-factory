@@ -2,6 +2,8 @@
 
 Authoring-layer guidance for AIPF Creative Constraint Intelligence (CCI). Applies to general AIPF authoring and creative skills. Not a StylePack, not a compiler change, not a claim of physical light-transport accuracy.
 
+For selective subject priority, optical vs painterly recession, and layered-focus hierarchy (without forcing blur or monochrome), see also `references/authoring/selective_visual_hierarchy.md`.
+
 Use when the user states **mandatory visual requirements**—especially singular emitters, exclusivity, or required dark/uncertain regions. Do **not** force cardinality analysis onto flexible aesthetic briefs.
 
 ## Positive constraints vs other instruction classes
@@ -43,12 +45,16 @@ Do **not** reinterpret every “key light” or “one soft light” as forbiddi
 
 ### Source role (do not equate terms)
 
-- **Direct emitter** — lamp, sconce, fire, practical that is on  
+- **Artificial active emitter** — a powered or burning practical that is on (lantern, lamp, fire, lit sconce)  
+- **Environmental illumination** — daylight, moonlight, sky glow, or weather light; **not automatically** a second artificial emitter  
 - **Unlit fixture** — visible hardware that must **not** emit  
 - **Reflected / bounce / ambient fill** — light from surfaces; **not automatically** a second independent emitter  
 - **Transmitted glow** — through glass/shade of the **same** active source  
 - **Specular highlight** — material response; **not** a separate source  
-- **Apparently luminous surface** — if it behaves as an emitter, count it  
+- **Non-emissive illuminated surface** — a wall, face, or object that is lit; **not** an emitter  
+- **Apparently luminous surface** — if it behaves as an independent powered emitter, count it  
+
+A visible luminous moon is **environmental illumination**, not by itself a violation of a single-artificial-practical arrangement. When that topology is intended, prefer an explicit requirement such as *one active artificial lantern; moonlight permitted as environmental illumination*. Do **not** treat that arrangement as a universal rule for Selective Visual Hierarchy or for every lighting brief.
 
 “Secondary ambient” is **ambiguous**. Prefer: *soft fill from walls/ceiling bounce of the single active source* when singularity is mandatory. Avoid wording that sounds like a second powered fixture unless the user allowed it.
 

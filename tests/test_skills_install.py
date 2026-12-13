@@ -146,6 +146,12 @@ def test_cli_install_into_foreign_project(tmp_path: Path):
     assert data["ok"] is True
     assert (project / ".agents" / "skills" / "ai-image-prompt-factory" / "SKILL.md").is_file()
     assert (project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "foundation.md").is_file()
+    assert (
+        project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "selective_visual_hierarchy.md"
+    ).is_file()
+    assert (
+        project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "positive-constraints-and-lighting.md"
+    ).is_file()
 
 
 def test_stage_and_packaged_skill_install(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
@@ -169,3 +175,6 @@ def test_stage_and_packaged_skill_install(tmp_path: Path, monkeypatch: pytest.Mo
     assert result["ok"] is True
     assert result["installed"][0]["source_origin"] == "packaged"
     assert (project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "foundation.md").is_file()
+    assert (
+        project / ".agents" / "skills" / "aipf-fairytale-noir" / "references" / "selective_visual_hierarchy.md"
+    ).is_file()

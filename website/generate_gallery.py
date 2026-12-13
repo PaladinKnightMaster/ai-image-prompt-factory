@@ -152,7 +152,7 @@ def capability_records() -> dict:
         )
     skills = [
         {"id": "ai-image-prompt-factory", "title": "AI Image Prompt Factory", "kind": "root_skill", "path": "skills/ai-image-prompt-factory/SKILL.md"},
-        {"id": "aipf-fairytale-noir", "title": "Fairytale Noir", "kind": "portable_skill", "version": "0.1.2", "path": "skills/aipf-fairytale-noir/SKILL.md"},
+        {"id": "aipf-fairytale-noir", "title": "Fairytale Noir", "kind": "portable_skill", "version": "0.1.3", "path": "skills/aipf-fairytale-noir/SKILL.md"},
     ]
     native = era_packs + style_packs + art_methods + transform_packs
     return {
@@ -461,7 +461,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
       <li><a href="cases.json">Research cases JSON</a></li>
       <li><a href="capabilities.json">Capabilities JSON</a></li>
     </ul>
-    <p class="meta">Host skill discovery is not claimed by this website. Installable skills: <code>ai-image-prompt-factory</code>, <code>aipf-fairytale-noir@0.1.2</code>.</p>
+    <p class="meta">Host skill discovery is not claimed by this website. Installable skills: <code>ai-image-prompt-factory</code>, <code>aipf-fairytale-noir@0.1.3</code>.</p>
   </div>
 </section>
 </main>

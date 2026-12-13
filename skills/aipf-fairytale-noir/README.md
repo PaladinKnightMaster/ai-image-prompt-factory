@@ -1,10 +1,10 @@
-# aipf-fairytale-noir (pilot 0.1.2)
+# aipf-fairytale-noir (pilot 0.1.3)
 
 Reusable Fairytale Noir creative skill for AI Image Prompt Factory (AIPF-CCSE).
 
 ## What it does
 
-Turns short natural-language creative intentions into coherent Fairytale Noir image prompts, with mode selection (FN-01..08 research labels), **positive-constraint / lighting-topology authoring**, optional AIPF recipe compile (**Path A**), optional native StylePack selection (`fairytale_noir_foundation@1.0.0`), and portable skill-authored prompts (**Path B**).
+Turns short natural-language creative intentions into coherent Fairytale Noir image prompts, with mode selection (FN-01..08 research labels), **positive-constraint / lighting-topology authoring**, **selective visual hierarchy** when the brief needs layered focus, optional AIPF recipe compile (**Path A**), optional native StylePack selection (`fairytale_noir_foundation@1.0.0`), and portable skill-authored prompts (**Path B**).
 
 Fairytale Noir remains an **exploratory aesthetic family**, not an authenticated historical art-movement claim. Path B prompts are **not** native StylePack receipts.
 
@@ -50,7 +50,7 @@ Fairytale Noir hotel corridor: exactly one soft active light mid-hall; wall scon
 
 ## Relationship to root AIPF skill
 
-Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contract and shares authoring guidance under `references/authoring/positive_constraints_and_lighting.md`. Native StylePack contract: [`docs/STYLEPACKS.md`](../../docs/STYLEPACKS.md). This skill adds Fairytale Noir creative intelligence and should cooperate with—not replace—the root skill.
+Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contract and shares authoring guidance under `references/authoring/positive_constraints_and_lighting.md` and `references/authoring/selective_visual_hierarchy.md`. This skill mirrors those files under `references/` for standalone use. Native StylePack contract: [`docs/STYLEPACKS.md`](../../docs/STYLEPACKS.md). This skill adds Fairytale Noir creative intelligence and should cooperate with—not replace—the root skill.
 
 ## Paths
 
@@ -59,4 +59,4 @@ Root `SKILL.md` (`ai-image-prompt-factory`) remains the general compiler contrac
 
 ## Version
 
-`0.1.2` pilot under AIPF-CCSE. See `docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md`.
+`0.1.3` pilot under AIPF-CCSE. See `docs/AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md`. Published product `3.4.0` wheels do not contain this skill increment.

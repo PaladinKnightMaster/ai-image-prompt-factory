@@ -121,7 +121,7 @@ def test_cli_capabilities_summary(capsys):
     finally:
         sys.argv = old
     payload = json.loads(capsys.readouterr().out)
-    assert payload["total"] >= 35
+    assert payload["total"] >= 36
     assert "stylepack_compatibility" in payload
 
 
@@ -146,6 +146,20 @@ def test_manual_index_packaged_when_allowlisted():
     paths = {row["path"] for row in inv["files"]}
     assert "references/discovery/manual_authoring_index.json" in paths
     assert "references/wardrobe/heian_court_garment_layering.json" in paths
+    assert "references/authoring/selective_visual_hierarchy.md" in paths
+    assert "references/authoring/positive_constraints_and_lighting.md" in paths
+
+
+def test_packaged_discovery_paths_are_inventoried():
+    from aipf_packaging.stage_knowledge import load_inventory
+    from aipf.discovery import list_creative_capabilities
+
+    inv_paths = {row["path"] for row in load_inventory()["files"]}
+    for row in list_creative_capabilities():
+        dist = str(row.get("distribution") or "")
+        path = row.get("path")
+        if path and "packaged_in_resource_inventory" in dist:
+            assert path in inv_paths, path
 
 
 def test_root_skill_and_discovery_doc_link_each_other():

@@ -1,6 +1,6 @@
 # Current Project State
 
-- Last updated: 2026-12-11 (master strategy documentation integration against published product `3.4.0`; re-verify live git before release claims)
+- Last updated: 2026-12-13 (Selective Visual Hierarchy shared-authoring integration on current source; published product remains `3.4.0`)
 - Canonical branch: `main`
 - Verified published product release commit: `c786152d9b001af2842edc3cf1cca6da60ef8101` (tag `v3.4.0`)
 - Package / `__version__`: `3.4.0`
@@ -13,7 +13,7 @@
 
 ## Current status
 
-**Product `3.4.0` / tag `v3.4.0`: PUBLISHED** as the consolidated software release (capability discovery, native StylePack foundation, Agent Skills installation including wheel-packaged sources, PromptRecipe workflows). Default creative compiler remains `3.2.0`; StylePack route uses `3.7.0`. Skill installation verified; host discovery not verified. See [RELEASE_NOTES_V3.4.md](RELEASE_NOTES_V3.4.md).
+**Product `3.4.0` / tag `v3.4.0`: PUBLISHED** as the consolidated software release (capability discovery, native StylePack foundation, Agent Skills installation including wheel-packaged sources, PromptRecipe workflows). Default creative compiler remains `3.2.0`; StylePack route uses `3.7.0`. Skill installation verified; host discovery not verified. See [RELEASE_NOTES_V3.4.md](RELEASE_NOTES_V3.4.md). Current source additionally integrates Selective Visual Hierarchy as shared authoring guidance and Fairytale Noir skill `0.1.3`; those increments are **not** in the frozen published `v3.4.0` wheel assets.
 
 **Release automation (historical + repair):** tag-triggered `release.yml` run [48783487601](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/runs/48783487601) failed on `test_sdist_excludes_uninventoried_canary` in a non-Git `git archive` extract (`git ls-files` fatal). Product `3.4.0` publication and published-artifact identities remain valid historical facts. Repair `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` makes packaging canary export listing work in non-Git archives without weakening exclusion contracts. **Live tag-triggered release workflow remains unverified** until the next authorized release execution (`NON_PUBLISHING_RELEASE_BUILD_VALIDATED` ≠ `LIVE_TAG_TRIGGERED_RELEASE_WORKFLOW_VERIFIED`).
 **V3.3 Empirical Lab: CLOSED scientific release** (`v3.3.0`). Product `3.4.0` does not rewrite V3.3 scientific evidence. See the [V3.3 release notes](RELEASE_NOTES_V3.3.md).

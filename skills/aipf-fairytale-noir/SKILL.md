@@ -1,7 +1,7 @@
 ---
 name: aipf-fairytale-noir
 description: >
-  Fairytale Noir creative skill for AIPF (pilot 0.1.2). Turns short natural-language
+  Fairytale Noir creative skill for AIPF (pilot 0.1.3). Turns short natural-language
   intentions into coherent Fairytale Noir image prompts with mode selection
   (FN-01..08 research labels), positive-constraint and lighting-topology authoring,
   capability mapping, optional AIPF recipe compile when the local aipf runtime is
@@ -12,12 +12,12 @@ description: >
 compatibility: Agent Skills clients; optional local aipf CLI (default compiler 3.2.0; StylePack route 3.7.0) for Path A
 metadata:
   aipf_program: AIPF-CCSE
-  pilot_version: "0.1.2"
+  pilot_version: "0.1.3"
   aipf_root_skill: ai-image-prompt-factory
   native_stylepack: fairytale_noir_foundation@1.0.0
 ---
 
-# Fairytale Noir (AIPF pilot 0.1.2)
+# Fairytale Noir (AIPF pilot 0.1.3)
 
 ## Mission
 
@@ -42,10 +42,11 @@ After activation:
 1. Always apply [references/foundation.md](references/foundation.md).
 2. Load [references/modes.md](references/modes.md) for mode selection/combination.
 3. Load [references/positive-constraints-and-lighting.md](references/positive-constraints-and-lighting.md) when the brief states mandatory requirements, exclusivity, singular emitters, fixture on/off state, or required dark/uncertain regions—**before** expanding atmospheric lighting.
-4. Load [references/domains.md](references/domains.md) only for relevant subject classes (fashion, botanical, architecture, still-life, illustration).
-5. Load [references/intent-to-capability.md](references/intent-to-capability.md) when mapping to AIPF fields or Path A recipes.
-6. Load [references/authoring-and-cqa.md](references/authoring-and-cqa.md) when drafting provider-facing text or recipes.
-7. Load [references/examples-index.md](references/examples-index.md) only when explaining precedents—never copy private paths or gallery assets.
+4. Load [references/selective_visual_hierarchy.md](references/selective_visual_hierarchy.md) when the brief needs a controlled primary/secondary visual hierarchy or layered focus; do not force blur, ghosting, or a universal light-count. This file is a portable copy of the canonical shared guidance.
+5. Load [references/domains.md](references/domains.md) only for relevant subject classes (fashion, botanical, architecture, still-life, illustration).
+6. Load [references/intent-to-capability.md](references/intent-to-capability.md) when mapping to AIPF fields or Path A recipes.
+7. Load [references/authoring-and-cqa.md](references/authoring-and-cqa.md) when drafting provider-facing text or recipes.
+8. Load [references/examples-index.md](references/examples-index.md) only when explaining precedents—never copy private paths or gallery assets.
 
 Do not bulk-load every reference for every request.
 
@@ -54,10 +55,11 @@ Do not bulk-load every reference for every request.
 1. Capture short intention (required). Optional: mode(s), medium, aspect, “more original,” refine-existing, recipe, rationale.
 2. Select primary mode; optional compatible secondary ([modes.md](references/modes.md)).
 3. Identify **mandatory positive constraints** (cardinality, exclusivity, inactive fixtures, required uncertainty) before decorative light expansion ([positive-constraints-and-lighting.md](references/positive-constraints-and-lighting.md)).
-4. State one **principal artistic mechanism** (one sentence) that preserves those mandatories.
-5. Choose Path A if `aipf` is available and user wants compile/recipe; otherwise Path B.
-6. Draft output; apply CQA ([authoring-and-cqa.md](references/authoring-and-cqa.md)).
-7. Ask clarifying questions **only** when a conflict materially changes the result (e.g. gore vs restrained unease; photoreal vs storybook; two fighting emotional primaries; singular emitter vs multi-source spectacle).
+4. If the brief needs selective visual hierarchy, apply [selective_visual_hierarchy.md](references/selective_visual_hierarchy.md) without overriding mandatories.
+5. State one **principal artistic mechanism** (one sentence) that preserves those mandatories.
+6. Choose Path A if `aipf` is available and user wants compile/recipe; otherwise Path B.
+7. Draft output; apply CQA ([authoring-and-cqa.md](references/authoring-and-cqa.md)).
+8. Ask clarifying questions **only** when a conflict materially changes the result (e.g. gore vs restrained unease; photoreal vs storybook; two fighting emotional primaries; singular emitter vs multi-source spectacle).
 
 ### Default output
 
@@ -111,10 +113,10 @@ Cooperate with root skill `ai-image-prompt-factory` for general compiler rules; 
 | `skills/aipf-fairytale-noir/` in this repository | Canonical **source** package |
 | Agent Skills client skill dir (copy/symlink) | **Runtime discovery** where the client supports Agent Skills |
 | Native StylePack `fairytale_noir_foundation@1.0.0` | Engine registry under `references/styles/` when installed `aipf` includes StylePack support |
-| Python wheel | Skill folder is **not** wheel-packaged in pilot 0.1.x; StylePack JSON ships with packaged knowledge when inventoried |
+| Python wheel | Skill sources may ship under `aipf/_skills` for `aipf skills install`; StylePack JSON and shared authoring markdown ship in packaged knowledge when inventoried |
 
 See [README.md](README.md).
 
 ## Version
 
-Pilot `0.1.2` (native StylePack Path A option + positive-constraint / lighting-topology authoring guidance). Evidence maturity still differs by mode (see modes.md)—do not claim equal visual validation for FN-01..08. Prompt-level clarity ≠ proven provider visual adherence.
+Pilot `0.1.3` (adds portable Selective Visual Hierarchy guidance alongside lighting topology). Evidence maturity still differs by mode (see modes.md)—do not claim equal visual validation for FN-01..08. Prompt-level clarity ≠ proven provider visual adherence.
