@@ -148,6 +148,8 @@ def test_manual_index_packaged_when_allowlisted():
     assert "references/wardrobe/heian_court_garment_layering.json" in paths
     assert "references/authoring/selective_visual_hierarchy.md" in paths
     assert "references/authoring/positive_constraints_and_lighting.md" in paths
+    assert "references/authoring/multistage_artifact_transform.md" in paths
+    assert "references/authoring/nephrite_carved_relief.md" in paths
 
 
 def test_packaged_discovery_paths_are_inventoried():

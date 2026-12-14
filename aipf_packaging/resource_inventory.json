@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 112,
-  "total_bytes": 500094,
+  "file_count": 119,
+  "total_bytes": 527588,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -375,6 +375,41 @@
       "size": 1472
     },
     {
+      "path": "references/authoring/examples/multistage/01_living_source_composition.md",
+      "sha256": "f8d46a9f2a45824abf73d03b44cfb0d688a64637008ff73639758ebf05d4a7a9",
+      "size": 1634
+    },
+    {
+      "path": "references/authoring/examples/multistage/02_material_transform_to_object.md",
+      "sha256": "ed3167d512bd7321b8be2d76efc330b6f733f7950418efb874c3189ecc93f5ea",
+      "size": 2050
+    },
+    {
+      "path": "references/authoring/examples/multistage/03_artifact_led_presentation.md",
+      "sha256": "111789a039079b710534c36f84b4fb0c5fccfc6fd8ec7a91412bce4469a8b3bb",
+      "size": 1549
+    },
+    {
+      "path": "references/authoring/examples/multistage/04_dual_representation_presentation.md",
+      "sha256": "304cd6ac769342255c2e2bfa37e3d7058f681d17210573805c2513616d9675e7",
+      "size": 2415
+    },
+    {
+      "path": "references/authoring/examples/multistage/README.md",
+      "sha256": "64596ed848872a78ecc5ff6928d664319f5f6a25223e19304cea67bffa0e2c80",
+      "size": 729
+    },
+    {
+      "path": "references/authoring/multistage_artifact_transform.md",
+      "sha256": "8fdf9b6496046bd521d36089ba7a85a1bb6ed207b7c008645891eac3d5891264",
+      "size": 9125
+    },
+    {
+      "path": "references/authoring/nephrite_carved_relief.md",
+      "sha256": "59f4e089a3ce9a6c7989cedac3612fc4ca0f82f1e02f93992b4144b6c76cbd06",
+      "size": 6249
+    },
+    {
       "path": "references/authoring/positive_constraints_and_lighting.md",
       "sha256": "4f48df885911f7810a726172afb8967eb78252b903683e8ae67f3ed0007c4e2b",
       "size": 5443
@@ -436,8 +471,8 @@
     },
     {
       "path": "references/discovery/manual_authoring_index.json",
-      "sha256": "882176b27f0b16fe2db07cc4b01a11b6bc0ff15a54888ee9aea0b90fbcad3d1d",
-      "size": 8499
+      "sha256": "37ebb46cb912fc0749bd316bf09ecaaf25407b7d9e6025c0c2d0e5378ed0ae52",
+      "size": 12242
     },
     {
       "path": "references/eras/classical_greek.json",
