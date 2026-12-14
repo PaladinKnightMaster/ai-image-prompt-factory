@@ -99,9 +99,9 @@ def test_capabilities_summary_counts_include_new_guidance():
 
     summary = discovery_summary()
     counts = summary["counts"]
-    assert counts["SHARED_AUTHORING_GUIDANCE"] == 3
-    assert counts["MANUAL_AUTHORING_REFERENCE"] == 3
-    assert summary["total"] == 38
+    assert counts["SHARED_AUTHORING_GUIDANCE"] == 4
+    assert counts["MANUAL_AUTHORING_REFERENCE"] == 4
+    assert summary["total"] == 40
     assert counts["EraPack"] == 14
     assert counts["ArtMethod"] == 12
     assert counts["TransformationPack"] == 4

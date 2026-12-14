@@ -8,9 +8,9 @@
     "ArtMethod": 12,
     "TransformationPack": 4,
     "native_runtime": 31,
-    "manual_index": 7,
+    "manual_index": 9,
     "skills": 2,
-    "discovery_entries": 38
+    "discovery_entries": 40
   },
   "native": [
     {
@@ -230,6 +230,18 @@
       "title": "Multistage artifact transform authoring",
       "classification": "SHARED_AUTHORING_GUIDANCE",
       "path": "references/authoring/multistage_artifact_transform.md"
+    },
+    {
+      "id": "selective-character-preservation",
+      "title": "Selective character preservation",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "path": "references/authoring/selective_character_preservation.md"
+    },
+    {
+      "id": "historical-creative-modes",
+      "title": "Historical creative modes (reconstruction vs cinematic vs editorial vs fine art)",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "path": "references/authoring/historical_creative_modes.md"
     },
     {
       "id": "nephrite-carved-relief",
