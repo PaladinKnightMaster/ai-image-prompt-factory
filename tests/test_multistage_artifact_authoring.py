@@ -25,7 +25,7 @@ def test_multistage_guidance_present():
             "template identity",
             "finalized submission-prompt identity",
             "input-binding",
-            "recognizable artifact continuity",
+            "Recognizable artifact continuity",
             "Do **not** force every transformation into a three-stage workflow",
             "Do **not** require multiple references when a single sufficient reference",
             "Visual-effectiveness caveat",
