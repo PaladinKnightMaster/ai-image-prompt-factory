@@ -159,7 +159,8 @@ same packaged path.
 - Packaging: if a discoverable packaged resource is added under allowlisted trees,
   update `aipf_packaging/resource_inventory.json` with canonical LF SHA-256.
   Discovery entries must not advertise paths missing from the corresponding
-  installed inventory. Shared authoring Markdown for lighting and Selective
-  Visual Hierarchy is inventoried for wheel resolution.
+  installed inventory. Shared authoring Markdown for lighting, Selective
+  Visual Hierarchy, and multistage artifact-transform guidance (plus nephrite
+  notes and multistage examples) is inventoried for wheel resolution.
 
 Focused tests: `tests/test_creative_capability_discovery.py`.

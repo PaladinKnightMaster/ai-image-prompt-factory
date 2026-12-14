@@ -19,7 +19,7 @@ Matching is casefold token/substring ranking, not semantic search. Prefer target
 - ArtMethod: when medium/objecthood is requested.
 - TransformationPack: when representation change is requested.
 - Manual authoring references (e.g. Heian garment layering) are not auto-loaded by the compiler—open and apply them in request/director language when relevant.
-- Shared CCI guidance: load `references/authoring/positive_constraints_and_lighting.md` when mandatory lighting/cardinality applies; load `references/authoring/selective_visual_hierarchy.md` when the brief needs layered visual priority. Resolve via checkout or installed `aipf` knowledge (`aipf.resources`), not a hidden extra repository. Do not force blur, monochrome, or a particular emitter count.
+- Shared CCI guidance: load `references/authoring/positive_constraints_and_lighting.md` when mandatory lighting/cardinality applies; load `references/authoring/selective_visual_hierarchy.md` when the brief needs layered visual priority; load `references/authoring/multistage_artifact_transform.md` when staged living→object→presentation continuity applies (optional stages; examples under `references/authoring/examples/multistage/`). Resolve via checkout or installed `aipf` knowledge (`aipf.resources`), not a hidden extra repository. Do not force blur, monochrome, a particular emitter count, or mandatory three-stage workflows.
 - Omit packs the brief does not need.
 
 ## Path A — native

@@ -146,6 +146,82 @@
       "distribution": "packaged_in_resource_inventory; portable FN skill mirrors the same file"
     },
     {
+      "id": "multistage-artifact-transform",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Multistage artifact transform authoring",
+      "path": "references/authoring/multistage_artifact_transform.md",
+      "index_path": "references/authoring/multistage_artifact_transform.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Load when the brief needs living-source → crafted-object conversion and/or artifact presentation continuity across separately authored prompts; do not force three stages onto every transform",
+      "applicable_intentions": [
+        "base to transform to final staged authoring",
+        "represented identity versus physical material identity",
+        "source-content versus artifact versus living-identity reference roles",
+        "explicit multi-reference conflict priority",
+        "object-boundary preservation in mixed scenes"
+      ],
+      "exclusions": [
+        "mandatory three-stage workflow for every brief",
+        "requiring multiple references when one suffices",
+        "new native material packs or compiler routes",
+        "exact identity-lock or fabrication-feasibility claims"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements selective-visual-hierarchy and positive-constraints-and-lighting",
+        "Example templates under references/authoring/examples/multistage/ are MANUAL_AUTHORING illustrations, not PromptRecipe registry entries",
+        "Authoring-layer only; exploratory Jade pilot supported readiness, not causal visual proof"
+      ],
+      "documentation": [
+        "references/authoring/multistage_artifact_transform.md",
+        "references/authoring/examples/multistage/README.md",
+        "references/authoring/nephrite_carved_relief.md",
+        "SKILL.md"
+      ],
+      "evidence_maturity": "shared_authoring_guidance; exploratory sequential Jade evaluation accepted with qualifications",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
+      "id": "nephrite-carved-relief",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "title": "Nephrite carved relief authoring notes",
+      "path": "references/authoring/nephrite_carved_relief.md",
+      "index_path": "references/authoring/nephrite_carved_relief.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Open when authoring nephrite/jade-stone carved relief language or anti-misreads versus celadon glaze, lacquer, or photographic skin filters",
+      "applicable_intentions": [
+        "nephrite or jade-stone carved relief optics and construction cues",
+        "distinguishing jade stone from celadon glaze",
+        "polish/matte and edge-limited translucency language"
+      ],
+      "exclusions": [
+        "native jade ArtMethod or TransformationPack",
+        "verified mineral assay or fabrication feasibility claims",
+        "universal rules from a single pilot trajectory"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": ["carved_stone_relief"]
+      },
+      "compatibility_notes": [
+        "May overlay request/director language when carved_stone_relief is used only as a geometry scaffold",
+        "Does not create or imply a jade-specific native pack"
+      ],
+      "documentation": [
+        "references/authoring/nephrite_carved_relief.md",
+        "references/authoring/multistage_artifact_transform.md"
+      ],
+      "evidence_maturity": "manual_authoring_reference; citations museum/scientific/craft; not provider enforcement",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
       "id": "aipf-fairytale-noir-skill",
       "classification": "PORTABLE_CREATIVE_SKILL",
       "title": "Fairytale Noir portable creative skill",

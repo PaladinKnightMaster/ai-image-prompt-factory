@@ -29,7 +29,7 @@ Incomplete scientific validation does **not** invalidate the independently verif
 | Fairytale Noir skill | Pilot **0.1.3** (current source). Published `v3.4.0` assets shipped **0.1.2**. |
 | Native Heian EraPack document | **1.0.0** |
 | Transformation path | Implemented (historical V3.4 four-family MVP); empirical validation still pending |
-| Discoverable inventory (summary) | Native packs 31 (EraPack 14 · StylePack 1 · ArtMethod 12 · TransformationPack 4); discovery entries 36 (+2 manual refs · +2 shared guidance · +1 portable skill); inventoried knowledge resources 112; installable skill packages 2 |
+| Discoverable inventory (summary) | Native packs 31 (EraPack 14 · StylePack 1 · ArtMethod 12 · TransformationPack 4); discovery entries 38 (+3 manual refs · +3 shared guidance · +1 portable skill); inventoried knowledge resources 119; installable skill packages 2 |
 
 Do not conflate native capability families, discovery entries, knowledge-resource inventory counts, and distributable skills. Re-verify with `aipf capabilities --summary` and `aipf_packaging/resource_inventory.json` before release claims.
 ---

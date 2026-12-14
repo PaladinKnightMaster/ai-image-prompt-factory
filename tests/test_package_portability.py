@@ -243,14 +243,22 @@ def test_inventory_matches_canonical_bytes():
     errors = verify_canonical()
     assert errors == []
     inv = load_inventory()
-    assert inv["file_count"] == len(inv["files"]) == 112
-    assert inv["total_bytes"] == 500094
+    assert inv["file_count"] == len(inv["files"]) == 119
+    assert inv["total_bytes"] == 522883
     assert any(
         row["path"] == "references/authoring/selective_visual_hierarchy.md"
         for row in inv["files"]
     )
     assert any(
         row["path"] == "references/authoring/positive_constraints_and_lighting.md"
+        for row in inv["files"]
+    )
+    assert any(
+        row["path"] == "references/authoring/multistage_artifact_transform.md"
+        for row in inv["files"]
+    )
+    assert any(
+        row["path"] == "references/authoring/nephrite_carved_relief.md"
         for row in inv["files"]
     )
     assert any(row["path"] == "data/schemas/style_pack.schema.json" for row in inv["files"])
