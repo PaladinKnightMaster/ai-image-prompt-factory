@@ -19,9 +19,9 @@
 
 ## Preservation
 
-- Recognizable living likeness (as assigned).
-- Artifact continuity (material + internal composition anchors).
-- Exact subject counts outside and inside the artwork.
+- **Requested** recognizable living likeness (as assigned) and artifact continuity (material + internal composition anchors).
+- Exact subject counts outside and inside the artwork when stated.
+- Distinguish **requested** exact preservation language from the provider’s **unverified** ability to achieve exact likeness or exact artifact reconstruction.
 
 ## Authorized changes
 
@@ -38,5 +38,5 @@ Environment: [DETAILS]. Object placement: fully visible and readable ([APPROX FR
 
 Wardrobe: current-era [NOTES]. Camera: [FRAMING/AR] wide enough for people and complete object.
 
-Preserve the specific accepted artifact: [LIST STABLE OBJECT ANCHORS]. Change only placement, viewpoint, and illumination as needed. Exactly [N] living adults outside the artwork and exactly [M] depicted principal figures inside it.
+Preserve recognizable continuity of the accepted artifact: [LIST STABLE OBJECT ANCHORS]. Change only placement, viewpoint, and illumination as needed. Exactly [N] living adults outside the artwork and exactly [M] depicted principal figures inside it. Requested preservation is author intent; exact provider reconstruction is not assumed.
 ```

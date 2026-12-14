@@ -7,4 +7,6 @@ Illustrative templates derived from the exploratory Jade Base→Transform→Fina
 
 Historical evaluated Jade prompts remain private evidence; these templates are generalized for reuse.
 
+Stages and references are optional: skip unused stages; do not attach extra references when one sufficient reference already carries the needed content.
+
 See `references/authoring/multistage_artifact_transform.md`.

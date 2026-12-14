@@ -244,7 +244,7 @@ def test_inventory_matches_canonical_bytes():
     assert errors == []
     inv = load_inventory()
     assert inv["file_count"] == len(inv["files"]) == 119
-    assert inv["total_bytes"] == 522883
+    assert inv["total_bytes"] == 527588
     assert any(
         row["path"] == "references/authoring/selective_visual_hierarchy.md"
         for row in inv["files"]

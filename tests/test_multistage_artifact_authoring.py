@@ -22,16 +22,19 @@ def test_multistage_guidance_present():
         "Physical material identity",
         "Explicit conflict priority",
         "Object-boundary preservation",
-        "template hash",
-        "finalized submission-prompt hash",
-        "Do **not** force every transformation into a three-stage workflow",
-        "Do **not** require multiple references when a single sufficient reference",
-        "Visual-effectiveness caveat",
-        "MANUAL_AUTHORING",
-    ]:
-        assert needle in text
+            "template identity",
+            "finalized submission-prompt identity",
+            "input-binding",
+            "recognizable artifact continuity",
+            "Do **not** force every transformation into a three-stage workflow",
+            "Do **not** require multiple references when a single sufficient reference",
+            "Visual-effectiveness caveat",
+            "MANUAL_AUTHORING",
+        ]:
+            assert needle in text
     assert "selective_visual_hierarchy.md" in text
     assert "nephrite_carved_relief.md" in text
+    assert "SHA-256 digests to appear inside the creative prompt" in text
 
 
 def test_nephrite_notes_and_examples_present():
@@ -39,6 +42,9 @@ def test_nephrite_notes_and_examples_present():
     assert "Nephrite vs jadeite" in neph
     assert "Jade stone vs celadon glaze" in neph
     assert "https://www.npm.edu.tw/exh99/chinese_jades/en6.html" in neph
+    assert "https://www.gia.edu/jade-description" in neph
+    assert "optional artistic rendering target" in neph.lower()
+    assert "Only the medium changes" not in (EXAMPLES / "02_material_transform_to_object.md").read_text(encoding="utf-8")
     assert (EXAMPLES / "README.md").is_file()
     for name in [
         "01_living_source_composition.md",
