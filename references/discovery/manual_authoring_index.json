@@ -25,7 +25,9 @@
         "compulsory blinds for every Heian scene"
       ],
       "affinity": {
-        "era_packs": ["heian"],
+        "era_packs": [
+          "heian"
+        ],
         "style_packs": [],
         "art_methods": []
       },
@@ -113,7 +115,7 @@
       "index_path": "references/authoring/selective_visual_hierarchy.md",
       "version": "1.0.0",
       "runtime_loader": false,
-      "selection": "Load when the brief needs a controlled primary/secondary visual hierarchy, layered focus, or medium-appropriate recession (optical defocus, motion, tone, painterly edges)—without forcing blur or monochrome",
+      "selection": "Load when the brief needs a controlled primary/secondary visual hierarchy, layered focus, or medium-appropriate recession (optical defocus, motion, tone, painterly edges)\u2014without forcing blur or monochrome",
       "applicable_intentions": [
         "selective visual attention and narrative emphasis",
         "primary versus secondary focal subjects",
@@ -153,7 +155,7 @@
       "index_path": "references/authoring/multistage_artifact_transform.md",
       "version": "1.0.0",
       "runtime_loader": false,
-      "selection": "Load when the brief needs living-source → crafted-object conversion and/or artifact presentation continuity across separately authored prompts; do not force three stages onto every transform",
+      "selection": "Load when the brief needs living-source \u2192 crafted-object conversion and/or artifact presentation continuity across separately authored prompts; do not force three stages onto every transform",
       "applicable_intentions": [
         "base to transform to final staged authoring",
         "represented identity versus physical material identity",
@@ -229,6 +231,49 @@
       "distribution": "packaged_in_resource_inventory"
     },
     {
+      "id": "photographic-direction",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Photographic direction (camera geometry, FOV, focus, motion, comparative authoring)",
+      "path": "references/authoring/photographic_direction.md",
+      "index_path": "references/authoring/photographic_direction.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Load when the brief needs deliberate camera geometry, field of view, shot framing, focus behavior, motion/exposure appearance, photographic medium character, orientation recomposition, or comparative photography. Do not automatically inject camera equipment or numeric optics into ordinary portraits or non-photographic artwork",
+      "applicable_intentions": [
+        "camera distance/height/viewpoint and tilt",
+        "field of view and full-frame-equivalent appearance language",
+        "shot size distinct from subject angle and focal length",
+        "focus targets, DOF appearance, dual-subject sharpness",
+        "freeze vs blur vs panning appearance",
+        "fixed-viewpoint vs matched-framing comparisons",
+        "product/material detail photographic framing"
+      ],
+      "exclusions": [
+        "CameraPack / LensPack / PosePack or compiler changes",
+        "mandatory camera overlays on every portrait",
+        "authenticating EXIF-like capture settings from generated images",
+        "forcing teaching grids into native single-image recipes",
+        "turning non-photographic artwork into photography unless requested"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements positive-constraints-and-lighting, selective-visual-hierarchy, selective-character-preservation, and multistage-artifact-transform",
+        "Example templates under references/authoring/examples/photographic_direction/ are MANUAL_AUTHORING illustrations, not PromptRecipe registry entries",
+        "Authoring-layer only; research probes confirmed emission, not physical optics or causal visual proof"
+      ],
+      "documentation": [
+        "references/authoring/photographic_direction.md",
+        "references/authoring/examples/photographic_direction/README.md",
+        "SKILL.md"
+      ],
+      "evidence_maturity": "shared_authoring_guidance; justified by technical sources, corpus evidence, and compiler emission behavior \u2014 not demonstrated incremental visual improvement",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
       "id": "historical-creative-modes",
       "classification": "MANUAL_AUTHORING_REFERENCE",
       "title": "Historical creative modes (reconstruction vs cinematic vs editorial vs fine art)",
@@ -288,7 +333,9 @@
       "affinity": {
         "era_packs": [],
         "style_packs": [],
-        "art_methods": ["carved_stone_relief"]
+        "art_methods": [
+          "carved_stone_relief"
+        ]
       },
       "compatibility_notes": [
         "May overlay request/director language when carved_stone_relief is used only as a geometry scaffold",
@@ -322,7 +369,9 @@
       ],
       "affinity": {
         "era_packs": [],
-        "style_packs": ["fairytale_noir_foundation"],
+        "style_packs": [
+          "fairytale_noir_foundation"
+        ],
         "art_methods": []
       },
       "compatibility_notes": [

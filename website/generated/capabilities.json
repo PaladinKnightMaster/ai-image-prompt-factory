@@ -8,9 +8,9 @@
     "ArtMethod": 12,
     "TransformationPack": 4,
     "native_runtime": 31,
-    "manual_index": 9,
+    "manual_index": 10,
     "skills": 2,
-    "discovery_entries": 40
+    "discovery_entries": 41
   },
   "native": [
     {
@@ -236,6 +236,12 @@
       "title": "Selective character preservation",
       "classification": "SHARED_AUTHORING_GUIDANCE",
       "path": "references/authoring/selective_character_preservation.md"
+    },
+    {
+      "id": "photographic-direction",
+      "title": "Photographic direction (camera geometry, FOV, focus, motion, comparative authoring)",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "path": "references/authoring/photographic_direction.md"
     },
     {
       "id": "historical-creative-modes",

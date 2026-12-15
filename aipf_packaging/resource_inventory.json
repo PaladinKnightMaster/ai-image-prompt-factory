@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 126,
-  "total_bytes": 554167,
+  "file_count": 135,
+  "total_bytes": 582645,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -400,6 +400,46 @@
       "size": 729
     },
     {
+      "path": "references/authoring/examples/photographic_direction/01_portrait_viewpoint_framing_focus.md",
+      "sha256": "80955017139d6ebcbcafd18bcbb7e5b71b6bd3b86e4ace1131c23ad9efd5412b",
+      "size": 1241
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/02_environmental_full_length_fashion.md",
+      "sha256": "984ddb48aa2293bea7a9aaf1927c66496ba29d49fb977bb8f3beb480c1fa98cf",
+      "size": 1269
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/03_dual_subject_both_sharp.md",
+      "sha256": "cf5cd636e4b9c056e61a039d0498c37448193f15051a295d3722bedb6bc9f0e1",
+      "size": 1045
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/04_product_material_detail.md",
+      "sha256": "22ee9a22d9242ea3e828a18ae88d9fdb05b72ffc2a6f54f6b8bcdeaa60cb6a59",
+      "size": 1081
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/05_motion_freeze_vs_panning.md",
+      "sha256": "e199d201475d121c5c8904cb7c92f962e8183e8105e916b9f4a7c9f5bbbc5515",
+      "size": 909
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/06_fixed_viewpoint_vs_matched_framing.md",
+      "sha256": "d681a3090fe290f6c6f9745718c975ac83ab18e14affbe22b0b1ad256a0da275",
+      "size": 2031
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/07_orientation_recomposition.md",
+      "sha256": "c067fa0f3f4f9ffe623ce1ea8a4782a551f05d41953c2881f28458cb252b9a89",
+      "size": 566
+    },
+    {
+      "path": "references/authoring/examples/photographic_direction/README.md",
+      "sha256": "af21703703e66e519da234730cb587fc8a8db870de7e1f5f5b5693470454d9e1",
+      "size": 356
+    },
+    {
       "path": "references/authoring/examples/selective_character_preservation/01_single_subject_selective_preservation.md",
       "sha256": "3fec84a4336eeb6737bd0706e58878af0e6f81fef2e0bf77f1bf255229fd6321",
       "size": 1700
@@ -440,19 +480,24 @@
       "size": 6249
     },
     {
+      "path": "references/authoring/photographic_direction.md",
+      "sha256": "0f22170d2451119f18992138321f53280a42290dbfb08b2d605d43b5f32d8854",
+      "size": 16860
+    },
+    {
       "path": "references/authoring/positive_constraints_and_lighting.md",
-      "sha256": "4f48df885911f7810a726172afb8967eb78252b903683e8ae67f3ed0007c4e2b",
-      "size": 5443
+      "sha256": "e7453be31415395b63aa432ad5f2900a747295389e0ee8145bd66a91809d98c2",
+      "size": 5597
     },
     {
       "path": "references/authoring/selective_character_preservation.md",
-      "sha256": "800f9b0a4fc99337512d2940e4e4fc551ba6d8d11fcd2ea64fad07463e2f6138",
-      "size": 10639
+      "sha256": "62f0d73c68887477a3ed9b5505f30e22e2200828de7ad024f903234ccf408b5f",
+      "size": 10772
     },
     {
       "path": "references/authoring/selective_visual_hierarchy.md",
-      "sha256": "815cd9cd312279c99644f9ed55f15a2801db6199f3cbcac3248a5868cdc70cb9",
-      "size": 9805
+      "sha256": "0796a937ff2e9fa789a64180716e1b00bb7496e89ad436927e5b2ffd5b2cd43e",
+      "size": 9995
     },
     {
       "path": "references/core/body_modes.json",
@@ -506,8 +551,8 @@
     },
     {
       "path": "references/discovery/manual_authoring_index.json",
-      "sha256": "fcb880f94abcdc7cc7f943ff7a73196f5b86058d209ba6d24147476b88088ba3",
-      "size": 16546
+      "sha256": "1eaaaac6de130c89da5316ea8f5536aa36b6525f838ea03464f2d93b965e79d4",
+      "size": 19189
     },
     {
       "path": "references/eras/classical_greek.json",

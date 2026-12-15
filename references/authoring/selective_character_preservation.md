@@ -8,6 +8,8 @@ Use when the brief designates **which character properties** must stay stable ve
 
 Reusable optional examples (`MANUAL_AUTHORING` templates, not native PromptRecipes): `references/authoring/examples/selective_character_preservation/`. Historical creative-mode labels (reconstruction vs cinematic vs editorial vs fine art): `references/authoring/historical_creative_modes.md`.
 
+For photographic camera geometry, FOV, focus, and comparative authoring, see also `references/authoring/photographic_direction.md`.
+
 ## Core principle
 
 An attached identity reference does **not** automatically control every visible property. Treat the reference as a **permission boundary** for the roles assigned to it (`identity`, `outfit`, `pose`, `hairstyle`, etc.). Classify properties from the **actual brief**, not from a universal lock list.

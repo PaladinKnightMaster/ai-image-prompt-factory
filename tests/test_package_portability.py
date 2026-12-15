@@ -243,7 +243,7 @@ def test_inventory_matches_canonical_bytes():
     errors = verify_canonical()
     assert errors == []
     inv = load_inventory()
-    assert inv["file_count"] == len(inv["files"]) == 126
+    assert inv["file_count"] == len(inv["files"]) == 135
     assert any(
         row["path"] == "references/authoring/selective_visual_hierarchy.md"
         for row in inv["files"]
@@ -260,6 +260,11 @@ def test_inventory_matches_canonical_bytes():
         row["path"] == "references/authoring/selective_character_preservation.md"
         for row in inv["files"]
     )
+    assert any(
+        row["path"] == "references/authoring/photographic_direction.md"
+        for row in inv["files"]
+    )
+
     assert any(
         row["path"] == "references/authoring/historical_creative_modes.md"
         for row in inv["files"]
