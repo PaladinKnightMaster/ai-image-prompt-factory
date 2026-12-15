@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
   "file_count": 126,
-  "total_bytes": 552569,
+  "total_bytes": 554167,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -401,33 +401,33 @@
     },
     {
       "path": "references/authoring/examples/selective_character_preservation/01_single_subject_selective_preservation.md",
-      "sha256": "fe0342a293d2d52e3bd37415f57f4fe832c13a2022cd6bed42760f738ac0a9fb",
-      "size": 1573
+      "sha256": "3fec84a4336eeb6737bd0706e58878af0e6f81fef2e0bf77f1bf255229fd6321",
+      "size": 1700
     },
     {
       "path": "references/authoring/examples/selective_character_preservation/02_dual_subject_independent_scope.md",
-      "sha256": "09fd1b7a4ca8f9bd9b7718c6ba87e53d5c28332a6b8571f1ec65a32169725256",
-      "size": 1589
+      "sha256": "6f24707af7b6a3406fa35568b2e5d65cdfa5b920f4f4a9a5f84683f618ce7017",
+      "size": 1794
     },
     {
       "path": "references/authoring/examples/selective_character_preservation/03_identity_outfit_pose_roles.md",
-      "sha256": "0131acde90ff0bfd187813f6e66cfd71ff9d5035e97149fe855efaa455a0e839",
-      "size": 1122
+      "sha256": "38e1f61a19d3240571c2489283994aa5e3a81b65ef0e5f1286e363e791379f59",
+      "size": 1273
     },
     {
       "path": "references/authoring/examples/selective_character_preservation/04_authorized_hairstyle_or_medium_change.md",
-      "sha256": "f67317a6ed3c7a6b9c75f3c7968a57b6985c18a92a30e26bf8cb54b99fe13705",
-      "size": 1469
+      "sha256": "6b6ffe9e286ceaec2a50d6ed2efd0c04fd1189c81fe3317f563eb8ac2250555f",
+      "size": 1690
     },
     {
       "path": "references/authoring/examples/selective_character_preservation/README.md",
-      "sha256": "f2c392833417c94e21c1a586454d49d009f0ca55f94f2cf8389ecdb9739b29f8",
-      "size": 1014
+      "sha256": "606db5e598667c172cf19cbb45fe9e7198d820f066aac9b06d75e5a755d3a78a",
+      "size": 1248
     },
     {
       "path": "references/authoring/historical_creative_modes.md",
-      "sha256": "6afe87a53253402dccba3f8561a4aba1f4e5ddb34b8c2a3d2ad489c2da069796",
-      "size": 3384
+      "sha256": "c79303e91a5d039a6751038b97ea43448a82f0e309ff98f32c00e789e1814bc3",
+      "size": 3931
     },
     {
       "path": "references/authoring/multistage_artifact_transform.md",
@@ -446,8 +446,8 @@
     },
     {
       "path": "references/authoring/selective_character_preservation.md",
-      "sha256": "a72f0af02ee34b20387132b3577b659f843890abbac3883c0ce50f99be0b6a73",
-      "size": 10526
+      "sha256": "800f9b0a4fc99337512d2940e4e4fc551ba6d8d11fcd2ea64fad07463e2f6138",
+      "size": 10639
     },
     {
       "path": "references/authoring/selective_visual_hierarchy.md",

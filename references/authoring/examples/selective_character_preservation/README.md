@@ -9,7 +9,9 @@
 
 These templates are **optional**. Use only when the brief needs property-scope clarity. Ordinary single-stage portraits may omit them.
 
-Use generic labels `Ref-A`, `Ref-B`, `Outfit-Ref`, `Pose-Ref`, `Hair-Ref`. Do not embed private fixture identities in distributable examples.
+Keep `MANUAL_AUTHORING` / route classification and other discovery metadata in the example **notes**, not inside the provider-facing creative prompt body.
+
+Use generic labels `Ref-A`, `Ref-B`, `Outfit-Ref`, `Pose-Ref`, `Hair-Ref`. Do not embed private fixture identities in distributable examples. Treat framing and aspect-ratio placeholders as adaptable to the actual brief.
 
 | Example | File |
 |---|---|

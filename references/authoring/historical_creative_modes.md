@@ -21,20 +21,21 @@ Ask for or state, as available:
 
 1. **Period / subperiod window** (avoid bare “Victorian” or “Chinese ancient” as one silhouette).
 2. **Region / cultural system**.
-3. **Social role / occasion / rank** (or explicitly non-imperial / non-elite if unknown).
+3. **Social role / occasion / rank** when known. If rank is unspecified, do **not** equate silence with confirmed non-elite or non-imperial status—prefer neutral formal language, or state uncertainty explicitly.
 4. **Relevant garment construction evidence** (layers, understructure or drape system, textiles, closures) from museum/costume-history sources.
 
 If evidence is thin, prefer Mode B language and say so.
 
 ## Studio presentation notes
 
-- Historical commercial portrait studios (for example mid–late nineteenth-century daylight practices) differ from modern multi-light cinematic setups.
+- Historically informed **garments** are separable from intentionally **modern photographic staging**. Modern multi-light studio lighting does **not** automatically invalidate Mode A wardrobe construction when the brief keeps garments historically informed and labels the lighting/staging as contemporary studio practice.
+- Historical commercial portrait studios (for example mid–late nineteenth-century daylight practices) differ from modern multi-light cinematic setups; choose and label deliberately.
 - Classical draped systems (rectangular cloths; sculpture-mediated survival) differ from engineered Victorian understructure and from Qing court rank dress systems.
 - Wuxia / historic-drama looks are often Mode B hybrids; do not silently fuse Qing Manchu cut with pre-Qing Han wide-sleeve systems.
 
 ## Source pointers (public institutional)
 
-Use these as starting points; verify titles and dates against the live institutional page before Mode A claims:
+**Research starting points only**—not embedded citations that prove a Mode A claim by themselves. Verify titles and dates against the live institutional page before Mode A claims:
 
 - Metropolitan Museum of Art — Heilbrunn essays and Costume Institute object pages (Greek dress; nineteenth-century silhouette; Qing robes as applicable).
 - Victoria and Albert Museum — dress/corsetry/crinoline object and topic pages.

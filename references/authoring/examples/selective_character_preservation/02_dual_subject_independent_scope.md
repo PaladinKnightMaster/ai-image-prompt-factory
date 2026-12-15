@@ -4,7 +4,9 @@
 |---|---|
 | Route classification | `MANUAL_AUTHORING` |
 | Typical use | Two adults; distinct identity and wardrobe responsibilities |
-| Aspect ratio (example) | 4:5 |
+| Framing / aspect | Use the brief’s requested framing and aspect ratio (illustrative placeholder below) |
+
+Route classification and discovery metadata belong in this authoring note—not inside the provider-facing template.
 
 ## When to use
 
@@ -17,8 +19,6 @@ Native compile can list multiple `identity` roles. Subject-indexed wardrobe/pose
 ## Template
 
 ```text
-Classification: MANUAL_AUTHORING (optional dual-subject scope enrichment).
-
 Subject Left: identity ONLY from Ref-A; wardrobe W-Left as specified; [optional prop P-Left].
 Subject Right: identity ONLY from Ref-B; wardrobe W-Right as specified; [optional prop P-Right].
 
@@ -31,7 +31,7 @@ Authorized changes: period-informed wardrobe and identity-safe period hair per s
 
 Forbidden: facial blending, identity exchange, wardrobe exchange, subject duplication, merging into one person.
 
-Creative mode: [A/B/C/D as defined in historical_creative_modes.md]. Do not invent unverified rank markers.
+Creative mode: [A/B/C/D as defined in historical_creative_modes.md]. If rank is unspecified, do not invent imperial/elite markers or assert non-elite status from silence.
 
-Create one historical studio scene with two adults: [SETTING]. Camera: vertical 4:5, wide enough for both. Light: [MOTIVATED LIGHT].
+Create one historical studio scene with two adults: [SETTING]. Camera: [FRAMING], [ASPECT RATIO AS BRIEFED], wide enough for both. Light: [MOTIVATED LIGHT].
 ```

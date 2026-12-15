@@ -42,6 +42,24 @@ def test_selective_character_preservation_guidance_present():
         assert needle in lower
     assert "biometric" in lower
     assert "automatically prepend" in lower
+    assert "hairline and hair length" in lower
+    assert "universally invariant" in lower
+    assert "AIPF-SYN-" not in GUIDE.read_text(encoding="utf-8")
+    modes = MODES.read_text(encoding="utf-8").lower()
+    assert "research starting points only" in modes
+    assert "does **not** automatically invalidate" in modes or "does not automatically invalidate" in modes
+    for name in [
+        "01_single_subject_selective_preservation.md",
+        "02_dual_subject_independent_scope.md",
+        "03_identity_outfit_pose_roles.md",
+        "04_authorized_hairstyle_or_medium_change.md",
+    ]:
+        body = (EXAMPLES / name).read_text(encoding="utf-8")
+        # provider-facing fences must not carry route/discovery classification lines
+        fence = body.split("```text", 1)[-1].split("```", 1)[0]
+        assert "Classification: MANUAL_AUTHORING" not in fence
+        assert "[ASPECT RATIO AS BRIEFED]" in fence or "ASPECT RATIO" in fence or "medium change" in body.lower()
+
     assert LIGHTING.is_file() and SVH.is_file() and MULTISTAGE.is_file()
 
 

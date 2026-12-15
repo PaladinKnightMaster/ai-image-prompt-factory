@@ -35,7 +35,8 @@ There is **no** universal hairstyle, skin-tone, body, age, or wardrobe lock. If 
 ### Common defaults for identity-locked living portraits (override when brief differs)
 
 - **Often invariant:** designated facial identity (who), adult age presentation when stated, subject count.
-- **Often authorized change:** wardrobe to period/story dress; hairstyle *arrangement/ornament* when period styling is requested (preserve hairline/length unless the brief authorizes those to change).
+- **Often authorized change:** wardrobe to period/story dress; hairstyle *arrangement/ornament* when period styling is requested.
+- **Hairline and hair length:** preserve **only** when the brief or an assigned reference role designates them as locked. Do **not** treat hairline or length as universally invariant.
 - **Often adaptable:** pose, gesture, expression, camera, lighting, shared environment.
 - **Medium:** keep living photographic presentation unless an ArtMethod or material transform is the brief (see multistage guidance for living vs object medium scopes).
 
