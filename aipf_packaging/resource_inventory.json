@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 119,
-  "total_bytes": 527588,
+  "file_count": 126,
+  "total_bytes": 554167,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -400,6 +400,36 @@
       "size": 729
     },
     {
+      "path": "references/authoring/examples/selective_character_preservation/01_single_subject_selective_preservation.md",
+      "sha256": "3fec84a4336eeb6737bd0706e58878af0e6f81fef2e0bf77f1bf255229fd6321",
+      "size": 1700
+    },
+    {
+      "path": "references/authoring/examples/selective_character_preservation/02_dual_subject_independent_scope.md",
+      "sha256": "6f24707af7b6a3406fa35568b2e5d65cdfa5b920f4f4a9a5f84683f618ce7017",
+      "size": 1794
+    },
+    {
+      "path": "references/authoring/examples/selective_character_preservation/03_identity_outfit_pose_roles.md",
+      "sha256": "38e1f61a19d3240571c2489283994aa5e3a81b65ef0e5f1286e363e791379f59",
+      "size": 1273
+    },
+    {
+      "path": "references/authoring/examples/selective_character_preservation/04_authorized_hairstyle_or_medium_change.md",
+      "sha256": "6b6ffe9e286ceaec2a50d6ed2efd0c04fd1189c81fe3317f563eb8ac2250555f",
+      "size": 1690
+    },
+    {
+      "path": "references/authoring/examples/selective_character_preservation/README.md",
+      "sha256": "606db5e598667c172cf19cbb45fe9e7198d820f066aac9b06d75e5a755d3a78a",
+      "size": 1248
+    },
+    {
+      "path": "references/authoring/historical_creative_modes.md",
+      "sha256": "c79303e91a5d039a6751038b97ea43448a82f0e309ff98f32c00e789e1814bc3",
+      "size": 3931
+    },
+    {
       "path": "references/authoring/multistage_artifact_transform.md",
       "sha256": "8fdf9b6496046bd521d36089ba7a85a1bb6ed207b7c008645891eac3d5891264",
       "size": 9125
@@ -413,6 +443,11 @@
       "path": "references/authoring/positive_constraints_and_lighting.md",
       "sha256": "4f48df885911f7810a726172afb8967eb78252b903683e8ae67f3ed0007c4e2b",
       "size": 5443
+    },
+    {
+      "path": "references/authoring/selective_character_preservation.md",
+      "sha256": "800f9b0a4fc99337512d2940e4e4fc551ba6d8d11fcd2ea64fad07463e2f6138",
+      "size": 10639
     },
     {
       "path": "references/authoring/selective_visual_hierarchy.md",
@@ -471,8 +506,8 @@
     },
     {
       "path": "references/discovery/manual_authoring_index.json",
-      "sha256": "37ebb46cb912fc0749bd316bf09ecaaf25407b7d9e6025c0c2d0e5378ed0ae52",
-      "size": 12242
+      "sha256": "fcb880f94abcdc7cc7f943ff7a73196f5b86058d209ba6d24147476b88088ba3",
+      "size": 16546
     },
     {
       "path": "references/eras/classical_greek.json",

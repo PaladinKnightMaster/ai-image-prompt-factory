@@ -187,6 +187,86 @@
       "distribution": "packaged_in_resource_inventory"
     },
     {
+      "id": "selective-character-preservation",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Selective character preservation",
+      "path": "references/authoring/selective_character_preservation.md",
+      "index_path": "references/authoring/selective_character_preservation.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Load when the brief designates which character properties must stay stable versus which may change (authorized wardrobe/hairstyle changes, multi-subject scope, conflicting reference roles, or ambiguous strict preservation). Do not automatically prepend overlays to every portrait",
+      "applicable_intentions": [
+        "property-scoped character preservation versus authorized change",
+        "identity versus outfit versus pose versus hairstyle role isolation",
+        "subject-specific versus shared scene attributes",
+        "conditional enrichment when briefs have conflicts or multi-subject responsibilities",
+        "likeness intent versus observed resemblance caveats"
+      ],
+      "exclusions": [
+        "mandatory identity overlays on every portrait",
+        "biometric identity verification or exact identity-lock claims",
+        "new identity-locking compiler or runtime",
+        "universal hairstyle/skin-tone/body/age/wardrobe locks",
+        "native subject-indexed wardrobe/pose contracts"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements positive-constraints-and-lighting, selective-visual-hierarchy, and multistage-artifact-transform",
+        "Example templates under references/authoring/examples/selective_character_preservation/ are MANUAL_AUTHORING illustrations, not PromptRecipe registry entries",
+        "Exploratory historical-studio pilot accepted KEEP on all arms; incremental overlay benefit not demonstrated"
+      ],
+      "documentation": [
+        "references/authoring/selective_character_preservation.md",
+        "references/authoring/examples/selective_character_preservation/README.md",
+        "references/authoring/historical_creative_modes.md",
+        "SKILL.md"
+      ],
+      "evidence_maturity": "shared_authoring_guidance; exploratory matched-pair pilot supported practical viability, not causal overlay superiority",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
+      "id": "historical-creative-modes",
+      "classification": "MANUAL_AUTHORING_REFERENCE",
+      "title": "Historical creative modes (reconstruction vs cinematic vs editorial vs fine art)",
+      "path": "references/authoring/historical_creative_modes.md",
+      "index_path": "references/authoring/historical_creative_modes.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Open when labeling historical clothing/studio intent so Mode A reconstruction is not confused with Mode B cinematic or Mode C editorial looks",
+      "applicable_intentions": [
+        "historically informed reconstruction labeling",
+        "historical-inspired cinematic photography labeling",
+        "contemporary editorial reinterpretation labeling",
+        "fine-art representation labeling",
+        "period/region/role/evidence prompts for Mode A briefs"
+      ],
+      "exclusions": [
+        "Victorian EraPack or new native historical packs",
+        "duplicating Heian wardrobe specialist guidance",
+        "universal wardrobe rules from single Greek/Qing pilot outputs",
+        "claiming generic historical-inspired clothing as verified dress"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements selective-character-preservation; does not replace EraPack anchors",
+        "Use existing Heian garment reference for Heian nested dress; do not duplicate it here"
+      ],
+      "documentation": [
+        "references/authoring/historical_creative_modes.md",
+        "references/authoring/selective_character_preservation.md"
+      ],
+      "evidence_maturity": "manual_authoring_reference; institutional pointers only; not provider enforcement",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
       "id": "nephrite-carved-relief",
       "classification": "MANUAL_AUTHORING_REFERENCE",
       "title": "Nephrite carved relief authoring notes",
