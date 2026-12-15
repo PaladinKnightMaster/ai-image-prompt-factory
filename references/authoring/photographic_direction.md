@@ -91,10 +91,10 @@ State distance and height when they are load-bearing for the story. If the inten
 ### Fixed-position vs matched-framing
 | Pattern | Hold constant | Change | Expect |
 |---|---|---|---|
-| **Fixed-viewpoint FOV** | Camera position, subject pose, lighting intent | Focal length / FOV (and thus subject scale in frame) | Same perspective geometry; different crop/scale |
-| **Matched-framing** | Approximate subject coverage in frame | Camera distance **and** FOV/focal length together | Coupled treatment: perspective changes with distance while framing is preserved |
+| **Fixed-viewpoint FOV** | Viewpoint, camera orientation, scene geometry, subject pose, recording-format convention, and relevant lighting intent | Intended FOV and framing (subject scale / environment inclusion) | Same perspective geometry; different crop/scale |
+| **Matched-framing** | Approximate subject coverage and relevant shared scene properties | Camera distance **and** FOV/focal-length appearance **together** | Coupled treatment: perspective changes with distance while framing is preserved |
 
-Matched-framing is **not** a focal-length-only intervention. Do not teach that “switching to 85 mm” alone creates compression if the camera also moves.
+Matched-framing is a **coupled** distance+FOV treatment, **not** focal-length-only causation. Do not teach that “switching to 85 mm” alone creates compression if the camera also moves. Do **not** claim independent optical control merely from generated-output appearance.
 
 ### Perspective vs FOV (HQ refinements)
 - Perspective ≠ FOV.
@@ -129,9 +129,9 @@ Aspect-ratio changes should **recompose** (change framing relationships), not st
 - **Shallow depth of field does not conflict with a sharp designated subject**—the focus plane can be sharp while other depths soften.
 - Distinguish:
   - **DOF extent** — the region of acceptable sharpness
-  - **Background blur magnitude** — how soft the background appears (affected by magnification, FOV, and distance relationships)
+  - **Background blur magnitude** — how soft the background appears (affected by **aperture**, magnification, FOV/distance relationships, and format assumptions)
   - **Bokeh character** — the *look* of out-of-focus rendering (smooth, busy, specular orbs)—not identical to DOF extent
-- Do **not** imply identical DOF in all matched-framing conditions; aperture, magnification, format assumptions, and acceptable-sharpness criteria matter even as appearance language.
+- Keep these three distinct. Do **not** imply identical DOF in all matched-framing conditions; aperture, magnification, format assumptions, and acceptable-sharpness criteria matter even as appearance language.
 - **Multi-subject focus:** do **not** automatically apply foreground-sharp / background-soft hierarchy. If both subjects must be sharp, say so. If selective hierarchy is intended, load `selective_visual_hierarchy.md` and name the primary.
 - Product/material detail: prioritize construction-plane readability; close detail framing does **not** establish a true macro reproduction ratio.
 
@@ -201,21 +201,23 @@ Use photographic direction together with—not instead of—future or adjacent s
 Register comparative camera teaching as **shared-guidance / manual-template** practice (`MECH-PHOTO-FOCAL-COMPARISON-GRID` at guidance level). Do **not** explode every mm value into a mechanism. Do **not** force teaching grids into native single-image recipes.
 
 ### Pattern 1 — Fixed-viewpoint field-of-view comparison
-- **Intent:** Show how FOV/crop changes while perspective geometry stays the same.
-- **Hold:** Camera position, pose, lighting intent, subject identity intent.
-- **Change:** FOV / focal-length *appearance* (and resulting subject scale in frame).
+- **Intent:** Show how FOV/framing changes while geometric perspective stays the same.
+- **Hold:** Viewpoint, camera orientation, scene geometry, subject pose, recording-format convention, and relevant lighting intent.
+- **Change:** Intended FOV and framing (environment inclusion / subject scale in frame).
 - **Expect:** Same near/far proportion relationships; different inclusion of surroundings.
-- **Limits:** Generative outputs may still drift identity/lighting; one multi-panel image does not guarantee controlled captures.
+- **Limits:** Do not claim independent optical control from generated appearance. Multi-panel images do not guarantee controlled captures.
 
 ### Pattern 2 — Matched-framing camera-distance + FOV comparison
 - **Intent:** Show perspective change while keeping approximate subject coverage.
-- **Hold:** Approximate subject framing; pose/lighting intent as feasible.
-- **Change:** Camera distance **and** FOV/focal-length appearance together.
+- **Hold:** Approximate subject coverage and relevant shared scene properties; lighting/pose intent as feasible.
+- **Change:** Camera distance **and** FOV/focal-length appearance **together** (intentional coupling).
 - **Expect:** Closer+wider tends to exaggerate near/far size; farther+narrower tends to flatten relative sizes.
-- **Limits:** Coupled intervention—do not attribute results to focal length alone. DOF/blur appearance may also change with magnification and assumptions; do not claim identical DOF across arms without stating those assumptions.
+- **Limits:** Not focal-length-only causation. DOF/blur magnitude/bokeh may also change with aperture, magnification, format, and acceptable-sharpness assumptions; do not claim identical DOF across arms without stating those assumptions.
 
 ### Presentation rules
 - Prefer **separately authored** images when claiming a controlled comparison.
+- Each comparison arm must contain an **independently sufficient** description of the shared scene and invariants. A reference to a paired arm alone is not enough in a fresh conversation.
+- Do not promise cross-generation character or scene continuity.
 - Multi-panel grids may be educational or commercial, but do **not** establish independent controlled captures, guaranteed labels, or subject continuity.
 - State the single intended variable (or the intentional coupling) in authoring notes; keep `MANUAL_AUTHORING` classification out of provider-facing prompt text.
 
@@ -240,4 +242,15 @@ Technical knowledge, corpus patterns, and compiler emission behavior justify thi
 
 ## Sources and epistemic status
 
-Authoring recommendations above are generalized from photographic education and manufacturer references retained in the capability-development evidence package. Verified source titles/URLs and access status live with that evidence; do not treat blog aesthetic discussions as controlled sensor-comparison research. Prefer original explanatory language in provider-facing prompts.
+Public-facing technical notes (not a claim of generative optical fidelity):
+
+| Source | Institution | URL | Supported principles (authoring-relevant) | Access |
+|---|---|---|---|---|
+| Understanding Camera Lenses | Cambridge in Colour | https://www.cambridgeincolour.com/tutorials/camera-lenses.htm | Perspective follows viewpoint; focal length at fixed position changes FOV/scale; 35 mm-equivalent ranges are conventions | Rechecked accessible 2026-12-15 |
+| Understanding Depth of Field in Photography | Cambridge in Colour | https://www.cambridgeincolour.com/tutorials/depth-of-field.htm | DOF vs bokeh; aperture and focus distance/magnification; matched-magnification FL caveats | Rechecked accessible 2026-12-15 |
+| Depth of Field | Canon Europe Pro Infobank | https://www.canon-europe.com/pro/infobank/depth-of-field/ | Aperture and subject distance; matched-framing couples distance with FOV | HQ-confirmed |
+| Shooting a balanced portrait (types of shots and framing) | Canon Asia Support | https://asia.canon/en/support/8200023500 | Shot-size vocabulary distinct from focal length; balanced placement | HQ-confirmed |
+| Capturing or Freezing Motion in Photos | Nikon USA | https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/capturing-or-freezing-motion-in-photos | Freeze vs blur as appearance choices; panning keeps subject relatively sharp | HQ-confirmed |
+| Perspective research (PMC9576648) | PubMed Central | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9576648/ | Viewpoint-dependent perspective principles | HQ-confirmed |
+
+Authoring recommendations above are generalized from these education/manufacturer references plus retained research evidence. Do not treat aesthetic blogs as controlled sensor-comparison research. Prefer original explanatory language in provider-facing prompts.

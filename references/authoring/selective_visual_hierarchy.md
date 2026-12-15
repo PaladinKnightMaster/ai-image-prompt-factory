@@ -6,8 +6,6 @@ Authoring-layer guidance for AIPF Creative Constraint Intelligence (CCI). Comple
 
 Use when the brief needs a **controlled visual priority** among subjects, objects, spatial layers, or narrative anchors. Do **not** force layered-focus grammar onto every portrait or scene. Human figures are optional: the same grammar applies to objects, garments, thresholds, and environments.
 
-For deliberate camera geometry, FOV, shot size, motion appearance, and comparative photography (without forcing camera overlays), see also `references/authoring/photographic_direction.md`.
-
 ## What layered focus is (and is not)
 
 **Layered focus** here means *selective visual hierarchy*: deciding what stays readable, what recedes, and **which mechanisms** create that hierarchy.

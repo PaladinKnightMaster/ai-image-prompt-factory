@@ -6,8 +6,6 @@ For selective subject priority, optical vs painterly recession, and layered-focu
 
 Use when the user states **mandatory visual requirements**—especially singular emitters, exclusivity, or required dark/uncertain regions. Do **not** force cardinality analysis onto flexible aesthetic briefs.
 
-For camera geometry, FOV, shot framing, focus/motion appearance, and comparative photography, see also `references/authoring/photographic_direction.md`.
-
 ## Positive constraints vs other instruction classes
 
 Distinguish, silently if possible:

@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
   "file_count": 135,
-  "total_bytes": 582645,
+  "total_bytes": 586298,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -421,18 +421,18 @@
     },
     {
       "path": "references/authoring/examples/photographic_direction/05_motion_freeze_vs_panning.md",
-      "sha256": "e199d201475d121c5c8904cb7c92f962e8183e8105e916b9f4a7c9f5bbbc5515",
-      "size": 909
+      "sha256": "9f550057d97b9708b042a513ca366d1999f1a11ba18857f46f9e7032b5465ea5",
+      "size": 1329
     },
     {
       "path": "references/authoring/examples/photographic_direction/06_fixed_viewpoint_vs_matched_framing.md",
-      "sha256": "d681a3090fe290f6c6f9745718c975ac83ab18e14affbe22b0b1ad256a0da275",
-      "size": 2031
+      "sha256": "21367047849d22197f24172709e7b90328b496f911bc39d8684235f40fdd237f",
+      "size": 3029
     },
     {
       "path": "references/authoring/examples/photographic_direction/07_orientation_recomposition.md",
-      "sha256": "c067fa0f3f4f9ffe623ce1ea8a4782a551f05d41953c2881f28458cb252b9a89",
-      "size": 566
+      "sha256": "2a22fc71fe23cc1554a666d4cd76a096b07a40d12c71dc8a0108d4057b83f6f8",
+      "size": 1006
     },
     {
       "path": "references/authoring/examples/photographic_direction/README.md",
@@ -481,13 +481,13 @@
     },
     {
       "path": "references/authoring/photographic_direction.md",
-      "sha256": "0f22170d2451119f18992138321f53280a42290dbfb08b2d605d43b5f32d8854",
-      "size": 16860
+      "sha256": "313a71603a75348c05cfd15fe90de1a10ca146e27edbd91294ac1d4fba9225c7",
+      "size": 18999
     },
     {
       "path": "references/authoring/positive_constraints_and_lighting.md",
-      "sha256": "e7453be31415395b63aa432ad5f2900a747295389e0ee8145bd66a91809d98c2",
-      "size": 5597
+      "sha256": "4f48df885911f7810a726172afb8967eb78252b903683e8ae67f3ed0007c4e2b",
+      "size": 5443
     },
     {
       "path": "references/authoring/selective_character_preservation.md",
@@ -496,8 +496,8 @@
     },
     {
       "path": "references/authoring/selective_visual_hierarchy.md",
-      "sha256": "0796a937ff2e9fa789a64180716e1b00bb7496e89ad436927e5b2ffd5b2cd43e",
-      "size": 9995
+      "sha256": "815cd9cd312279c99644f9ed55f15a2801db6199f3cbcac3248a5868cdc70cb9",
+      "size": 9805
     },
     {
       "path": "references/core/body_modes.json",
