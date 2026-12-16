@@ -1,6 +1,6 @@
 {
   "id": "gpt-image-2-adapter",
-  "model": "gpt-image-2",
+  "model": "gpt-image-2.6-sunburst",
   "primary_output": "prompt",
   "profiles": {
     "compact": {
@@ -47,20 +47,118 @@
   "execution": {
     "prompt_only": true,
     "host_native": "Compile prompt and pass it to the host image tool only when image generation/editing is requested.",
-    "direct_api": "Use scripts/generate_api.py; execution requires --execute and configured credentials.",
+    "direct_api": "Use scripts/generate_api.py (single-output raster executor); execution requires --execute and configured credentials.",
     "editing": "Use the same semantic locks, with reference roles and preserve/change boundaries made explicit.",
     "evaluation": "Evaluate the produced image independently from prompt compilation."
   },
   "request_contract": {
-    "verified_model_ids": [
+    "default_model_id": "gpt-image-2.6-sunburst",
+    "active_model_ids": [
+      "gpt-image-2.6-sunburst",
+      "gpt-image-2.6-flare"
+    ],
+    "deprecated_model_ids": [
       "gpt-image-2",
       "gpt-image-2-2026-04-21"
     ],
+    "verified_model_ids": [
+      "gpt-image-2",
+      "gpt-image-2-2026-04-21",
+      "gpt-image-2.6-flare",
+      "gpt-image-2.6-sunburst"
+    ],
+    "models": {
+      "gpt-image-2.6-sunburst": {
+        "lifecycle": "active",
+        "role": "default",
+        "dated_snapshots": [],
+        "supported_qualities": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "auto"
+        ],
+        "supported_complexities": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "gpt-image-2.6-flare": {
+        "lifecycle": "active",
+        "role": "explicitly_selectable",
+        "dated_snapshots": [],
+        "supported_qualities": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max",
+          "auto"
+        ],
+        "supported_complexities": [
+          "low",
+          "medium",
+          "high"
+        ]
+      },
+      "gpt-image-2": {
+        "lifecycle": "deprecated",
+        "role": "legacy_transition",
+        "dated_snapshots": [
+          "gpt-image-2-2026-04-21"
+        ],
+        "deprecation_notice_date": "2026-11-10",
+        "shutdown_date": "2027-02-10",
+        "recommended_replacements": [
+          "gpt-image-2.6-sunburst",
+          "gpt-image-2.6-flare"
+        ],
+        "supported_qualities": [
+          "low",
+          "medium",
+          "high",
+          "auto"
+        ],
+        "supported_complexities": []
+      },
+      "gpt-image-2-2026-04-21": {
+        "lifecycle": "deprecated",
+        "role": "legacy_transition_snapshot",
+        "dated_snapshots": [
+          "gpt-image-2-2026-04-21"
+        ],
+        "deprecation_notice_date": "2026-11-10",
+        "shutdown_date": "2027-02-10",
+        "recommended_replacements": [
+          "gpt-image-2.6-sunburst",
+          "gpt-image-2.6-flare"
+        ],
+        "supported_qualities": [
+          "low",
+          "medium",
+          "high",
+          "auto"
+        ],
+        "supported_complexities": []
+      }
+    },
     "modes": [
       "generate",
       "edit"
     ],
+    "endpoints": {
+      "generate": "POST /v1/images/generations",
+      "edit": "POST /v1/images/edits"
+    },
     "parameters": {
+      "prompt": {
+        "min_length": 1,
+        "max_length": 32000,
+        "notes": "Outer whitespace is stripped before normalization and hashing."
+      },
       "size": {
         "accepted": [
           "auto",
@@ -69,16 +167,66 @@
           "1024x1536",
           "WIDTHxHEIGHT"
         ],
-        "notes": "Custom WIDTHxHEIGHT must be multiples of 16, aspect ratio between 1:3 and 3:1, max 3840x2160. auto is omitted from the SDK payload."
+        "multiple_of": 16,
+        "max_edge": 3840,
+        "min_pixels": 655360,
+        "max_pixels": 8294400,
+        "min_aspect_ratio": "1:3",
+        "max_aspect_ratio": "3:1",
+        "notes": "Custom WIDTHxHEIGHT must be multiples of 16, neither edge exceeding 3840 (symmetric for portrait and landscape), aspect ratio between 1:3 and 3:1 inclusive, and total pixels between 655,360 and 8,294,400 inclusive. Unsupported sizes are rejected without silent rounding or resizing. auto is omitted from the SDK payload."
       },
       "quality": {
         "accepted": [
           "low",
           "medium",
           "high",
+          "xhigh",
+          "max",
           "auto"
         ],
-        "notes": "auto is omitted from the SDK payload."
+        "by_model_lifecycle": {
+          "active_2_6": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "auto"
+          ],
+          "deprecated_2": [
+            "low",
+            "medium",
+            "high",
+            "auto"
+          ]
+        },
+        "notes": "xhigh and max are accepted only for gpt-image-2.6-sunburst and gpt-image-2.6-flare; rejected for legacy gpt-image-2 targets. auto is omitted from the SDK payload."
+      },
+      "complexity": {
+        "accepted": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "supported_models": [
+          "gpt-image-2.6-sunburst",
+          "gpt-image-2.6-flare"
+        ],
+        "provider_default": "high",
+        "notes": "Optional on gpt-image-2.6-* for both generate and edit; omitted from the SDK payload when unset or null. Rejected on legacy gpt-image-2 targets."
+      },
+      "output_format": {
+        "accepted": [
+          "png",
+          "webp",
+          "jpeg"
+        ],
+        "provider_default": "png",
+        "rejected_out_of_scope": [
+          "svg",
+          "gif"
+        ],
+        "notes": "Raster-only compatibility contract. Omitted from the SDK payload when unset or null. Vector (svg) and animated (gif) formats are explicitly rejected."
       },
       "background": {
         "accepted": [
@@ -86,31 +234,123 @@
           "opaque",
           "auto"
         ],
-        "notes": "auto/null are omitted from the SDK payload. Official API reference notes transparent may be rejected for gpt-image-2 targets; the executor still accepts the CLI value and records it."
+        "provider_default": "auto",
+        "notes": "auto and null are omitted from the SDK payload. transparent is rejected when output_format is jpeg (must be png, webp, or omitted/default png). OpenAI marks transparent as preview on legacy gpt-image-2 targets."
+      },
+      "output_compression": {
+        "type": "integer",
+        "min": 0,
+        "max": 100,
+        "compatible_output_formats": [
+          "jpeg",
+          "webp"
+        ],
+        "notes": "Supported only when output_format is explicitly jpeg or webp. Rejected when output_format is png, omitted, or null (no silent format coercion)."
+      },
+      "n": {
+        "type": "integer",
+        "min": 1,
+        "max": 10,
+        "provider_default": 1,
+        "notes": "Validated in aipf.model_adapter.normalize_request (1..10). Omitted from the SDK payload when unset or null. scripts/generate_api.py remains a single-output executor and does not expose multi-output --n."
+      },
+      "images": {
+        "mode": "edit",
+        "min_items": 1,
+        "max_items": 16,
+        "notes": "One or more readable local files switch mode to edit. Over 16 images are rejected before network I/O."
       }
     },
     "seed_supported": false,
+    "input_fidelity_supported": false,
+    "unsupported_or_deferred_features": [
+      "svg",
+      "gif",
+      "frame_count",
+      "frame_duration_ms",
+      "markup",
+      "mask",
+      "stream",
+      "partial_images",
+      "moderation",
+      "safety_identifier",
+      "input_fidelity",
+      "response_format",
+      "style",
+      "seed",
+      "gpt-image-2.5",
+      "gpt-image-2.5-*",
+      "automatic_model_selection",
+      "automatic_model_fallback"
+    ],
+    "doc_ambiguities_recorded": [
+      {
+        "topic": "size_and_quality_reference_prose_lag",
+        "summary": "On 2026-12-16, the Images API reference prose for size still says max supported resolution is 3840x2160 and references gpt-image-2 and gpt-image-2.5 without explicitly listing 2.6, while the official Image Generation guide explicitly states for GPT-Image-2.6, 2.5, and 2 that custom dimensions are multiples of 16, neither edge exceeds 3840 pixels, aspect ratio is up to 3:1, and total pixels must be 655,360 to 8,294,400, and that 2.6 supports xhigh/max quality. This adapter enforces the symmetric guide contract and records the prose lag."
+      },
+      {
+        "topic": "retired_model_names_in_reference_prose",
+        "summary": "On 2026-12-16, the Images API reference model description still mentions gpt-image-1-mini, gpt-image-1.5, and chatgpt-image-latest in prose even though the official Deprecations page records their shutdown on 2026-12-01. This adapter rejects all retired and gpt-image-2.5 identifiers."
+      }
+    ],
     "notes": [
       "scripts/generate_api.py and aipf.model_adapter share one normalized effective request for dry-run and SDK execution.",
-      "Only verified_model_ids are accepted by the PR1 executor; other provider/model IDs are rejected before network I/O.",
-      "Alias gpt-image-2 must not be reported as a verified dated-snapshot request solely because a default snapshot label exists in CLI/env configuration.",
+      "Only verified_model_ids are accepted; gpt-image-2.5, retired GPT-Image-1.x models, and unknown future IDs are rejected before network I/O.",
+      "Explicitly requested deprecated legacy IDs (gpt-image-2, gpt-image-2-2026-04-21) are never silently substituted; a deprecation warning referencing the 2027-02-10 shutdown date is recorded instead.",
+      "Alias requests and gpt-image-2.6-* requests (which have no published dated snapshots as of 2026-12-16) must not be reported as dated-snapshot-verified solely because an env or default label exists.",
+      "input_fidelity is never emitted (OpenAI instructs callers to omit it for gpt-image-2 and does not expose it on 2.6).",
       "GPT Image models return b64_json; URL transport is recorded if present but does not count as a successful local save.",
-      "No separate adapter schema file is added; this JSON remains the sole GPT Image 2 adapter record and is checked by unit tests."
+      "No comparative AIPF visual-performance superiority claim is made between gpt-image-2.6-sunburst and gpt-image-2.6-flare.",
+      "Filename gpt_image_2_adapter.json and id gpt-image-2-adapter are retained for backward compatibility; this JSON remains the sole GPT Image adapter record."
     ]
   },
-  "research_note": "OpenAI currently lists GPT Image 2 as the state-of-the-art image generation/editing model, with flexible image sizes, high-fidelity image inputs, and a dated snapshot gpt-image-2-2026-04-21 for reproducibility. V3.2 records the model alias and snapshot separately and does not invent unsupported seed controls. PR1 executor verification re-checked official model and Images API docs on 2026-10-27 and still recognizes only gpt-image-2 and gpt-image-2-2026-04-21 as verified execution targets for this repository path.",
+  "research_note": "Re-verified against official OpenAI documentation on 2026-12-16 without making API calls (superseding the 2026-10-27 verification). OpenAI deprecated gpt-image-2 and gpt-image-2-2026-04-21 on 2026-11-10 with announced shutdown on 2027-02-10, recommending gpt-image-2.6-sunburst or gpt-image-2.6-flare. Under AIPF-PROVIDER-ADAPTER-REFRESH-01 (CVD-ENG-08), gpt-image-2.6-sunburst is the default for new direct-API requests, gpt-image-2.6-flare is explicitly selectable, legacy gpt-image-2 IDs remain admitted during transition for provenance and explicit invocation without silent substitution, and gpt-image-2.5 aliases/snapshots are not admitted. Prompt compilation remains independent of provider selection; live provider execution is verified separately.",
   "sources": [
     {
-      "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "title": "Deprecations | OpenAI API",
       "type": "official",
-      "accessed": "2026-10-27"
+      "accessed": "2026-12-16"
     },
     {
-      "url": "https://developers.openai.com/api/reference/resources/images/",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst",
+      "title": "GPT-Image-2.6 Sunburst Model | OpenAI API",
       "type": "official",
-      "accessed": "2026-10-27"
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
+      "title": "GPT-Image-2.6 Flare Model | OpenAI API",
+      "type": "official",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2",
+      "title": "GPT-Image-2 Model | OpenAI API",
+      "type": "official",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "title": "Image generation | OpenAI API",
+      "type": "official",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://developers.openai.com/api/reference/resources/images/methods/generate/",
+      "title": "Create image | OpenAI API Reference",
+      "type": "official",
+      "accessed": "2026-12-16"
+    },
+    {
+      "url": "https://developers.openai.com/api/reference/resources/images/methods/edit",
+      "title": "Create image edit | OpenAI API Reference",
+      "type": "official",
+      "accessed": "2026-12-16"
     }
   ],
-  "version": "1.2.0",
-  "recommended_snapshot_for_regression": "gpt-image-2-2026-04-21"
+  "version": "2.0.0",
+  "previous_version": "1.2.0",
+  "recommended_snapshot_for_regression": null,
+  "legacy_recommended_snapshot_for_regression": "gpt-image-2-2026-04-21"
 }

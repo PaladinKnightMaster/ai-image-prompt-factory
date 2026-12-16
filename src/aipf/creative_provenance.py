@@ -18,6 +18,7 @@ import tempfile
 from typing import Any
 
 from .model_adapter import (
+    DEFAULT_MODEL_ID,
     AdapterContractError,
     build_generation_metadata,
     normalize_request,
@@ -268,7 +269,7 @@ def prepare_recipe_generation_bundle(
     output_dir: str | Path,
     bindings: dict[str, Any] | None = None,
     bindings_path: str | Path | None = None,
-    model: str = "gpt-image-2",
+    model: str = DEFAULT_MODEL_ID,
     model_snapshot: str | None = None,
     snapshot_explicit: bool = False,
     size: str = "auto",
