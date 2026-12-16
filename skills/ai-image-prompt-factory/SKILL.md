@@ -1,7 +1,7 @@
 ---
 name: ai-image-prompt-factory
 description: >
-  Evidence-backed image-prompt engineering for GPT Image 2 via AIPF. Use when
+  Evidence-backed image-prompt engineering for GPT Image models via AIPF. Use when
   the user wants a provider-ready creative image prompt, historical/cultural
   visual authoring, EraPack/StylePack/ArtMethod selection, PromptRecipe
   validation/compile, capability discovery, or Fairytale Noir with optional

@@ -143,24 +143,29 @@ The final reference-role evidence arc is deliberately bounded: EXP-014 was incon
 
 Repository validation fails if collected raster assets are found in the distributable tree.
 
-## GPT Image 2 execution
+## GPT Image execution
 
-Compilation remains the primary operation. Direct execution is dry-run by default:
+Prompt compilation remains independent of provider selection and is the primary operation. Direct API execution (`scripts/generate_api.py`, single-output raster helper) is a credential-free dry run by default:
 
 ```bash
 python scripts/generate_api.py --prompt-file path/to/prompt.md
 ```
 
-To execute explicitly:
+To execute explicitly against the OpenAI Images API (requires `--execute`, the optional `openai` SDK, and `OPENAI_API_KEY`):
 
 ```bash
 pip install -e .[api]
 export OPENAI_API_KEY=...
-export AIPF_DIRECT_API=1
 python scripts/generate_api.py --prompt-file path/to/prompt.md --execute --metadata-output generation.json
 ```
 
-V3.3 targets `gpt-image-2` first and records the dated model snapshot when known. Unsupported parameters are not invented.
+The single canonical adapter record is `references/core/gpt_image_2_adapter.json` (also packaged inside installed wheels and loaded via `aipf.resources.load_resource_json` when no explicit `--root` or source checkout is present; filename retained for compatibility):
+
+- **Active models:** `gpt-image-2.6-sunburst` (default for new direct-API requests) and `gpt-image-2.6-flare` (explicitly selectable). No published dated snapshots exist for `gpt-image-2.6-*` as of `2026-12-16`.
+- **Deprecated legacy transition models** (announced API shutdown `2027-02-10`): `gpt-image-2` and `gpt-image-2-2026-04-21`. Explicitly requested legacy IDs are preserved without silent substitution (a deprecation warning is emitted to `stderr` and metadata).
+- **Rejected / not admitted:** `gpt-image-2.5` aliases and snapshots, retired GPT-Image-1.x IDs, and unknown future IDs fail closed before any network call.
+- **Supported raster features:** `generate` (no `--image`) and `edit` (`1..16` readable `--image` files); presets (`auto`, `1024x1024`, `1536x1024`, `1024x1536`) or symmetric custom `WIDTHxHEIGHT` (multiples of `16`, neither edge `> 3840`, aspect ratio `1:3`–`3:1`, `655,360`–`8,294,400` total pixels, never rounded); `quality` (`low`/`medium`/`high`/`auto`, plus `xhigh`/`max` on `2.6` only); optional `complexity` (`low`/`medium`/`high` on `2.6` only); raster `output_format` (`png`/`webp`/`jpeg`); `background` (`transparent`/`opaque`/`auto`; `transparent` rejected with `jpeg`); `output_compression` (`0..100`, only when `output_format` is `jpeg` or `webp`).
+- **Unsupported / deferred features:** `svg` and `gif` outputs, markup-guided editing, masks, streaming/partial images, `input_fidelity`, `seed`, automatic model selection/fallback, and multi-output CLI persistence (the CLI persists `data[0]` only; `n` `1..10` is validated in `aipf.model_adapter.normalize_request`).
 
 ## Knowledge layout
 
