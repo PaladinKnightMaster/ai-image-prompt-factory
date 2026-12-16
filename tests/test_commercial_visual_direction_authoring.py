@@ -80,17 +80,10 @@ def test_commercial_visual_direction_guidance_present():
     # No truncated FTC URL
     assert "regarding-substantiation" not in text
     # No private corpus sample identifiers or local absolute paths
-    for forbidden in [
-        "LCC_",
-        "FSC_",
-        "APC_",
-        "GAC_",
-        "LAC_",
-        "OWN_",
-        "D:\\1_PROJECT",
-        "C:\\Users",
-    ]:
+    for forbidden in ["LCC_", "FSC_", "APC_", "GAC_", "LAC_", "OWN_"]:
         assert forbidden not in text, forbidden
+    assert not re.search(r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/](?!/)", text)
+    assert not re.search(r"(?<![A-Za-z0-9_])/(?:Users|home)/", text)
 
     assert (
         PHOTO.is_file()
