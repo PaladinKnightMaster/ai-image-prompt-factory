@@ -190,7 +190,7 @@ Use photographic direction together with—not instead of—future or adjacent s
 | Lifestyle / travel | Environmental balance | Travel composition (deferred) |
 | Product hero / macroish detail | Focus plane + texture light | Material construction mechanisms |
 | Miniature / scale | Scale plane + forced-perspective cues | Miniature research (deferred) |
-| Commercial visual direction | Campaign consistency grids ≠ optical A/B | Commercial Visual Direction (future) |
+| Commercial visual direction | Campaign consistency grids ≠ optical A/B | See `commercial_visual_direction.md` |
 
 **Historical creative modes** govern reconstruction vs cinematic vs editorial vs fine-art *staging labels*. Modern photographic technique is **not** automatically anachronistic for historically informed wardrobe imagery; do not forbid contemporary camera grammar solely because wardrobe is period-informed.
 
