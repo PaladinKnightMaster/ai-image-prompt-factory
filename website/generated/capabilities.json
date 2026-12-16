@@ -8,9 +8,9 @@
     "ArtMethod": 12,
     "TransformationPack": 4,
     "native_runtime": 31,
-    "manual_index": 10,
+    "manual_index": 11,
     "skills": 2,
-    "discovery_entries": 41
+    "discovery_entries": 42
   },
   "native": [
     {
@@ -242,6 +242,12 @@
       "title": "Photographic direction (camera geometry, FOV, focus, motion, comparative authoring)",
       "classification": "SHARED_AUTHORING_GUIDANCE",
       "path": "references/authoring/photographic_direction.md"
+    },
+    {
+      "id": "commercial-visual-direction",
+      "title": "Commercial visual direction (product authority, packaging, construction, typography, campaigns)",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "path": "references/authoring/commercial_visual_direction.md"
     },
     {
       "id": "historical-creative-modes",

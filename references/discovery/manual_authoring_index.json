@@ -274,6 +274,49 @@
       "distribution": "packaged_in_resource_inventory"
     },
     {
+      "id": "commercial-visual-direction",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Commercial visual direction (product authority, packaging, construction, typography, campaigns)",
+      "path": "references/authoring/commercial_visual_direction.md",
+      "index_path": "references/authoring/commercial_visual_direction.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Load conditionally when the brief involves deliberate commercial visual direction, product-reference authority, construction/material storytelling, commercial typography or layout, or multi-asset campaign coordination. Do not assume every product photograph is an advertisement and do not automatically inject brand names, headlines, CTAs, prices, claims, campaign grids, or typography into ordinary product photos, portraits, fine-art, historical, or non-commercial briefs",
+      "applicable_intentions": [
+        "commercial visual direction and product photography systems",
+        "product reference authority, four-tier invariants, and packaging preservation",
+        "material and construction flat-lays, exploded views, and blank callout zones",
+        "commercial typography, poster lockup, type-in-scene, and planned copy space",
+        "advertising layout, editorial covers, banners, lookbooks, and recomposition",
+        "multi-asset campaign consistency, sequential production, and multi-panel grids",
+        "commercial integrity guardrails and eight-gate output review"
+      ],
+      "exclusions": [
+        "ProductPack, AdvertisingPack, TypographyPack, CampaignPack, or compiler/runtime changes",
+        "mandatory commercial overlay on ordinary product photographs, portraits, or fine art",
+        "automatically introducing brand names, headlines, CTAs, prices, or factual claims",
+        "guaranteeing exact product preservation, exact generated text, or cross-generation continuity",
+        "legal advice, trademark clearance, engineering certification, or measured WCAG conformance without measurement"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements photographic-direction, positive-constraints-and-lighting, selective-visual-hierarchy, selective-character-preservation, and multistage-artifact-transform",
+        "Embedded CVD-A through CVD-F templates are MANUAL_AUTHORING illustrations, not PromptRecipe registry entries",
+        "Authoring-layer only; workarounds are scoped to product 3.4.0 / default compiler 3.2.0",
+        "GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTABLISHED; optional CVD-EVAL-Q1 evaluation remains unexecuted"
+      ],
+      "documentation": [
+        "references/authoring/commercial_visual_direction.md",
+        "SKILL.md"
+      ],
+      "evidence_maturity": "shared_authoring_guidance; justified by professional standards, empirical literature, corpus observations, and compiler emission behavior \u2014 GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTABLISHED",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
       "id": "historical-creative-modes",
       "classification": "MANUAL_AUTHORING_REFERENCE",
       "title": "Historical creative modes (reconstruction vs cinematic vs editorial vs fine art)",

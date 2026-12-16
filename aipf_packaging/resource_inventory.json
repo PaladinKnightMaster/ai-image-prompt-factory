@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
-  "file_count": 135,
-  "total_bytes": 586298,
+  "file_count": 136,
+  "total_bytes": 653408,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -375,6 +375,11 @@
       "size": 1472
     },
     {
+      "path": "references/authoring/commercial_visual_direction.md",
+      "sha256": "1df7e2715e7b4b1bd3a1820eac601ff6da01351475b1f9997a3752815adec147",
+      "size": 63977
+    },
+    {
       "path": "references/authoring/examples/multistage/01_living_source_composition.md",
       "sha256": "f8d46a9f2a45824abf73d03b44cfb0d688a64637008ff73639758ebf05d4a7a9",
       "size": 1634
@@ -481,7 +486,7 @@
     },
     {
       "path": "references/authoring/photographic_direction.md",
-      "sha256": "313a71603a75348c05cfd15fe90de1a10ca146e27edbd91294ac1d4fba9225c7",
+      "sha256": "20cca19969079c91fcbba5498c41db9638ead95a28e009b541640d3c0a3d982d",
       "size": 18999
     },
     {
@@ -551,8 +556,8 @@
     },
     {
       "path": "references/discovery/manual_authoring_index.json",
-      "sha256": "1eaaaac6de130c89da5316ea8f5536aa36b6525f838ea03464f2d93b965e79d4",
-      "size": 19189
+      "sha256": "94a31cb89bfcbff6731e9518d3b1c2869e4d23e8b62a8d5902d58e844c8d95bf",
+      "size": 22322
     },
     {
       "path": "references/eras/classical_greek.json",
