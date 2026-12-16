@@ -94,6 +94,35 @@ def test_commercial_visual_direction_guidance_present():
     )
 
 
+def test_focused_hq_coherence_refinements_present():
+    text = GUIDE.read_text(encoding="utf-8")
+    lower = text.lower()
+    for needle in [
+        # CVD-COR-01: whole-prompt coherence
+        "final whole-prompt coherence check",
+        "lint success does not establish semantic coherence",
+        "runtime semantic validator",
+        # CVD-COR-02: campaign asset-specific direction
+        "do not reuse stale `director.*` fields",
+        "incomplete asset-specific instruction reconciliation",
+        "cvd-t05",
+        # CVD-COR-03: optical and manufacturing terminology
+        "do not treat a pale plinth alone as proof",
+        "speculative fictional product-design attributes",
+        "verified manufacturing claims",
+        # CVD-COR-04: commercial claim authority
+        "do not treat user authorization to draft a claim as factual substantiation",
+        "actual verification status",
+        "do not describe unverified claims as independently confirmed",
+        # CVD-COR-05: non-compensatory mandatory output constraints
+        "non-compensatory for mandatory constraints",
+        "cannot compensate for a failed mandatory requirement",
+        "aesthetic quality does not override mandatory constraints",
+    ]:
+        assert needle in lower, needle
+    assert "unless explicitly supplied and authorized" not in lower
+
+
 def test_embedded_commercial_examples_present_and_clean():
     text = GUIDE.read_text(encoding="utf-8")
     for ex_id in ["CVD-A", "CVD-B", "CVD-C", "CVD-D", "CVD-E1", "CVD-E2", "CVD-F"]:

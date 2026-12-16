@@ -73,6 +73,7 @@ Begin with the brief and stop as soon as the deliverable is unambiguous:
   - *Product redesign:* selected structural/surface classes are explicitly placed in Tier 2 while anchors stay in Tier 1.
   - *Speculative product concept:* no real SKU; treat generated form as exploratory visual concept, not a verified manufacturable product.
 - **Appearance is not hidden truth:** do not assert hidden internal construction, alloy/polymer grade, material composition, manufacturing tolerances, or functional performance from visible appearance alone (write “brushed dark-metal appearance,” not “anodized 6061 aluminum”).
+- **Speculative design attributes versus verified manufacturing claims:** distinguish *speculative fictional product-design attributes* (exploratory visual forms, surface appearance cues, or fictional exhibition titles) from *verified manufacturing claims* (asserting how a real or manufacturable object was physically fabricated — e.g., “hand-cast,” “forged,” “hand-blown,” or “CNC-milled”). Even in a fictional brief, describe visible surface appearance unless a specific fabrication method is explicitly verified or clearly framed as a speculative concept attribute rather than an attested production fact.
 - **Intended fidelity versus observable resemblance:** *intended fidelity* is the authoring instruction; *observable resemblance* is what a reviewer actually confirms side-by-side in the output pixels. There is **no exact product-preservation guarantee**.
 
 ---
@@ -96,6 +97,8 @@ Keep lighting, background, and alignment **conditional on the intended commercia
 | **I. Matte, textile, and ceramic** | Grounded with crisp contact silhouette | Three-quarter or overhead depending on drape, ribs, or glaze | Primary weave, flute, or glaze plane sharp | Low-angle grazing/raking directional light to carve weave, paper fiber, grain, or flutes; avoid flat frontal flood | Tactile contrasting surface (linen, limestone, timber); soft natural contact shadow |
 | **J. Food and beverage** | Hero portion slightly forward; optional overhead spread | ~45° diner angle (layers/height), 0° eye-level (tall/stacked), or 90° overhead (flat spreads) | Crisp hero crumb, garnish, or surface; soft secondary depth | Back-side or raking directional light for crumb, sear, translucency, oil sheen, or condensation; crisp wet speculars without chalky washout | Ceramic, linen, or wood props and utensils for scale; honest visible depiction (no invented freshness/health claims) |
 | **K. Apparel and accessory** | Full-body lookbook (consistent scale) or foreground feature emphasis | Standardized hip/chest height for catalog; varied angle for editorial silhouette | Garment construction, seams, or hero accessory sharp | Directional soft light showing drape, seam lines, and fabric transitions; controlled highlights on satin, patent leather, or hardware | Seamless cyclorama for comparison or minimal architecture for campaign; separate garment design from model styling |
+
+> **Optical-topology precision (System H — bright-field vs. dark-field):** Bright-field and dark-field descriptions require coherent **actual background and reflection relationships**, not merely an isolated surface cue. **Bright-field** illumination pairs an actively lit bright backdrop directly behind the translucent subject with dark side flags/absorbers (yielding crisp dark silhouette edges); **dark-field** illumination pairs a dark backdrop directly behind the subject with controlled side or rim illumination (yielding bright silhouette edges). **Do not treat a pale plinth alone as proof of bright-field or dark-field lighting** — a pale plinth placed against a dark backdrop is not bright-field, and requesting “dark-field edge definition” without specifying the dark backdrop and side-rim geometry produces an incoherent optical instruction.
 
 ---
 
@@ -217,11 +220,14 @@ Treat standards as **context- and date-qualified references**, not universal man
 6. **Orientation adaptation** — recompose each format rather than stretching or blindly cropping.
 7. **Final asset verification** — review each asset individually and side-by-side across the set.
 
-### Campaign boundaries
+### Campaign boundaries and asset-specific direction
 
 - **A nine-panel image is not evidence of nine independently controlled production assets.**
 - **However, a grid may be an intentional final deliverable** when requested as such; do **not** prohibit deliberate commercial collage or multi-panel artwork.
 - **Re-anchor identity-critical workflows:** in Mode B and Mode C, re-anchor each asset to the **authoritative original product reference** where appropriate rather than repeatedly treating unverified generated derivatives as canonical.
+- **Independently sufficient per-asset instructions:** retain shared campaign invariants and shared visual language, while actively adapting **camera, focus, background, props, composition, and copy space** to each asset’s specific role and aspect ratio.
+- **Do not reuse stale `director.*` fields across campaign assets** merely because the product and visual language are shared. *(Observed precedent — `CVD-T05`: an environmental `16:9` banner asset requested a three-quarter viewpoint, stone table, companion ceramic cup, left-half copy space, and soft distant wall, yet its appended `director.*` fields repeated Asset 1’s generic `4:5` hero camera and background wording. Classify that pattern as **incomplete asset-specific instruction reconciliation**, not proven compiler malfunction.)*
+- **Keep product-color authority separate from surrounding scene palette** in every campaign asset (see Section 11).
 - **No guarantee of cross-generation continuity.**
 
 ---
@@ -246,7 +252,7 @@ This guide owns the **commercial composition problem** (hierarchy, authority, co
 
 ### Ten classes of factual claims never to fabricate
 
-Never invent any of the following unless explicitly supplied and authorized by the user/brief:
+Never invent any of the following claims. Include a claim only when it is explicitly supplied in the brief — and **do not treat user authorization to draft a claim as factual substantiation**:
 
 1. **Prices, discounts, or promotions** (e.g., currency figures, “50% off,” sale receipts).
 2. **Certifications, seals, or badges** (e.g., “USDA Organic,” “Recyclable,” safety marks).
@@ -261,6 +267,7 @@ Never invent any of the following unless explicitly supplied and authorized by t
 
 ### Integrity discipline and jurisdiction-qualified references
 
+- **Supplied claims, authorization, and verification status are distinct:** never invent factual claims, and never imply that a user or brief’s authorization to include a claim establishes factual substantiation. Always distinguish (1) *supplied claims* (wording/depiction provided in the brief), (2) *stated authorization* (permission to depict or draft that claim), and (3) *actual verification status* (independent evidence substantiating the claim). **Do not describe unverified claims as independently confirmed.**
 - **Fictional concepts versus factual real-product advertising:** keep fictional concepts clearly fictional; never blur a speculative concept into an assertion about a real product. If placeholder contact details are ever unavoidable, mark them clearly fictional (e.g., reserved `555-0100`–`555-0199` / example domains — never real addresses).
 - **Do not automatically attach commercial claims or legal disclaimers** to ordinary images or non-advertising briefs.
 - **Asset-level rights and synthetic provenance:** a tool’s “commercially safe” claim does not clear trademarks, false claims, or unlicensed inputs; code or prompt-text licenses do not automatically license bundled photographs. Do not fabricate camera/lens EXIF capture claims on synthetic images.
@@ -317,6 +324,21 @@ Always **inspect the complete emitted prompt**. Distinguish five text intents:
 - Single `SemanticSpec` files accept free-string `output.aspect_ratio` values (e.g., `4:5`, `16:9`, `2:3`, `9:16`, emitted as `Use a <ratio> composition.`).
 - `PromptRecipe` v1.1 restricts `output.aspect_ratio` variable choices strictly to `{"1:1", "4:5"}` (and variable targets to `director.camera`, `director.light_source`, and `output.aspect_ratio`). Do **not** force unsupported ratios or targets into `PromptRecipe` v1.1 variables; author separate `SemanticSpec` files or manual-authoring prompts for multi-format commercial campaigns.
 
+### Final whole-prompt coherence check (authoring-layer)
+
+Before executing or handing off a compiled or manual prompt, read the **entire assembled prompt end to end** and reconcile all eight elements against one another:
+
+1. **Request prose** — subject, action, props, lighting, background, and copy-space zones.
+2. **Reference responsibilities** — assigned roles (`artifact`, etc.) match the prose; unassigned roles do not contradict preserved product colors or labels.
+3. **Director fields** — `camera`, `background`, `light_source`, `lens`/focus, and any other populated fields agree with the request prose and are tailored to the **current** asset (not copied from an earlier hero or sibling frame).
+4. **Output aspect ratio** — `output.aspect_ratio` matches the framing, crop, and copy-space orientation described in prose.
+5. **Literal text constraints** — preserved existing labels, requested added strings, and “no new text” (versus “no visible text”) clauses are consistent across prose and `output.text_in_image` (with no hidden exclusive-clause conflict).
+6. **Product invariants** — Tier-1 properties are stated cleanly and are not contradicted by staging, optical, or finish instructions.
+7. **Commercial hierarchy** — product dominance, reading order, and reserved zones align across prose and framing.
+8. **Final emitted prompt** — check the actual compiled string verbatim for stale boilerplate, contradictory clauses, or leaked internal metadata.
+
+**Lint success does not establish semantic coherence.** This is a manual authoring-layer inspection step; **do not assume or introduce a runtime semantic validator**.
+
 ### Provider-specific capability separation (non-durable note)
 
 Durable commercial direction above does not depend on one model snapshot. In `3.4.0`, `references/core/gpt_image_2_adapter.json` (last verified `2026-10-27`) lists only `gpt-image-2` and `gpt-image-2-2026-04-21` as verified execution targets (with custom sizes in multiples of 16 between `1:3` and `3:1`). Newer provider releases — such as OpenAI `gpt-image-2.5` and `gpt-image-2.6` (Nov 4, 2026, documented with `complexity`, markup-guided edits, and `output_format: "svg"` static vector XML) — evolve separately. Check active provider documentation before execution; do not assume this repository’s adapter has been updated without inspecting it.
@@ -327,7 +349,15 @@ Durable commercial direction above does not depend on one model snapshot. In `3.
 
 Inspect **observed output pixels** independently of aesthetic attractiveness. Do **not** treat visual polish alone as evidence of commercial effectiveness, and do **not** claim consumer conversion, product performance, or regulatory compliance from image appearance.
 
-**Scoring rubric (per gate):** `0` = fail · `1` = major correction required · `2` = acceptable after minor correction · `3` = ready for this gate. A `0` on **Gate 1 (product/reference)**, **Gate 5 (exact required text)**, or **Gate 8 (integrity/claims/IP)** blocks release regardless of aesthetic score. *(Consolidates the eight-gate commercial review model: Identity, Material, Communication, Typography, Campaign, Production, Artifact, and Integrity, with lighting/camera coherence elevated to Gate 4 and integrity plus artifacts paired in Gate 8.)*
+**Scoring rubric (per gate) — non-compensatory for mandatory constraints:** `0` = fail · `1` = major correction required · `2` = acceptable after minor correction · `3` = ready for this gate. **High scores in other categories cannot compensate for a failed mandatory requirement.** Examples of mandatory requirements (when specified by the brief or integrity rules) include:
+
+- **Required product geometry** (Gate 1)
+- **Required label content** (Gate 1 / Gate 5)
+- **Exact text** (Gate 5)
+- **Prohibited fabricated claims** (Gate 8)
+- **Required format** (Gate 6 — e.g., target aspect ratio or deliverable mode)
+
+Where any requirement is mandatory, treat its failure as an **explicit rejection or correction requirement** — regardless of total points or scores elsewhere. **Aesthetic quality does not override mandatory constraints.** *(Consolidates the eight-gate commercial review model: Identity, Material, Communication, Typography, Campaign, Production, Artifact, and Integrity, with lighting/camera coherence elevated to Gate 4 and integrity plus artifacts paired in Gate 8.)*
 
 | Gate | Core checks (separate *intended* from *observed*) |
 |---|---|
@@ -379,18 +409,18 @@ Vertical graphic-design exhibition poster concept for the original fictional Ald
 ```
 
 ### `CVD-E` — Coordinated two-asset campaign (Mode B, independently sufficient)
-- *Classification:* `MANUAL_AUTHORING` · *Suggested route if compiling:* `reference_transform` (two **separate** `SemanticSpec` files; `PromptRecipe` v1.1 cannot sweep `16:9`) · *Shared anchor:* `REF_TIDE_01` (`artifact` only) — both assets re-anchor directly to `REF_TIDE_01`, not to each other.
+- *Classification:* `MANUAL_AUTHORING` · *Suggested route if compiling:* `reference_transform` (two **separate** `SemanticSpec` files; `PromptRecipe` v1.1 cannot sweep `16:9`) · *Shared anchor:* `REF_TIDE_01` (`artifact` only) — both assets re-anchor directly to `REF_TIDE_01`, not to each other. · *Director & palette note:* tailor `director.*` (`camera`, `background`, focus, framing) **independently** for each asset (do not copy `CVD-E1`'s `director.*` into `CVD-E2`), and keep the product’s own colors tied to `artifact` rather than granting `REF_TIDE_01` scene-wide `palette` authority.
 
 **`CVD-E1` — Asset 1 of 2: Hero (`4:5`)**
 
 ```text
-Commercial hero photograph for the original fictional Tideglass ribbed insulated carafe, using REF_TIDE_01 as the authoritative product reference. Preserve the exact carafe silhouette, vertical rib geometry, spout and handle proportions, lid fit, satin sea-glass finish, product colors, and any existing minimal mark shown in REF_TIDE_01. Campaign visual language: honed pale limestone surface, quiet soft cool coastal daylight from camera-left, restrained matte mineral background, clean contemporary color discipline, and calm figure-ground separation. Place the carafe upright on the limestone plinth slightly right of center at roughly 50 percent frame height, leaving a clean, low-complexity left-third copy space. Eye-level rectilinear framing, sharp front-to-back focus on the carafe ribs and silhouette, gentle controlled highlight strip along the satin surface. Preserve any existing mark on REF_TIDE_01 and add no new text, headlines, prices, badges, or extra brand marks. Use a 4:5 composition.
+Commercial hero photograph for the original fictional Tideglass ribbed insulated carafe, using REF_TIDE_01 as the authoritative product reference. Preserve the exact carafe silhouette, vertical rib geometry, spout and handle proportions, lid fit, satin sea-glass finish, the product's own colors as part of the referenced object (distinct from the surrounding scene palette), and any existing minimal mark shown in REF_TIDE_01. Campaign visual language: honed pale limestone surface, quiet soft cool coastal daylight from camera-left, restrained matte mineral background, clean contemporary color discipline, and calm figure-ground separation. Place the carafe upright on the limestone plinth slightly right of center at roughly 50 percent frame height, leaving a clean, low-complexity left-third copy space. Eye-level rectilinear framing, sharp front-to-back focus on the carafe ribs and silhouette, gentle controlled highlight strip along the satin surface. Preserve any existing mark on REF_TIDE_01 and add no new text, headlines, prices, badges, or extra brand marks. Use a 4:5 composition.
 ```
 
 **`CVD-E2` — Asset 2 of 2: Wide environmental banner (`16:9`)**
 
 ```text
-Wide commercial environmental banner photograph for the original fictional Tideglass ribbed insulated carafe, using REF_TIDE_01 directly as the authoritative product reference. Preserve the exact carafe silhouette, vertical rib geometry, spout and handle proportions, lid fit, satin sea-glass finish, product colors, and any existing minimal mark shown in REF_TIDE_01. Shared campaign visual language: honed pale limestone table surface, quiet soft cool coastal daylight entering from camera-left, pale plaster-and-mineral palette, and clean contemporary color discipline. Recompose specifically for a wide horizontal frame: place the carafe in the right-third zone on the pale limestone table beside one simple unmarked ceramic tumbler, keeping the entire left half a calm, softly defocused expanse of pale sunlit plaster wall as generous production copy space. Natural eye-level three-quarter viewpoint with moderate field of view, sharp focus on the carafe, gentle natural softness in the distant wall. Preserve any existing mark on REF_TIDE_01 and add no new text, headlines, prices, badges, or extra brand marks. Use a 16:9 composition.
+Wide commercial environmental banner photograph for the original fictional Tideglass ribbed insulated carafe, using REF_TIDE_01 directly as the authoritative product reference. Preserve the exact carafe silhouette, vertical rib geometry, spout and handle proportions, lid fit, satin sea-glass finish, the product's own colors as part of the referenced object (distinct from the surrounding scene palette), and any existing minimal mark shown in REF_TIDE_01. Shared campaign visual language: honed pale limestone table surface, quiet soft cool coastal daylight entering from camera-left, pale plaster-and-mineral surrounding scene palette, and clean contemporary color discipline. Recompose specifically for a wide horizontal frame: place the carafe in the right-third zone on the pale limestone table beside one simple unmarked ceramic tumbler, keeping the entire left half a calm, softly defocused expanse of pale sunlit plaster wall as generous production copy space. Natural eye-level three-quarter viewpoint with moderate field of view, sharp focus on the carafe, gentle natural softness in the distant wall. Preserve any existing mark on REF_TIDE_01 and add no new text, headlines, prices, badges, or extra brand marks. Use a 16:9 composition.
 ```
 
 ### `CVD-F` — Type-in-scene (`MECH-COMMERCIAL-TYPE-IN-SCENE`)
