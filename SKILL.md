@@ -11,10 +11,10 @@ Turn a short request into a **traceable visual production brief**, not a keyword
 
 ## Runtime sequence
 
-1. **Task Classifier** — choose one primary route from `references/routes/registry.json`.
+1. **Task Classifier (advisory)** — when no valid route is explicitly supplied, `aipf classify` / `src/aipf/classifier.py` may suggest one primary route from `references/routes/registry.json` using English-oriented keyword/phrase rules in `references/core/task_classifier.json`. Compilation does **not** call the classifier. Explicit user routes outrank suggestions. Route `loads` tokens are advisory metadata mapped in `references/routes/loads_map.json` (not a runtime layout/evaluation engine).
 2. **Explicit Parameter Lock** — preserve user-specified facts unless unsafe/impossible.
 3. **Reference Role Assignment** — assign only explicit roles from `references/core/reference_roles.json`.
-4. **Route Selection** — load one primary route plus only necessary overlays.
+4. **Route Selection** — choose one primary route plus only necessary overlays; do not invent native layout rendering from the advisory `layout` token.
 5. **Context Detection** — load relevant era/site/genre pack(s), never all packs.
 6. **Evidence Retrieval** — use `evidence/registry.json` to load only routed claim sets; keep source, claim, interpretation, and prompt implication separate.
 7. **Compatibility Audit** — apply mode-sensitive evidence decisions and preserve uncertainty.

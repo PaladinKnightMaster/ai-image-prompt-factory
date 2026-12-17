@@ -4,5 +4,6 @@
   "loads": [
     "layout"
   ],
-  "logic": "Treat layout hierarchy and exact text as first-class locks."
+  "logic": "Treat layout hierarchy and exact text as first-class locks.",
+  "loads_notes": "Token layout is advisory only; resolves via references/routes/loads_map.json to shared-authoring commercial visual direction. No native layout rendering subsystem."
 }

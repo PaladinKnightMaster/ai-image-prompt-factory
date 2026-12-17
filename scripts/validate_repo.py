@@ -48,6 +48,62 @@ def check_registry_targets(errors):
         walk(obj)
 
 
+def check_route_loads(errors):
+    """Validate advisory route loads tokens against references/routes/loads_map.json.
+
+    Route declarations remain advisory metadata (not runtime-loaded by the compiler).
+    Every declared loads token must resolve through the map to an existing path.
+    Unknown tokens and missing mapped paths are errors. Legitimate nonuniform
+    locations (artifacts/, evaluation/) are supported via the map.
+    """
+    map_rel = 'references/routes/loads_map.json'
+    map_path = ROOT / map_rel
+    if not map_path.exists():
+        errors.append(f'{map_rel}: missing route loads map')
+        return
+    try:
+        loads_map = json.loads(map_path.read_text(encoding='utf-8'))
+    except Exception as e:
+        errors.append(f'{map_rel}: invalid JSON: {e}')
+        return
+    tokens = loads_map.get('tokens')
+    if not isinstance(tokens, dict) or not tokens:
+        errors.append(f'{map_rel}: tokens mapping missing or empty')
+        return
+    for token, meta in tokens.items():
+        if not isinstance(meta, dict) or 'path' not in meta:
+            errors.append(f'{map_rel}: token {token!r} missing path metadata')
+            continue
+        target = ROOT / meta['path']
+        if not target.exists():
+            errors.append(f'{map_rel}: token {token!r} maps to missing path {meta["path"]}')
+    reg = load_json('references/routes/registry.json')
+    seen_ids = set()
+    for row in reg.get('routes', []):
+        rid = row.get('id')
+        if rid in seen_ids:
+            errors.append(f'references/routes/registry.json: duplicate route id {rid}')
+        seen_ids.add(rid)
+        path = row.get('path')
+        if not path or not (ROOT / path).exists():
+            errors.append(f'references/routes/registry.json: missing route file for {rid}: {path}')
+            continue
+        try:
+            route_obj = json.loads((ROOT / path).read_text(encoding='utf-8'))
+        except Exception as e:
+            errors.append(f'{path}: invalid JSON: {e}')
+            continue
+        if route_obj.get('id') and rid and route_obj.get('id') != rid:
+            errors.append(f'{path}: id {route_obj.get("id")!r} contradicts registry id {rid!r}')
+        for token in route_obj.get('loads', []):
+            if token not in tokens:
+                errors.append(f'{path}: unknown loads token {token!r} (not in {map_rel})')
+                continue
+            target = ROOT / tokens[token]['path']
+            if not target.exists():
+                errors.append(f'{path}: loads token {token!r} resolves to missing {tokens[token]["path"]}')
+
+
 def check_modules(errors):
     pairs=[
       ('references/eras/registry.json','data/schemas/era_pack.schema.json','packs'),
@@ -235,7 +291,7 @@ def main():
         frozen_degraded_amendment()
     except (ValueError, OSError) as exc:
         errors.append(f'EXP-019 recovery addendum: {exc}')
-    json_count=check_json_files(errors); check_schemas(errors); check_registry_targets(errors); check_modules(errors); check_evaluation_example(errors)
+    json_count=check_json_files(errors); check_schemas(errors); check_registry_targets(errors); check_route_loads(errors); check_modules(errors); check_evaluation_example(errors)
     sources,claims,relationships=check_evidence(errors)
     golden,compiled,reg_cases=check_cases(errors)
     corpus_assets,unique_hashes,dup_extra=check_corpus(errors)
