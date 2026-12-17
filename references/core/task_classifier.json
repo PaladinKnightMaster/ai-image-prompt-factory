@@ -1,7 +1,7 @@
 {
   "id": "task-classifier-v3.1",
-  "version": "3.1.0",
-  "role": "Advisory route suggestion for aipf classify. Compilation does not invoke the classifier. Explicit user-supplied valid routes outrank classifier suggestions.",
+  "version": "3.1.1",
+  "role": "Lightweight advisory route suggestion for aipf classify only. Compilation does not invoke the classifier. Explicit user-supplied valid routes outrank classifier suggestions. Not a general NLU system.",
   "language_scope": "English-oriented keyword/phrase matching with common English loanwords (e.g. hanfu, ukiyo-e). Non-English text without those tokens is not classified into specialized routes.",
   "primary_routes": [
     "new_generation",
@@ -14,15 +14,16 @@
     "evaluation_revision"
   ],
   "decision_order": [
-    "If the user clearly asks to evaluate/revise an existing generated output, choose evaluation_revision.",
-    "If the dominant challenge is multi-panel/layout/text hierarchy (poster, grid, storyboard, flat-lay, layout), choose storyboard_or_grid or design_layout.",
-    "If the requested final thing is a physical artifact (statue, bust, relief, vessel, tile) and a reference or transform verb is present, choose artifact_transform.",
-    "If a living subject is being placed in a bounded historical period (era keyword + living-subject cues), choose historical_portrait.",
+    "If the user clearly asks to evaluate/revise an existing generated output (evaluate this… / evaluate and revise this…), choose evaluation_revision — not teaching/create-about-evaluation briefs.",
+    "If the dominant challenge is output-level multi-panel/layout/text hierarchy (poster, storyboard, N-panel / NxN grid, flat-lay, layout), choose storyboard_or_grid or design_layout — not scene objects that merely look like a grid.",
+    "If the requested final representation is a physical artifact via into-transform language (turn/transform into…), choose artifact_transform — not make-me object creation or incidental props beside a person.",
+    "If a living subject is being placed in a bounded historical period (era phrase/token + living-subject cues; not song/roman-serif/roman-inspired alone), choose historical_portrait.",
     "If a pictorial/craft method is the main transformation, choose reference_transform when a reference is present, otherwise art_style_transform.",
     "If a reference image is being changed while remaining an image/photo/illustration, or generic edit/transform verbs apply, choose reference_transform.",
-    "Otherwise choose new_generation (including historical-era object still-life without living-subject cues)."
+    "Otherwise choose new_generation."
   ],
   "explicit_route_authority": "Never automatically override an explicitly supplied valid route.",
-  "ambiguity_policy": "When request information cannot reliably distinguish categories, prefer conservative new_generation or the more specific matched category above. No confidence scores or automatic multi-route resolution.",
+  "ambiguity_policy": "When request information cannot reliably distinguish categories, prefer conservative new_generation or the more specific matched category above. Remaining ambiguity is for agent/LLM interpretation. No confidence scores.",
+  "route_loads_map": "references/routes/loads_map.json is repository-only validation metadata; not a runtime or wheel dependency.",
   "rule": "Choose one primary route. Era/site/genre and art-method modules are context, not competing primary routes."
 }

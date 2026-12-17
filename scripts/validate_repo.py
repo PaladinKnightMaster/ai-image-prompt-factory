@@ -71,13 +71,32 @@ def check_route_loads(errors):
         errors.append(f'{map_rel}: tokens mapping missing or empty')
         return
     for token, meta in tokens.items():
-        if not isinstance(meta, dict) or 'path' not in meta:
+        if not isinstance(meta, dict):
+            errors.append(f'{map_rel}: token {token!r} metadata must be an object')
+            continue
+        if 'path' not in meta or not isinstance(meta.get('path'), str) or not meta['path']:
             errors.append(f'{map_rel}: token {token!r} missing path metadata')
             continue
+        kind = meta.get('kind')
+        if kind is not None and kind not in {'file', 'directory'}:
+            errors.append(f'{map_rel}: token {token!r} has invalid kind {kind!r}')
         target = ROOT / meta['path']
         if not target.exists():
             errors.append(f'{map_rel}: token {token!r} maps to missing path {meta["path"]}')
-    reg = load_json('references/routes/registry.json')
+            continue
+        if kind == 'file' and not target.is_file():
+            errors.append(f'{map_rel}: token {token!r} kind=file but path is not a file: {meta["path"]}')
+        if kind == 'directory' and not target.is_dir():
+            errors.append(f'{map_rel}: token {token!r} kind=directory but path is not a directory: {meta["path"]}')
+    reg_path = ROOT / 'references' / 'routes' / 'registry.json'
+    if not reg_path.exists():
+        errors.append('references/routes/registry.json: missing')
+        return
+    try:
+        reg = json.loads(reg_path.read_text(encoding='utf-8'))
+    except Exception as e:
+        errors.append(f'references/routes/registry.json: invalid JSON: {e}')
+        return
     seen_ids = set()
     for row in reg.get('routes', []):
         rid = row.get('id')
@@ -95,13 +114,26 @@ def check_route_loads(errors):
             continue
         if route_obj.get('id') and rid and route_obj.get('id') != rid:
             errors.append(f'{path}: id {route_obj.get("id")!r} contradicts registry id {rid!r}')
-        for token in route_obj.get('loads', []):
+        loads = route_obj.get('loads', [])
+        if loads is None:
+            loads = []
+        if not isinstance(loads, list):
+            errors.append(f'{path}: loads must be a list')
+            continue
+        for token in loads:
+            if not isinstance(token, str):
+                errors.append(f'{path}: loads entries must be strings, got {type(token).__name__}')
+                continue
             if token not in tokens:
                 errors.append(f'{path}: unknown loads token {token!r} (not in {map_rel})')
                 continue
-            target = ROOT / tokens[token]['path']
+            tok_meta = tokens[token]
+            if not isinstance(tok_meta, dict) or 'path' not in tok_meta:
+                errors.append(f'{path}: loads token {token!r} has invalid map metadata')
+                continue
+            target = ROOT / tok_meta['path']
             if not target.exists():
-                errors.append(f'{path}: loads token {token!r} resolves to missing {tokens[token]["path"]}')
+                errors.append(f'{path}: loads token {token!r} resolves to missing {tok_meta["path"]}')
 
 
 def check_modules(errors):

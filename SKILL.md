@@ -11,7 +11,7 @@ Turn a short request into a **traceable visual production brief**, not a keyword
 
 ## Runtime sequence
 
-1. **Task Classifier (advisory)** — when no valid route is explicitly supplied, `aipf classify` / `src/aipf/classifier.py` may suggest one primary route from `references/routes/registry.json` using English-oriented keyword/phrase rules in `references/core/task_classifier.json`. Compilation does **not** call the classifier. Explicit user routes outrank suggestions. Route `loads` tokens are advisory metadata mapped in `references/routes/loads_map.json` (not a runtime layout/evaluation engine).
+1. **Task Classifier (advisory)** — when no valid route is explicitly supplied, `aipf classify` / `src/aipf/classifier.py` may suggest one primary route from `references/routes/registry.json` using lightweight English-oriented heuristics in `references/core/task_classifier.json`. Compilation does **not** call the classifier. Explicit user routes outrank suggestions. This is not general NLU. Route `loads` tokens are advisory; `references/routes/loads_map.json` is **repository-only** validation metadata (not packaged; not a runtime dependency).
 2. **Explicit Parameter Lock** — preserve user-specified facts unless unsafe/impossible.
 3. **Reference Role Assignment** — assign only explicit roles from `references/core/reference_roles.json`.
 4. **Route Selection** — choose one primary route plus only necessary overlays; do not invent native layout rendering from the advisory `layout` token.

@@ -1,8 +1,10 @@
 {
   "id": "route-loads-map-v1",
-  "version": "1.0.0",
-  "purpose": "Explicit advisory mapping from route declaration loads tokens to existing repository resources. Route JSON loads arrays are agent/advisory metadata; the base compiler does not runtime-load these tokens.",
-  "consumption": "advisory_metadata_and_agent_documentation_only",
+  "version": "1.0.1",
+  "purpose": "Explicit advisory mapping from route declaration loads tokens to existing repository resources. Used by scripts/validate_repo.py check_route_loads only.",
+  "consumption": "advisory_metadata_and_repository_validation_only",
+  "distribution": "repository_only",
+  "distribution_notes": "Not packaged into installed wheels. Runtime aipf/compiler does not load this map. Installed authoring workflows must not depend on it. evaluation/ remains a repository-root directory outside packaged knowledge. layout resolves to shared-authoring commercial visual direction only as conditional advisory reading for commercial layout briefs — not automatic enrichment for historical storyboards, fine-art multi-panel work, or unrelated educational layouts.",
   "tokens": {
     "core": {
       "path": "references/core",
@@ -46,13 +48,13 @@
       "path": "references/authoring/commercial_visual_direction.md",
       "kind": "file",
       "status": "resolved_advisory",
-      "notes": "No native layout compiler subsystem. Token resolves to existing shared-authoring commercial visual direction guidance (layout/typography/campaign). Also see references/core/parameter_locks.json hard-lock example layout/text. Do not advertise native layout rendering semantics."
+      "notes": "Conditional commercial shared-authoring guidance only. Do not automatically inject into historical storyboards, fine-art multi-panel compositions, or unrelated educational layouts. No native layout compiler subsystem."
     },
     "evaluation": {
       "path": "evaluation",
       "kind": "directory",
       "status": "resolved",
-      "notes": "Repo-root evaluation/ directory (outside references/)."
+      "notes": "Repo-root evaluation/ directory (outside references/; repository-only, not a wheel package resource)."
     }
   }
 }
