@@ -219,6 +219,9 @@ def check_v32_artifacts(errors):
             continue
         if posix.startswith('cases/') and rel.name.startswith('output'):
             continue
+        # Offline synthetic raster fixtures for executor format-signature tests only.
+        if posix.startswith('tests/fixtures/raster/'):
+            continue
         raw.append(x)
     if raw: errors.append('raw internal/public raster assets unexpectedly present: '+', '.join(str(x.relative_to(ROOT)) for x in raw[:5]))
     return len(pats),sum(x.get('compiler_usage',{}).get('compiler_eligible',False) for x in pats),inv['count'],inv['executed'],br['candidate_count'],br['golden_count']
