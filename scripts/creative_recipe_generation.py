@@ -23,6 +23,7 @@ from aipf.creative_provenance import (
     verify_chatgpt_web_manual,
     verify_recipe_generation_bundle,
 )
+from aipf.model_adapter import DEFAULT_MODEL_ID
 from aipf.private_gallery_candidate import (
     create_private_gallery_candidate,
     refresh_private_gallery_preview,
@@ -208,7 +209,7 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     p.add_argument("--bindings", help="Optional v1.1 bindings JSON object")
-    p.add_argument("--model", default="gpt-image-2")
+    p.add_argument("--model", default=DEFAULT_MODEL_ID)
     p.add_argument("--model-snapshot", default=None)
     p.add_argument(
         "--model-snapshot-explicit",
@@ -216,7 +217,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Treat --model-snapshot as an explicit declaration",
     )
     p.add_argument("--size", default="auto")
-    p.add_argument("--quality", choices=["low", "medium", "high", "auto"], default="auto")
+    p.add_argument(
+        "--quality",
+        choices=["low", "medium", "high", "xhigh", "max", "auto"],
+        default="auto",
+    )
     p.add_argument("--background", choices=["transparent", "opaque", "auto"])
     p.add_argument(
         "--prompt-profile",

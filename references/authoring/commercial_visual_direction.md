@@ -341,7 +341,7 @@ Before executing or handing off a compiled or manual prompt, read the **entire a
 
 ### Provider-specific capability separation (non-durable note)
 
-Durable commercial direction above does not depend on one model snapshot. In `3.4.0`, `references/core/gpt_image_2_adapter.json` (last verified `2026-10-27`) lists only `gpt-image-2` and `gpt-image-2-2026-04-21` as verified execution targets (with custom sizes in multiples of 16 between `1:3` and `3:1`). Newer provider releases — such as OpenAI `gpt-image-2.5` and `gpt-image-2.6` (Nov 4, 2026, documented with `complexity`, markup-guided edits, and `output_format: "svg"` static vector XML) — evolve separately. Check active provider documentation before execution; do not assume this repository’s adapter has been updated without inspecting it.
+Durable commercial direction above does not depend on one model snapshot. Consult `references/core/gpt_image_2_adapter.json` (and active provider documentation) for the currently admitted execution targets — including active `gpt-image-2.6-sunburst` / `gpt-image-2.6-flare` and deprecated legacy `gpt-image-2` transition IDs — and supported raster parameters. Provider-specific extensions outside the raster adapter contract (such as vector `svg`, animated `gif`, or markup-guided edits) evolve separately and are not assumed supported without inspecting the adapter.
 
 ---
 

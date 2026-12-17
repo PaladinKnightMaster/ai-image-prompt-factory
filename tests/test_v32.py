@@ -99,6 +99,8 @@ def test_public_repo_contains_no_raw_internal_images():
         Path('website') / 'assets' / 'creative',
         Path('website') / 'generated' / 'assets' / 'creative',
         Path('cases'),
+        # Offline synthetic fixtures for provider executor format-signature tests only.
+        Path('tests') / 'fixtures' / 'raster',
     }
     imgs = [p for p in ROOT.rglob('*') if p.suffix.lower() in {'.jpg', '.jpeg', '.png', '.webp'}]
     offenders = []
