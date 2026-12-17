@@ -11,10 +11,10 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
-import httpx
 import pytest
 
 openai = pytest.importorskip("openai")
+httpx = pytest.importorskip("httpx")
 
 from aipf.model_adapter import (  # noqa: E402
     EXECUTOR_MAX_RETRIES,
