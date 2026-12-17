@@ -1,0 +1,60 @@
+{
+  "id": "route-loads-map-v1",
+  "version": "1.0.1",
+  "purpose": "Explicit advisory mapping from route declaration loads tokens to existing repository resources. Used by scripts/validate_repo.py check_route_loads only.",
+  "consumption": "advisory_metadata_and_repository_validation_only",
+  "distribution": "repository_only",
+  "distribution_notes": "Not packaged into installed wheels. Runtime aipf/compiler does not load this map. Installed authoring workflows must not depend on it. evaluation/ remains a repository-root directory outside packaged knowledge. layout resolves to shared-authoring commercial visual direction only as conditional advisory reading for commercial layout briefs — not automatic enrichment for historical storyboards, fine-art multi-panel work, or unrelated educational layouts.",
+  "tokens": {
+    "core": {
+      "path": "references/core",
+      "kind": "directory",
+      "status": "resolved",
+      "notes": "Core reference directory for new_generation advisory loading."
+    },
+    "reference_roles": {
+      "path": "references/core/reference_roles.json",
+      "kind": "file",
+      "status": "resolved"
+    },
+    "identity_modes": {
+      "path": "references/core/identity_modes.json",
+      "kind": "file",
+      "status": "resolved"
+    },
+    "body_modes": {
+      "path": "references/core/body_modes.json",
+      "kind": "file",
+      "status": "resolved"
+    },
+    "historical_strictness": {
+      "path": "references/core/historical_strictness.json",
+      "kind": "file",
+      "status": "resolved"
+    },
+    "artifact_forms": {
+      "path": "references/artifacts/forms.json",
+      "kind": "file",
+      "status": "resolved",
+      "notes": "Non-uniform location under references/artifacts/."
+    },
+    "artifact_states": {
+      "path": "references/artifacts/states.json",
+      "kind": "file",
+      "status": "resolved",
+      "notes": "Non-uniform location under references/artifacts/."
+    },
+    "layout": {
+      "path": "references/authoring/commercial_visual_direction.md",
+      "kind": "file",
+      "status": "resolved_advisory",
+      "notes": "Conditional commercial shared-authoring guidance only. Do not automatically inject into historical storyboards, fine-art multi-panel compositions, or unrelated educational layouts. No native layout compiler subsystem."
+    },
+    "evaluation": {
+      "path": "evaluation",
+      "kind": "directory",
+      "status": "resolved",
+      "notes": "Repo-root evaluation/ directory (outside references/; repository-only, not a wheel package resource)."
+    }
+  }
+}

@@ -4,5 +4,6 @@
   "loads": [
     "layout"
   ],
-  "logic": "Lock panel count, continuity, per-panel action and camera progression."
+  "logic": "Lock panel count, continuity, per-panel action and camera progression.",
+  "loads_notes": "Token layout is advisory only; resolves via references/routes/loads_map.json to shared-authoring commercial visual direction. No native panel/storyboard rendering subsystem."
 }
