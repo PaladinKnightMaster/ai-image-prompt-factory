@@ -28,7 +28,15 @@ from aipf.model_adapter import (
     materialize_sdk_kwargs,
     normalize_request,
     persist_api_result,
+    resolve_cli_output_path,
+    sniff_raster_format,
 )
+
+FIXTURES = ROOT / "tests" / "fixtures" / "raster"
+
+
+def _fixture_bytes(name: str) -> bytes:
+    return (FIXTURES / name).read_bytes()
 
 
 def _load_generate_api():
@@ -77,7 +85,7 @@ class FakeClient:
 
 def test_adapter_record_loads_and_lists_verified_targets():
     adapter = load_gpt_image_2_adapter()
-    assert adapter["version"] == "2.0.0"
+    assert adapter["version"] == "2.0.1"
     assert adapter["model"] == "gpt-image-2.6-sunburst"
     assert DEFAULT_MODEL_ID == "gpt-image-2.6-sunburst"
     assert set(ACTIVE_MODEL_IDS) == {"gpt-image-2.6-sunburst", "gpt-image-2.6-flare"}
@@ -496,7 +504,8 @@ class _RecordingClient:
 
 def _install_fake_openai(monkeypatch, client):
     fake = types.ModuleType("openai")
-    fake.OpenAI = lambda: client
+    # Accept OpenAI(**kwargs) including max_retries=0 from build_openai_client.
+    fake.OpenAI = lambda **_kwargs: client
     monkeypatch.setitem(sys.modules, "openai", fake)
     return fake
 
@@ -585,8 +594,9 @@ def test_cli_mocked_generate_keeps_provider_verified_null(monkeypatch, tmp_path,
     gen = _load_generate_api()
     monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-real")
     monkeypatch.delenv("OPENAI_IMAGE_MODEL_SNAPSHOT", raising=False)
+    png = _fixture_bytes("valid_1x1.png")
     result = SimpleNamespace(
-        data=[SimpleNamespace(b64_json=base64.b64encode(b"PNGDATA").decode("ascii"), url=None)]
+        data=[SimpleNamespace(b64_json=base64.b64encode(png).decode("ascii"), url=None)]
     )
     client = _RecordingClient(result)
     _install_fake_openai(monkeypatch, client)
@@ -606,7 +616,8 @@ def test_cli_mocked_generate_keeps_provider_verified_null(monkeypatch, tmp_path,
     assert printed["metadata"]["generation_completed"] is True
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     assert meta["provider_verified_model_id"] is None
-    assert out.read_bytes() == b"PNGDATA"
+    assert out.read_bytes() == png
+    assert sniff_raster_format(out.read_bytes()) == "png"
 
 
 def test_cli_url_only_output_exits_nonzero_incomplete(monkeypatch, tmp_path):
@@ -641,8 +652,9 @@ def test_cli_multiple_images_sdk_handle_list_shape(monkeypatch, tmp_path, capsys
     monkeypatch.setenv("OPENAI_API_KEY", "test-key-not-real")
     a = _write_png(tmp_path / "a.png")
     b = _write_png(tmp_path / "b.png")
+    png = _fixture_bytes("valid_1x1.png")
     result = SimpleNamespace(
-        data=[SimpleNamespace(b64_json=base64.b64encode(b"EDIT").decode("ascii"), url=None)]
+        data=[SimpleNamespace(b64_json=base64.b64encode(png).decode("ascii"), url=None)]
     )
     client = _RecordingClient(result)
     _install_fake_openai(monkeypatch, client)
@@ -658,7 +670,7 @@ def test_cli_multiple_images_sdk_handle_list_shape(monkeypatch, tmp_path, capsys
     assert call["_image_kind"] == "list"
     assert call["_image_count"] == 2
     assert call["_image_are_binary_io"] is True
-    assert out.read_bytes() == b"EDIT"
+    assert out.read_bytes() == png
     # Also verify materialize_sdk_kwargs shape independently.
     req = normalize_request(
         prompt="edit many",
@@ -1065,9 +1077,10 @@ def test_matrix_q_r_cli_dry_run_and_mocked_v26_execute(monkeypatch, tmp_path, ca
     # R: mocked edit execution with Sunburst default (no network).
     ref = _write_png(tmp_path / "ref.png")
     out_file = tmp_path / "out.webp"
+    webp = _fixture_bytes("valid_1x1.webp")
     monkeypatch.setenv("OPENAI_API_KEY", "synthetic-test-token")
     client = _RecordingClient(
-        SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(b"WEBP").decode("ascii"), url=None)])
+        SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(webp).decode("ascii"), url=None)])
     )
     _install_fake_openai(monkeypatch, client)
     gen.main([
@@ -1092,13 +1105,14 @@ def test_matrix_q_r_cli_dry_run_and_mocked_v26_execute(monkeypatch, tmp_path, ca
     assert call["_image_kind"] == "single"
     assert "input_fidelity" not in call
     assert "seed" not in call
-    assert out_file.read_bytes() == b"WEBP"
+    assert out_file.read_bytes() == webp
+    assert sniff_raster_format(out_file.read_bytes()) == "webp"
 
 
 def test_matrix_s_packaged_adapter_resource_resolution(monkeypatch, tmp_path):
     # Explicit root works and rejects missing / invalid JSON.
     adapter_from_root = load_gpt_image_2_adapter(root=ROOT)
-    assert adapter_from_root["version"] == "2.0.0"
+    assert adapter_from_root["version"] == "2.0.1"
 
     empty_root = tmp_path / "empty"
     empty_root.mkdir()
@@ -1124,7 +1138,7 @@ def test_matrix_s_packaged_adapter_resource_resolution(monkeypatch, tmp_path):
     monkeypatch.setattr(res, "_packaged_root", lambda: tmp_path / "staged_pkg")
     monkeypatch.setattr(ma, "__file__", str(tmp_path / "nowhere" / "aipf" / "model_adapter.py"))
     loaded = load_gpt_image_2_adapter()
-    assert loaded["version"] == "2.0.0"
+    assert loaded["version"] == "2.0.1"
     assert loaded["request_contract"]["default_model_id"] == "gpt-image-2.6-sunburst"
 
     # Missing staged resource reports clear AdapterContractError.
@@ -1158,3 +1172,161 @@ def test_matrix_t_historical_provenance_and_snapshot_guards():
     assert meta["declared_model_snapshot"] == "gpt-image-2-2026-04-21"
     assert meta["provider_verified_model_id"] is None
     assert meta["model_lifecycle"] == "deprecated"
+    # Normalization-presence arrays are persisted as provenance, not provider identity.
+    assert "omitted_parameters" in meta
+    assert "explicit_null_parameters" in meta
+    assert isinstance(meta["omitted_parameters"], list)
+    assert meta["provider_verified_model_id"] is None
+
+
+# --- PAR-HQ-02 / PAR-HQ-03 / PAR-HQ-05 successor hardening ---
+
+
+@pytest.mark.parametrize(
+    "fmt,expected_name",
+    [
+        (None, "aipf-output.png"),
+        ("png", "aipf-output.png"),
+        ("jpeg", "aipf-output.jpg"),
+        ("webp", "aipf-output.webp"),
+    ],
+)
+def test_hq02_default_output_filename_by_format(fmt, expected_name):
+    path = resolve_cli_output_path(output=None, output_explicit=False, output_format=fmt)
+    assert path.name == expected_name
+
+
+@pytest.mark.parametrize(
+    "fmt,path",
+    [
+        ("png", "out.png"),
+        ("jpeg", "out.jpg"),
+        ("jpeg", "out.jpeg"),
+        ("jpeg", "out.jpe"),
+        ("webp", "out.webp"),
+    ],
+)
+def test_hq02_compatible_explicit_output_paths(fmt, path):
+    resolved = resolve_cli_output_path(output=path, output_explicit=True, output_format=fmt)
+    assert str(resolved) == path
+
+
+@pytest.mark.parametrize(
+    "fmt,path",
+    [
+        ("png", "out.jpg"),
+        ("jpeg", "out.png"),
+        ("webp", "out.png"),
+        ("webp", "out.jpg"),
+        (None, "out.webp"),  # omitted format => provider default png
+    ],
+)
+def test_hq02_incompatible_explicit_output_paths_fail_closed(fmt, path):
+    with pytest.raises(AdapterContractError, match="incompatible"):
+        resolve_cli_output_path(output=path, output_explicit=True, output_format=fmt)
+
+
+def test_hq02_cli_incompatible_output_exits_before_credentials(monkeypatch, capsys):
+    gen = _load_generate_api()
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(SystemExit, match="incompatible"):
+        gen.main([
+            "--prompt", "x",
+            "--output-format", "webp",
+            "--output", "aipf-output.png",
+            "--execute",
+        ])
+
+
+def test_hq02_cli_omitted_output_defaults_by_format(monkeypatch, capsys, tmp_path):
+    gen = _load_generate_api()
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.chdir(tmp_path)
+    gen.main(["--prompt", "jpeg default name", "--output-format", "jpeg"])
+    out = json.loads(capsys.readouterr().out)
+    assert out["dry_run"] is True
+    assert out["output"].endswith("aipf-output.jpg")
+    assert out["output_format"] == "jpeg"
+
+
+def test_hq03_parser_disables_long_option_abbreviation():
+    gen = _load_generate_api()
+    parser = gen.build_parser()
+    assert parser.allow_abbrev is False
+    with pytest.raises(SystemExit):
+        parser.parse_args(["--prompt", "x", "--output-f", "webp"])
+
+
+def test_hq03_equals_and_separate_flag_presence(monkeypatch, capsys):
+    gen = _load_generate_api()
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    gen.main(["--prompt", "eq", "--output-format=webp", "--output-compression=70"])
+    out = json.loads(capsys.readouterr().out)
+    assert out["sdk_params"]["output_format"] == "webp"
+    assert out["sdk_params"]["output_compression"] == 70
+    gen.main([
+        "--prompt", "sep",
+        "--background", "opaque",
+        "--complexity", "low",
+        "--model", "gpt-image-2.6-flare",
+    ])
+    out2 = json.loads(capsys.readouterr().out)
+    assert out2["sdk_params"]["background"] == "opaque"
+    assert out2["sdk_params"]["complexity"] == "low"
+    assert out2["model"] == "gpt-image-2.6-flare"
+    gen.main([
+        "--prompt", "snap",
+        "--model", "gpt-image-2",
+        "--model-snapshot", "gpt-image-2-2026-04-21",
+    ])
+    captured = capsys.readouterr()
+    out3 = json.loads(captured.out)
+    assert out3["model"] == "gpt-image-2"
+    assert out3["metadata"]["declared_model_snapshot"] == "gpt-image-2-2026-04-21"
+
+
+def test_hq05_valid_fixtures_and_wrong_format_rejection(tmp_path):
+    png = _fixture_bytes("valid_1x1.png")
+    jpg = _fixture_bytes("valid_1x1.jpg")
+    webp = _fixture_bytes("valid_1x1.webp")
+    assert sniff_raster_format(png) == "png"
+    assert sniff_raster_format(jpg) == "jpeg"
+    assert sniff_raster_format(webp) == "webp"
+
+    out = tmp_path / "ok.webp"
+    ok = persist_api_result(
+        SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(webp).decode("ascii"), url=None)]),
+        out,
+        expected_format="webp",
+    )
+    assert ok["generation_completed"] is True
+    assert out.read_bytes() == webp
+    assert ok["image_format_validation"]["depth"] == "magic_byte_signature_only"
+    assert ok["image_format_validation"]["sniffed_format"] == "webp"
+
+    bad = tmp_path / "bad.webp"
+    with pytest.raises(AdapterContractError, match="signature"):
+        persist_api_result(
+            SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(png).decode("ascii"), url=None)]),
+            bad,
+            expected_format="webp",
+        )
+    assert not bad.exists()
+
+    truncated = tmp_path / "trunc.png"
+    with pytest.raises(AdapterContractError, match="signature"):
+        persist_api_result(
+            SimpleNamespace(data=[SimpleNamespace(b64_json=base64.b64encode(b"WEBP").decode("ascii"), url=None)]),
+            truncated,
+            expected_format="webp",
+        )
+    assert not truncated.exists()
+
+    with pytest.raises(AdapterContractError, match="empty data"):
+        persist_api_result(SimpleNamespace(data=[]), tmp_path / "empty.png", expected_format="png")
+    with pytest.raises(AdapterContractError, match="base64"):
+        persist_api_result(
+            SimpleNamespace(data=[SimpleNamespace(b64_json="%%%bad%%%", url=None)]),
+            tmp_path / "mal.png",
+            expected_format="png",
+        )

@@ -15,7 +15,9 @@ aipf.model_adapter. Admitted execution targets:
     - gpt-image-2-2026-04-21
 
 This CLI remains a single-output executor (persists data[0] to --output) and
-does not expose multi-output --n.
+does not expose multi-output --n. Long-option abbreviation is disabled so
+argv presence tracking cannot silently omit accepted flags. Live SDK calls use
+max_retries=0 to prevent unauthorized automatic paid retries.
 """
 from __future__ import annotations
 
@@ -35,9 +37,11 @@ from aipf.model_adapter import (
     OMITTED,
     AdapterContractError,
     build_generation_metadata,
+    build_openai_client,
     materialize_sdk_kwargs,
     normalize_request,
     persist_api_result,
+    resolve_cli_output_path,
 )
 
 
@@ -52,6 +56,7 @@ def read_prompt(args) -> str:
 
 
 def _flag_present(argv: list[str], flag: str) -> bool:
+    """Exact long-option presence (safe because allow_abbrev=False on the parser)."""
     return any(t == flag or t.startswith(f"{flag}=") for t in argv)
 
 
@@ -64,7 +69,11 @@ def build_parser() -> argparse.ArgumentParser:
         description=(
             "GPT Image raster dry-run / single-output execute helper "
             "(no network unless --execute)."
-        )
+        ),
+        # Disable long-option abbreviation so exact argv presence tracking
+        # (e.g. --output-format vs a truncated --output-f) cannot diverge from
+        # what ArgumentParser accepted.
+        allow_abbrev=False,
     )
     ap.add_argument("--prompt")
     ap.add_argument("--prompt-file")
@@ -116,7 +125,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="Optional compression (0-100); requires --output-format jpeg or webp.",
     )
     ap.add_argument("--background", choices=["transparent", "opaque", "auto"])
-    ap.add_argument("--output", default="aipf-output.png")
+    # Default is resolved after format normalization when --output is omitted.
+    ap.add_argument(
+        "--output",
+        default=None,
+        help=(
+            "Single output path. When omitted: aipf-output.png|.jpg|.webp from "
+            "effective output_format (png default). Explicit paths must use a "
+            "compatible extension."
+        ),
+    )
     ap.add_argument(
         "--prompt-profile",
         choices=["compact", "standard", "extended"],
@@ -147,6 +165,7 @@ def main(argv: list[str] | None = None) -> None:
     # Only an explicit --model-snapshot CLI flag counts as a declared snapshot.
     # Env labels must not make alias requests look dated-snapshot-verified.
     snapshot_explicit = _snapshot_was_explicit(argv)
+    output_explicit = _flag_present(argv, "--output")
 
     try:
         req = normalize_request(
@@ -165,6 +184,11 @@ def main(argv: list[str] | None = None) -> None:
             execute=bool(args.execute),
             snapshot_explicit=snapshot_explicit,
         )
+        output_path = resolve_cli_output_path(
+            output=args.output,
+            output_explicit=output_explicit,
+            output_format=req.get("output_format"),
+        )
     except AdapterContractError as exc:
         raise SystemExit(str(exc)) from exc
 
@@ -179,6 +203,7 @@ def main(argv: list[str] | None = None) -> None:
         "prompt": req["prompt"],
         "size": req["size"],
         "quality": req["quality"],
+        "output": str(output_path),
         "sdk_params": dict(req["effective_request"]),
     }
     if req.get("deprecation_warning"):
@@ -202,11 +227,10 @@ def main(argv: list[str] | None = None) -> None:
     if not os.getenv("OPENAI_API_KEY"):
         raise SystemExit("OPENAI_API_KEY is required with --execute")
     try:
-        from openai import OpenAI
-    except ImportError as e:
-        raise SystemExit("Install API support with: pip install -e .[api]") from e
+        client = build_openai_client()
+    except AdapterContractError as exc:
+        raise SystemExit(str(exc)) from exc
 
-    client = OpenAI()
     try:
         kwargs, handles = materialize_sdk_kwargs(req)
     except OSError as exc:
@@ -221,7 +245,11 @@ def main(argv: list[str] | None = None) -> None:
             handle.close()
 
     try:
-        result_meta = persist_api_result(result, Path(args.output))
+        result_meta = persist_api_result(
+            result,
+            output_path,
+            expected_format=req.get("output_format"),
+        )
     except AdapterContractError as exc:
         raise SystemExit(str(exc)) from exc
 

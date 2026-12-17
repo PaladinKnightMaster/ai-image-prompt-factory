@@ -12,6 +12,9 @@ build/
 *.jpeg
 *.webp
 !cases/**/output.*
+# Offline synthetic raster fixtures for executor format-signature tests (PAR-HQ-05).
+!tests/fixtures/raster/
+!tests/fixtures/raster/**
 # Owner-authorized public Creative Gallery artworks (exact frozen allowlist binaries).
 !website/assets/creative/**
 !website/generated/assets/creative/**

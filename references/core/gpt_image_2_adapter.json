@@ -349,8 +349,25 @@
       "accessed": "2026-12-16"
     }
   ],
-  "version": "2.0.0",
-  "previous_version": "1.2.0",
+  "version": "2.0.1",
+  "previous_version": "2.0.0",
   "recommended_snapshot_for_regression": null,
-  "legacy_recommended_snapshot_for_regression": "gpt-image-2-2026-04-21"
+  "legacy_recommended_snapshot_for_regression": "gpt-image-2-2026-04-21",
+  "executor_hardening": {
+    "max_retries": 0,
+    "allow_abbrev": false,
+    "default_output_filenames": {
+      "png": "aipf-output.png",
+      "jpeg": "aipf-output.jpg",
+      "webp": "aipf-output.webp"
+    },
+    "returned_image_validation_depth": "magic_byte_signature_only",
+    "omitted_vs_null_parameters": "persisted_in_generation_metadata",
+    "notes": [
+      "scripts/generate_api.py disables argparse long-option abbreviation so exact argv presence tracking cannot silently omit accepted flags.",
+      "Live OpenAI Python SDK clients are constructed with max_retries=0 to prevent unauthorized automatic paid retries (SDK default is 2).",
+      "When --output is omitted, the CLI selects aipf-output.png|.jpg|.webp from the effective output_format (provider default png). Explicit incompatible extensions fail closed before credentials or network I/O.",
+      "omitted_parameters and explicit_null_parameters are normalization-presence provenance fields persisted in generation metadata; they are not provider-verified identities."
+    ]
+  }
 }

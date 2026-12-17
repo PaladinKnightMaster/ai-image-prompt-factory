@@ -63,10 +63,34 @@ MAX_N = 10
 MIN_OUTPUT_COMPRESSION = 0
 MAX_OUTPUT_COMPRESSION = 100
 
+# Default single-output filenames when --output is omitted from the CLI.
+DEFAULT_OUTPUT_FILENAMES: dict[str, str] = {
+    "png": "aipf-output.png",
+    "jpeg": "aipf-output.jpg",
+    "webp": "aipf-output.webp",
+}
+JPEG_OUTPUT_EXTENSIONS = frozenset({".jpg", ".jpeg", ".jpe"})
+OUTPUT_FORMAT_EXTENSIONS: dict[str, frozenset[str]] = {
+    "png": frozenset({".png"}),
+    "jpeg": JPEG_OUTPUT_EXTENSIONS,
+    "webp": frozenset({".webp"}),
+}
+
+# Narrow magic-byte signatures used for returned-image format checks.
+# This is format-signature validation only — not full image-integrity verification.
+_PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+_JPEG_SIGNATURE = b"\xff\xd8\xff"
+_WEBP_RIFF = b"RIFF"
+_WEBP_WEBP = b"WEBP"
+
 ADAPTER_RELATIVE_PATH = Path("references/core/gpt_image_2_adapter.json")
 
 # Sentinel distinguishing an omitted optional parameter from an explicit None (null).
 OMITTED: Any = object()
+
+# Official OpenAI Python SDK retries connection/408/409/429/5xx by default (max_retries=2).
+# The direct-API executor must disable automatic paid retries.
+EXECUTOR_MAX_RETRIES = 0
 
 # Backward-compatible aliases used by callers and the executor script.
 VERIFIED_MODEL_IDS = SUPPORTED_MODEL_IDS
@@ -80,6 +104,77 @@ class AdapterContractError(ValueError):
 
 AdapterValidationError = AdapterContractError
 GenerationIncompleteError = AdapterContractError
+
+
+def sniff_raster_format(raw: bytes) -> str | None:
+    """Return 'png', 'jpeg', or 'webp' from magic bytes, else None.
+
+    Validation depth: format signature only (first few bytes / RIFF FourCC).
+    Does not decode pixels, validate chunk structure, or prove image integrity.
+    """
+    if not isinstance(raw, (bytes, bytearray)) or not raw:
+        return None
+    if raw.startswith(_PNG_SIGNATURE):
+        return "png"
+    if raw.startswith(_JPEG_SIGNATURE):
+        return "jpeg"
+    if len(raw) >= 12 and raw[:4] == _WEBP_RIFF and raw[8:12] == _WEBP_WEBP:
+        return "webp"
+    return None
+
+
+def default_output_filename(output_format: str | None) -> str:
+    """Default single-output filename for an effective raster format (None → png)."""
+    fmt = output_format or "png"
+    if fmt not in DEFAULT_OUTPUT_FILENAMES:
+        raise AdapterContractError(
+            f"unsupported output_format for default filename: {fmt!r}"
+        )
+    return DEFAULT_OUTPUT_FILENAMES[fmt]
+
+
+def validate_output_path_for_format(
+    output: str | Path,
+    *,
+    output_format: str | None,
+) -> Path:
+    """Require that an explicit output path extension matches the effective format.
+
+    Effective format is ``output_format`` when set, otherwise the provider default
+    ``png``. JPEG accepts ``.jpg``, ``.jpeg``, and ``.jpe``.
+    """
+    path = Path(output)
+    fmt = output_format or "png"
+    if fmt not in OUTPUT_FORMAT_EXTENSIONS:
+        raise AdapterContractError(
+            f"unsupported output_format for path validation: {fmt!r}"
+        )
+    ext = path.suffix.lower()
+    allowed = OUTPUT_FORMAT_EXTENSIONS[fmt]
+    if ext not in allowed:
+        raise AdapterContractError(
+            f"output path extension {ext!r} is incompatible with output_format={fmt!r}; "
+            f"allowed extensions: {', '.join(sorted(allowed))} "
+            "(no silent format coercion or path rewrite)"
+        )
+    return path
+
+
+def resolve_cli_output_path(
+    *,
+    output: str | Path | None,
+    output_explicit: bool,
+    output_format: str | None,
+) -> Path:
+    """Resolve the single CLI output path.
+
+    When ``--output`` is omitted, choose ``aipf-output.png|.jpg|.webp`` from the
+    effective format. When ``--output`` is supplied, validate extension coherence
+    and keep the exact path (never rewrite or transcode).
+    """
+    if not output_explicit or output is None:
+        return Path(default_output_filename(output_format))
+    return validate_output_path_for_format(output, output_format=output_format)
 
 
 def _validate_adapter_payload(data: Any) -> dict[str, Any]:
@@ -480,7 +575,21 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def persist_api_result(result: Any, output: Path) -> dict[str, Any]:
+def persist_api_result(
+    result: Any,
+    output: Path,
+    *,
+    expected_format: Any = OMITTED,
+) -> dict[str, Any]:
+    """Persist ``data[0]`` from an Images API result.
+
+    When ``expected_format`` is passed (including explicit ``None``, which means
+    the provider default ``png``), decoded bytes must match the corresponding
+    magic-byte signature before the file is written. Omitting the keyword keeps
+    legacy unit-test behavior that persists arbitrary decoded bytes without a
+    signature gate. Validation depth is format-signature only — not full
+    decode/integrity verification.
+    """
     data = getattr(result, "data", None)
     if not data:
         raise AdapterContractError("API returned empty data; no image to save.")
@@ -495,19 +604,14 @@ def persist_api_result(result: Any, output: Path) -> dict[str, Any]:
             ) from exc
         if not raw:
             raise AdapterContractError("Decoded API image payload was empty.")
-        try:
-            output.parent.mkdir(parents=True, exist_ok=True)
-            output.write_bytes(raw)
-        except OSError as exc:
-            raise AdapterContractError(
-                f"Failed to write output image: {exc}"
-            ) from exc
-        return {
-            "saved": str(output),
-            "transport": "b64_json",
-            "output_sha256": sha256_file(output),
-            "generation_completed": True,
-        }
+        enforce_signature = expected_format is not OMITTED
+        fmt = None if expected_format is OMITTED else expected_format
+        return _persist_decoded_image(
+            raw,
+            Path(output),
+            expected_format=fmt,
+            enforce_signature=enforce_signature,
+        )
     url = getattr(datum, "url", None)
     if url:
         return {
@@ -519,6 +623,48 @@ def persist_api_result(result: Any, output: Path) -> dict[str, Any]:
     raise AdapterContractError(
         "API returned no recognized b64_json/url field; generation incomplete."
     )
+
+
+def _persist_decoded_image(
+    raw: bytes,
+    output: Path,
+    *,
+    expected_format: str | None,
+    enforce_signature: bool,
+) -> dict[str, Any]:
+    sniffed = sniff_raster_format(raw)
+    effective_expected = expected_format or "png"
+    if enforce_signature:
+        if sniffed is None:
+            raise AdapterContractError(
+                "Decoded API image payload has no recognized PNG/JPEG/WebP signature; "
+                "refusing to mark generation completed."
+            )
+        if sniffed != effective_expected:
+            raise AdapterContractError(
+                f"Decoded API image signature is {sniffed!r} but expected "
+                f"output_format={effective_expected!r}; refusing to persist "
+                "(no silent format coercion)."
+            )
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(raw)
+    except OSError as exc:
+        raise AdapterContractError(
+            f"Failed to write output image: {exc}"
+        ) from exc
+    return {
+        "saved": str(output),
+        "transport": "b64_json",
+        "output_sha256": sha256_file(output),
+        "generation_completed": True,
+        "image_format_validation": {
+            "depth": "magic_byte_signature_only",
+            "sniffed_format": sniffed,
+            "expected_format": effective_expected if enforce_signature else None,
+            "enforced": enforce_signature,
+        },
+    }
 
 
 def build_generation_metadata(
@@ -566,6 +712,11 @@ def build_generation_metadata(
         "output_format": req.get("output_format"),
         "output_compression": req.get("output_compression"),
         "complexity": req.get("complexity"),
+        # Normalization-presence provenance (compatible with generation_metadata.schema.json
+        # which does not set additionalProperties:false). These arrays distinguish omitted
+        # optional parameters from explicit nulls; they are not provider-verified fields.
+        "omitted_parameters": list(req.get("omitted_parameters") or []),
+        "explicit_null_parameters": list(req.get("explicit_null_parameters") or []),
         "compiler_version": compiler_version,
         "skill_version": skill_version,
         "seed": None,
@@ -576,3 +727,23 @@ def build_generation_metadata(
     if req.get("n") is not None:
         meta["n"] = req["n"]
     return meta
+
+
+def build_openai_client(**overrides: Any) -> Any:
+    """Construct the official OpenAI client with AIPF executor safety defaults.
+
+    Always forces ``max_retries=EXECUTOR_MAX_RETRIES`` (0) so the official SDK
+    default of two automatic retries cannot authorize repeated paid requests.
+    Credentials and optional ``http_client`` / ``base_url`` overrides are the
+    caller's responsibility; this helper never reads secret stores.
+    """
+    try:
+        from openai import OpenAI
+    except ImportError as exc:
+        raise AdapterContractError(
+            "OpenAI Python SDK is required for live/mocked SDK execution. "
+            "Install with: pip install -e .[api]"
+        ) from exc
+    kwargs = dict(overrides)
+    kwargs["max_retries"] = EXECUTOR_MAX_RETRIES
+    return OpenAI(**kwargs)
