@@ -8,16 +8,20 @@ provider-facing prompts unless it is intentional creative content.
 
 ## Progressive disclosure
 
-1. Read this page (or run `aipf capabilities --summary`).
+Discovery is **optional and targeted**. It is not mandatory merely because the engine is installed. If the brief is already clear and no pack, recipe, or specialist guide would add meaningful value, author directly.
+
+When discovery is useful:
+
+1. Read this page (or run `aipf capabilities --summary`, or a targeted `--find`).
 2. Identify relevant **families** only: EraPack, StylePack, ArtMethod,
    TransformationPack, portable skill, manual authoring reference, shared CCI/CQA.
 3. Select a small set of resources that actually match the brief.
-4. Load specialist guidance only when needed (for example Heian garment layering).
-5. Author the recipe or portable prompt.
-6. Validate / compile on supported routes.
+4. Load specialist guidance only when needed (for example Heian garment layering). Consult examples only when they help the task.
+5. Author directly, or author a recipe when structured compilation is materially useful.
+6. Validate / compile only on the structured path.
 7. Classify the output honestly (`AIPF_COMPILED_PROMPT`, `SKILL_AUTHORED_PROMPT`, etc.).
 
-Do **not** load all inventoried knowledge resources for every request.
+Do **not** load all inventoried knowledge resources for every request. Do **not** dump discovery catalogs into provider-facing prompts.
 
 ## Entry points
 

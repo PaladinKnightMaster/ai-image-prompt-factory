@@ -1,6 +1,7 @@
 # AIPF Master Product Strategy
 
 **Authorization:** `AIPF-MASTER-STRATEGY-AND-ECOSYSTEM-CONSOLIDATION-01`  
+**Documentation alignment candidate:** `AIPF-MINIMAL-PATH-AND-STRATEGY-DOCUMENTATION-AMENDMENTS-01` (targeted wording only; owner integration required).  
 **Status:** Owner-approved durable product direction.  
 **Audience:** Agents, maintainers, and future product planning.  
 **Related:** [Creative Capability & Skill Strategy (CCSE)](AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) · [Product architecture](AIPF_PRODUCT_ARCHITECTURE.md) · [Development roadmap](AIPF_DEVELOPMENT_ROADMAP.md) · [Creative research workflow](CREATIVE_RESEARCH_WORKFLOW.md) · [Repository governance](REPOSITORY_AND_ASSET_GOVERNANCE.md)
@@ -11,7 +12,13 @@ This document is the durable mission and differentiation record for AI Image Pro
 
 ## Mission
 
-AIPF is a **research-driven creative image intelligence system** that transforms ordinary creative intentions into sophisticated, historically informed, artistically coherent, and provider-ready visual instructions through reusable capabilities, structured engine and compiler functionality, intelligent creative workflows, and accessible agent skills.
+AIPF is an **agentic creative intelligence factory and reusable image-authoring skill**. It is also a **research-driven creative image intelligence system** that helps users and agents transform ordinary creative intentions into sophisticated, coherent, research-informed image-generation prompts and enjoyable creative workflows.
+
+That factory mission includes discovering new artistic mechanisms; developing professional and artistic vocabulary; creative concept development; original artistic synthesis; reusable creative prompts and recipes; specialist knowledge development; and creative exploration and visual expression. AIPF is **not** reduced to ordinary prompt enhancement or constraint compliance.
+
+The underlying LLM provides contextual understanding and creative reasoning. AIPF complements that intelligence with prepared artistic knowledge, professional vocabulary, reusable mechanisms, selective retrieval, and justified engineering safeguards. AIPF should not unnecessarily duplicate capabilities the LLM already supplies.
+
+AIPF transforms intentions through reusable capabilities, structured engine and compiler functionality, intelligent creative workflows, and accessible agent skills.
 
 ## Product direction
 
@@ -35,7 +42,8 @@ AIPF must **not** drift into being merely:
 - a prompt collection,
 - a historical reference library,
 - a benchmark repository,
-- a compiler-only project, or
+- a compiler-only project,
+- a general-purpose semantic understanding engine, or
 - a private image gallery.
 
 ## Core differentiation
@@ -64,6 +72,14 @@ Three complementary tracks must stay connected (see [roadmap](AIPF_DEVELOPMENT_R
 - **Track A** — Creative Intelligence Development  
 - **Track B** — Engine and Compiler Intelligence  
 - **Track C** — Public Creative Product  
+
+Operating principles:
+
+- Use the **smallest sufficient** authoring workflow and architectural layer.
+- Preserve both **direct agentic authoring** and **structured compiler-assisted authoring**.
+- **Research comprehensively. Retrieve selectively. Author intelligently. Emit economically.**
+- Engineering serves demonstrated creative and operational requirements.
+- Product value must ultimately be assessed through creative effectiveness, ease of use, efficiency, and user experience. Passing engineering tests is not itself demonstrated creative product value.
 
 Do not allow engine work to proceed indefinitely without creative justification.  
 Do not allow creative exploration to become an unstructured accumulation of prompts and images.  

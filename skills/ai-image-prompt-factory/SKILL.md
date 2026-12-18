@@ -23,9 +23,11 @@ metadata:
 
 ## Mission
 
-Turn ordinary creative image requests into appropriately constrained, provider-ready prompts using AIPF discovery, recipes, and compilation when the engine is available.
+Turn ordinary creative image requests into sophisticated, coherent, research-informed, provider-ready prompts. The LLM provides contextual understanding and creative reasoning. AIPF adds prepared artistic intelligence, professional vocabulary, reusable mechanisms, and selective knowledge — not unnecessary procedure.
 
 This skill is the **host-installable entry point**. The repository-root `SKILL.md` remains the full in-checkout runtime contract. Do not invent absolute paths; locate the engine through supported interfaces.
+
+Use the **smallest sufficient workflow**. Minimal Path is existing **direct authoring**, not a new route, schema, runtime, or skill.
 
 ## When to use / when not to
 
@@ -44,16 +46,38 @@ Follow [references/engine-discovery.md](references/engine-discovery.md):
 
 Never require the user to paste a machine-specific absolute repository path.
 
+Engine availability does **not** by itself require discovery, classification, or compilation.
+
 ## Workflow
 
 See [references/authoring-workflow.md](references/authoring-workflow.md).
 
-1. Capture the user brief and explicit constraints.
-2. Discover capabilities: `aipf capabilities --summary` / `--find …` / `--heian-garment` when relevant.
-3. Select only needed packs; omit the rest.
-4. Author a PromptRecipe when Path A applies; `aipf recipe validate` then `aipf recipe compile`.
-5. Classify honestly: `AIPF_COMPILED_PROMPT` only after successful compile; otherwise do not claim native validation.
-6. Do not generate images unless the user explicitly requests generation **and** the environment allows it.
+**Minimal Path** (when the brief is sufficiently clear):
+
+1. Understand and preserve the user's requirements.
+2. Identify relevant creative opportunities; think creatively, not only procedurally.
+3. Retrieve only knowledge that adds meaningful value. If none is needed, skip retrieval.
+4. Author a coherent provider-ready prompt directly.
+5. Check contradictions, irrelevant content, and unnecessary verbosity.
+
+**Structured path** when recipes, native pack composition, validated transformation, or reproducibility are materially useful:
+
+- Optionally discover capabilities (`aipf capabilities --find …` / `--heian-garment` when relevant). Discovery is not mandatory merely because the engine is installed.
+- Select only needed packs; omit the rest.
+- Author a PromptRecipe; `aipf recipe validate` then `aipf recipe compile`.
+- Label `AIPF_COMPILED_PROMPT` only after successful compile; otherwise do not claim native validation.
+
+Do not force compilation because the engine is available. Do not prohibit compilation when it is genuinely useful. `aipf classify` is optional and advisory; it must not override understood intent or explicit user instructions.
+
+Do not generate images unless the user explicitly requests generation **and** the environment allows it.
+
+## Creative enhancement
+
+Minimal Path is not permission for generic, low-effort prompts. Remain capable of sophisticated artistic interpretation, concept expansion, specialist historical and professional vocabulary, coordinated composition/lighting/material direction, original synthesis, and appropriate alternatives when the intention is exploratory. The amount of creative reasoning should match the task; unnecessary procedural overhead should not.
+
+Keep research knowledge, authoring guidance, structured records, and the provider-facing prompt distinct. Emit observable visual instructions. Do not copy internal workflow terminology into the provider prompt unless it serves generation.
+
+When identity or object properties matter, distinguish required invariants, authorized changes, and flexible pose/expression/lighting/camera/presentation. Avoid contradictory “wardrobe-only” language if presentation may also change. A text-only character description does not establish reference-image identity continuity.
 
 ## Fairytale Noir
 
