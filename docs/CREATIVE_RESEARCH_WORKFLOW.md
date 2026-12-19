@@ -18,6 +18,23 @@ This workflow is the intended **Creative Factory** loop: research → evaluate �
 
 Not every CR requires a new native pack, skill, or engine change. Choose the **smallest justified enhancement layer**.
 
+### Proportionate research and development levels
+
+Apply the smallest appropriate process. Quick creative discovery is not a scientific protocol.
+
+| Level | Typical process |
+|---|---|
+| Quick creative discovery | Clarify intention; optional light research; author; no pack or EXP requirement |
+| Professional vocabulary and expression | Targeted source research; cite factual claims; spot-check authoring |
+| Reusable creative prompt development | Representative authoring checks; image evaluation preferred when generation is authorized |
+| Specialist authoring knowledge | Source research + authoring checks; packaging only if shipping a shared resource |
+| Existing capability enhancement | Gap-driven; scoped validation; independent review if product-impacting |
+| New native capability development | Strong research; representative authoring and image checks; full engineering validation; owner authorization |
+| Scientific comparative evaluation | Preregistered EXP-style controls; do not weaken those requirements |
+| Public admission and provenance review | Rights, correspondence, licensing, and owner publication authorization |
+
+Research-only findings and manual authoring references do **not** automatically require full engineering integration. Artistic acceptance, engineering validity, and scientific claims remain distinct. Private/public asset governance is unchanged.
+
 ### Evaluation types (keep separate)
 
 | Evaluation | Establishes |
@@ -35,6 +52,8 @@ Preserve formal scientific controls when making comparative or causal claims.
 ---
 
 ## Intended twelve-step loop
+
+The loop is modular. Use only the steps the activity needs. Ordinary exploration does not require every later admission, publication, or engineering step.
 
 1. **Creative intention and research** — clarify artistic goal, constraints, and references.
 2. **Existing capability assessment** — discover EraPack / StylePack / ArtMethod / TransformationPack / skills / recipes (`aipf capabilities`, discovery docs) before inventing new architecture.
@@ -72,7 +91,7 @@ Preserve formal scientific controls when making comparative or causal claims.
 ## CR program posture
 
 - CR-001–CR-025 established practical evidence of expressible capabilities and authoring conventions.
-- Ordinary sequential CR gallery production remains **suspended** under CCSE until the owner authorizes the next stage.
+- Ordinary sequential CR gallery production is not the current priority. Proportionate creative research may proceed only under separate owner authorization; CR-026 remains deferred.
 - **CR-026** (Edo Night Keyblock) remains **deferred** — not canceled — and must not be initiated without separate authorization.
 - Future CR should emphasize capability discovery, gap identification, enhancement validation, and transferable applications.
 

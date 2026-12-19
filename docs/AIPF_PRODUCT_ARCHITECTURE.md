@@ -6,6 +6,23 @@
 
 This document distinguishes **implemented** architecture from **proposed** future architecture. Do not treat planned gallery features, semantic discovery, or automatic skill activation as already shipped.
 
+### Agentic workflow responsibilities (actual)
+
+AIPF remains a hybrid architecture. These responsibilities describe **how existing components are used**, not a new architectural layer.
+
+| Responsibility | Actual component | Default use |
+|---|---|---|
+| Primary agentic skill entry | General skill `skills/ai-image-prompt-factory/`; root `SKILL.md` in-checkout | Explicit skill entry; host auto-discovery **not verified** |
+| Conditional creative knowledge retrieval | Knowledge library, Era/Art/wardrobe/authoring references | Load only when the brief needs the knowledge |
+| Optional capability discovery | `aipf capabilities`, discovery docs | Use when packs, guides, or recipes may apply; **not mandatory merely because the engine is installed** |
+| Optional structured compiler-assisted authoring | SemanticSpec, PromptRecipe, compiler, validation | Use when recipes, native pack composition, validated transformation, or reproducibility are materially useful |
+| Advisory classifier | `aipf classify` | Lightweight suggestion only. Compilation does **not** invoke it. Must not override agent-understood intent or explicit user instructions |
+| Repository-only route validation metadata | `references/routes/loads_map.json` | Consumed by `scripts/validate_repo.py`; not packaged; not a runtime dependency |
+| Optional provider execution | Adapter / executor | Only when generation is explicitly requested; live execution remains unverified |
+| Research, provenance, public distribution | EXP/Lab, private custody, Pages gallery | Separate from ordinary authoring |
+
+Direct authoring and structured authoring coexist. Prefer the smallest sufficient workflow. Native capabilities, structured recipes, and portable skills are preserved.
+
 ### Product release vs scientific / engineering milestones
 
 | Identity | Meaning | Status |
@@ -65,7 +82,7 @@ Do not conflate native capability families, discovery entries, knowledge-resourc
 
 ### E. Engine, validation, and compiler
 
-**Implemented:** Structured request → compatibility/evidence-aware compilation → readable provider prompts; regression/validation (`pytest`, `scripts/validate_repo.py`); path-specific compilers exist in code (`3.4.1` transformations, `3.5.0` APCC, `3.6.0` `state_aware_v1`, `3.7.0` StylePack).  
+**Implemented:** Structured request → compatibility/evidence-aware compilation → readable provider prompts; regression/validation (`pytest`, `scripts/validate_repo.py`); path-specific compilers exist in code (`3.4.1` transformations, `3.5.0` APCC, `3.6.0` `state_aware_v1`, `3.7.0` StylePack). Compilation does not call the advisory classifier.  
 **Held / not activated by strategy alone:** APCC engineering-benefit promotion; default creative switch away from 3.2.0; unconstrained `state_aware_v1` activation.  
 **Proposed (Track B backlog):** relational visual semantics, occlusion/overlap, reflection relationships, selective divergence, material transitions, compiler-route composability, selective prompt emission.
 
@@ -81,6 +98,7 @@ Do not conflate native capability families, discovery entries, knowledge-resourc
 ### H. Capability discovery
 
 **Implemented:** `aipf capabilities`, `docs/CREATIVE_CAPABILITY_DISCOVERY.md`, registry-derived inventory, progressive disclosure.  
+**Use:** Optional and targeted. Discovery is not required for every ordinary brief.  
 **Not implemented:** Fully automatic semantic “best capability” selection as a proven product feature.
 
 ### I. Public Creative Gallery and Prompt Library
@@ -97,7 +115,7 @@ Do not conflate native capability families, discovery entries, knowledge-resourc
 ### K. Package distribution, product releases, and governance
 
 **Implemented:** Wheel/sdist packaging; knowledge packaging portability; CI; Pages deploy of generated website; GitHub Release `v3.4.0` with manually verified published wheel/sdist identities.  
-**Known limitation:** Automated `release.yml` archive validation failed on the tag-triggered run (see [development roadmap](AIPF_DEVELOPMENT_ROADMAP.md) engineering backlog `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01`). Published artifact integrity was verified independently of that workflow failure.  
+**Historical limitation:** Automated `release.yml` archive validation failed on the product `3.4.0` tag-triggered run. Published artifact integrity was verified independently of that workflow failure. Archive-compatibility **implementation** was later completed in PR #88 with non-publishing release-build validation. Live tag-triggered publication remains unverified until the next authorized release.  
 **Not authorized by product release alone:** PyPI or marketplace publication.  
 **Governance:** See [Repository and Asset Governance](REPOSITORY_AND_ASSET_GOVERNANCE.md).
 ---

@@ -32,6 +32,16 @@ Prefer evolving the **existing** GitHub Pages website architecture before propos
 
 Preserve Research Lab functionality while Creative Gallery grows.
 
+AIPF should be discoverable as a **creative intelligence skill**, not merely as an engineering repository. Near-term public Quick Start (on the existing site/docs architecture, when separately authorized) should let a user:
+
+- begin with a simple creative intention;
+- understand the specialist creative value beyond generic enhancement;
+- obtain a provider-ready prompt;
+- explore reusable artistic mechanisms;
+- access structured workflows when they are beneficial.
+
+Do **not** claim that AIPF consistently produces better images. Retain `HOST_DISCOVERY_NOT_VERIFIED` and `GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTABLISHED`. This document does not authorize Pages publication or additional artwork admission.
+
 ---
 
 ## Proposed public creative-card contract

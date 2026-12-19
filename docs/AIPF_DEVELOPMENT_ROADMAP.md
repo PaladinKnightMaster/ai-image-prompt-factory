@@ -39,30 +39,40 @@ Re-verify before treating as current release claims:
 - Native StylePack architecture; Fairytale Noir foundation `fairytale_noir_foundation@1.0.0`; FN skill pilot `0.1.3`; Selective Visual Hierarchy shared authoring.
 - Gothic EraPack and Heian garment authoring reference (Heian `1.0.0`) integrated.
 - Unified capability discovery; general AIPF skill; portable FN skill; skill installation tooling; wheel-packaged skills; independent explicit-entry agent workflow evidence.
+- Photographic Direction and Commercial Visual Direction as shared authoring guidance.
+- Provider adapter source refresh to **2.0.1** (offline SDK contract verified; live execution not verified).
+- Classifier and route-contract hygiene (advisory classifier; `loads_map.json` repository-only). Current classifier work is **closed**.
+- Release-automation archive-compatibility repair merged in PR **#88** (`f3981e6136906a764c3f51e88b8ad9b5aefcc922`); non-publishing release-build validation recorded. Live tag-triggered publication remains unverified until the next authorized release.
 - Private creative gallery: 23 accepted cards / 22 rollback epochs (offline; re-verify before cleanup claims).
 
-**Not completed by product 3.4.0:** EXP-019 empirical completion; scientific closure of historical V3.4 Transformation Intelligence; public creative-card publication; CR-026; automatic host skill discovery proof; PyPI publication.
+**Not completed by product 3.4.0:** EXP-019 empirical completion; scientific closure of historical V3.4 Transformation Intelligence; additional public creative-card publication; CR-026; automatic host skill discovery proof; PyPI publication; published-distribution migration to adapter 2.0.1.
+
+Genuine public Creative Gallery launch of eight owner-authorized artworks is already recorded in [Public Gallery and Prompt Library](PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md).
 
 ---
 
-## Immediate roadmap (post–product 3.4.0)
+## Immediate roadmap
 
-1. **Master strategy documentation integration** — completed (PR #87).
-2. **Release automation archive-compatibility repair** — `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` (in progress / landing; required before the next product release; does not by itself verify live tag-triggered publication).
-3. **Operational-state reconciliation and controlled workspace cleanup** — `AIPF-OPERATIONAL-RECONCILIATION-AND-CONTROLLED-WORKSPACE-CLEANUP-01` (authorized separately).
-4. **Provenance repository reconciliation** — `AIPF-PROVENANCE-REPOSITORY-RECONCILIATION-01` (authorized separately; no scientific gate advancement by default).
-5. **Creative Knowledge Harvest and private library reconciliation** — `AIPF-CREATIVE-KNOWLEDGE-HARVEST-AND-LIBRARY-RECONCILIATION-01` (strategic inventory/analysis; does not authorize private asset import).
-6. **Public Creative Gallery and Prompt Library pilot** — eligibility + architecture plan, then separately authorized publication.
-7. **Resume creative research and justified capability development** — after owner next-stage authorization; CR-026 remains deferred unless separately authorized.
-8. **Evidence-driven engine and compiler enhancements** — Track B items justified by creative need.
-9. **Subsequent product releases** — only after owner authorizes; verify the live tag-triggered release workflow on that next release.
-Read-only and compatible independent activities may proceed in parallel. Do **not** make every backlog item a prerequisite for creative research. Release-automation repair is intentionally sequenced **ahead of** workspace cleanup so the next product-release path is unblocked before discretionary cleanup work.
+Prioritize creative intelligence and user-facing product value. Retain existing engine foundations. Do **not** require completion of the entire engineering backlog before creative development resumes. These items are parallel-capable; they are not a rigid sequential process.
+
+- **Pose and Gesture Intelligence** — next provisional specialist research territory (shared authoring guidance first; native pack not assumed). Fashion and Garment Construction follows, subject to updated evidence.
+- **Public Quick Start and onboarding** — existing Pages/docs architecture; need not wait for completion of all specialist research.
+- **Original creative exploration and artistic synthesis** — continuing Track A factory activities, not only constraint compliance.
+- **Optional bounded comparative visual evaluation** — only if separately authorized. It is **not** a universal prerequisite for future creative research. Prompt-pilot evidence remains formative, not image-effectiveness proof.
+- **Provider maintenance** — separate time-sensitive track (see below).
+- **Subsequent product releases** — only after owner authorizes. Release-automation **implementation** is complete (PR #88). Remaining obligations are live tag-triggered publication verification on the next authorized release, and separate maintenance-release authorization.
+
+Read-only and compatible independent activities may proceed in parallel.
+
+### Parallel provider-maintenance track
+
+Retain `LIVE_PROVIDER_EXECUTION_NOT_VERIFIED` and `EXECUTOR_RASTER_FORMAT_SIGNATURE_VERIFIED — FULL_IMAGE_INTEGRITY_NOT_VERIFIED`. Published `v3.4.0` distributions do not contain adapter **2.0.1**. Separate obligations: maintenance-release readiness; separately authorized live operational qualification; optional SDK CI coverage; returned-image integrity/fixture admission; deprecated-model retirement before **2027-02-10**. Do not postpone these obligations until creative research is complete, and do not let them dominate ordinary creative research.
 
 ### Bounded engineering priority — release automation
 
 | Operation | Status |
 |---|---|
-| `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` | Authorized repair: packaging canary export listing must work in non-Git archives; canary exclusion remains actively asserted; live tag-triggered publication still requires the next authorized release |
+| `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` | **Implementation complete** (PR #88). Non-publishing release-build validation recorded (`NON_PUBLISHING_RELEASE_BUILD_VALIDATED`). Canary exclusion remains actively asserted. **Live tag-triggered publication** remains unverified until the next authorized release (`LIVE_TAG_TRIGGERED_RELEASE_WORKFLOW_VERIFIED` is distinct). Do not reopen completed implementation. |
 
 **Historical failure:** tag-triggered run [48783487601](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/runs/48783487601) failed on `test_sdist_excludes_uninventoried_canary` during non-Git archive validation. That historical run remains failed; repair does not rewrite it.
 
@@ -70,16 +80,31 @@ Read-only and compatible independent activities may proceed in parallel. Do **no
 
 ## Subsequent priorities
 
+- Hairstyle and Beauty vocabulary (proportionate harvest)
+- Lifestyle and Environmental Storytelling
+- Textile and Embroidery specialist intelligence
+- Specialist Art Method enhancement when a gap is demonstrated
 - Fine art and oil painting research
 - New aesthetic directions (evidence-driven; not pack spam)
 - Historical capability development
-- Relational Visual Intelligence (Track B)
-- EraPack multi-version retention
-- Compiler-route composability
-- State-aware material intelligence (separate from held APCC decisions)
-- Specialist garment and textile intelligence
 - Gallery-to-capability discovery
-- Future product releases (after automation repair)
+- Future product releases (after owner authorization; live tag-triggered workflow still unverified)
+
+Relational Visual Intelligence, EraPack multi-version retention, compiler-route composability, and state-aware material intelligence remain **conditional Track B** work, inactive until demonstrated creative need.
+
+## Engineering backlog disposition
+
+Historical findings are preserved. Deferred items were not repaired by this documentation alignment.
+
+| Item | Disposition |
+|---|---|
+| ENG-01 / ENG-02 classifier and route-contract hygiene | Closed |
+| ENG-03 human-oriented body boilerplate; ENG-04 micro-story terminology | Guidance-first; not active schema work |
+| ENG-05 contract-to-emission behavior | Correct misleading field expectations when material to actual workflows |
+| ENG-06 text scope | Practical authoring workarounds before new semantics |
+| ENG-07 recipe aspect-ratio restrictions | Deferred |
+| ENG-08 provider adapter refresh | Source integration complete; operational obligations remain |
+| ENG-09 object-scoped representation; relational runtime proposals | Inactive pending demonstrated need |
 
 ---
 
@@ -88,7 +113,8 @@ Read-only and compatible independent activities may proceed in parallel. Do **no
 | Item | Status |
 |---|---|
 | CR-026 | Deferred unless separately authorized |
-| Ordinary sequential CR expansion | Suspended pending owner next-stage authorization (CCSE) |
+| Ordinary sequential CR gallery production | Not the current priority; proportionate creative research may resume under separate authorization (CCSE) |
+| Artistic Style Fusion as a standalone research program | Deferred unless demonstrated need beyond ordinary LLM composition |
 | APCC engineering-benefit promotion | Held per sealed VF-03 closeout |
 | PFR | Not authorized by this roadmap |
 | EXP-019 gate advancement | Not authorized here |

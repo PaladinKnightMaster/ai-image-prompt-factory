@@ -4,6 +4,8 @@
 
 Locate a working AIPF CLI so the agent can run `capabilities`, `recipe validate`, and `recipe compile` without coordinator-supplied absolute filesystem paths.
 
+Use these probes only when structured validation/compile or capability listing is actually needed. Ordinary direct authoring does **not** require engine discovery.
+
 ## Ordered probes
 
 1. **PATH executable**

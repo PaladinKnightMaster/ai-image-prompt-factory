@@ -7,11 +7,33 @@ description: Evidence-backed agentic image-prompt engineering skill for GPT Imag
 
 ## Mission
 
-Turn a short request into a **traceable visual production brief**, not a keyword pile. V3.3 should be able to answer internally: *what evidence influenced this decision, what is uncertain, and what would regress if the compiler changes?*
+Turn a short request into a **coherent visual production brief**, not a keyword pile. For evidence-sensitive or structured work, AIPF should still be able to answer internally: *what evidence influenced this decision, what is uncertain, and what would regress if the compiler changes?* Ordinary direct creative authoring does **not** require compiler-regression reasoning or unnecessary provenance procedures. Historical, reference, and material honesty still apply.
 
-## Runtime sequence
+The underlying LLM provides contextual understanding and creative reasoning. AIPF supplies prepared artistic knowledge, professional vocabulary, reusable mechanisms, and justified safeguards. Direct authoring and structured compiler-assisted authoring coexist.
 
-1. **Task Classifier (advisory)** — when no valid route is explicitly supplied, `aipf classify` / `src/aipf/classifier.py` may suggest one primary route from `references/routes/registry.json` using lightweight English-oriented heuristics in `references/core/task_classifier.json`. Compilation does **not** call the classifier. Explicit user routes outrank suggestions. This is not general NLU. Route `loads` tokens are advisory; `references/routes/loads_map.json` is **repository-only** validation metadata (not packaged; not a runtime dependency).
+## Minimal Path (direct authoring)
+
+**Minimal Path** means using existing direct-authoring capability with the smallest sufficient preparation. It is **not** a new route ID, schema, runtime, skill, compiler version, or mandatory classification step.
+
+When a brief is sufficiently clear:
+
+1. Understand and preserve the user's requirements.
+2. Identify relevant creative opportunities — do not confuse simple execution with shallow creative thinking.
+3. Retrieve only knowledge that adds meaningful value. If no specialist resource is needed, do not retrieve one.
+4. Author a coherent provider-ready prompt directly.
+5. Check for contradictions, irrelevant content, and unnecessary verbosity.
+
+If structured recipes, native pack composition, validated transformation, or reproducibility are materially useful, use the structured path below. Do **not** force compilation merely because the engine is available. Do **not** prohibit compilation when it is genuinely useful.
+
+## Prompt layers
+
+Keep separate: (A) comprehensive research knowledge; (B) agent-facing authoring guidance; (C) structured specifications and reproducibility records; (D) provider-facing generation prompts. Not every researched fact, authoring recommendation, or populated structured field belongs in the final prompt. Prefer observable visual instructions. Do not transfer internal workflow terminology into the provider prompt unless it serves generation. Historical and material honesty still apply. A shorter prompt is not automatically better; a longer prompt is not automatically more sophisticated.
+
+## Runtime sequence (structured / checkout contract)
+
+Use this sequence when structured compilation, evidence routing, or in-checkout production work is required. Skip unused steps on Minimal Path.
+
+1. **Task Classifier (advisory, optional)** — `aipf classify` / `src/aipf/classifier.py` may suggest one primary route from `references/routes/registry.json` using lightweight English-oriented heuristics in `references/core/task_classifier.json`. It is not mandatory. Compilation does **not** call the classifier. Explicit user routes and agent-understood intent outrank suggestions. This is not general NLU. Route `loads` tokens are advisory; `references/routes/loads_map.json` is **repository-only** validation metadata (not packaged; not a runtime dependency).
 2. **Explicit Parameter Lock** — preserve user-specified facts unless unsafe/impossible.
 3. **Reference Role Assignment** — assign only explicit roles from `references/core/reference_roles.json`.
 4. **Route Selection** — choose one primary route plus only necessary overlays; do not invent native layout rendering from the advisory `layout` token.
@@ -33,7 +55,7 @@ Turn a short request into a **traceable visual production brief**, not a keyword
 
 Load only what is needed. A Tang living portrait does not need every art method. An Edo Arita plate does not need ukiyo-e production logic unless the request actually combines them. A Dunhuang mural should not activate unrelated Tang cobalt evidence merely because both are Chinese historical contexts.
 
-**Capability discovery (before bulk-loading packs):** start with [`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](docs/CREATIVE_CAPABILITY_DISCOVERY.md) or `aipf capabilities --summary`. Identify relevant families (EraPack / StylePack / ArtMethod / TransformationPack / portable skill / manual authoring reference), then load only those resources. For Heian garment relationship briefs, use `aipf capabilities --heian-garment` or open `references/wardrobe/heian_court_garment_layering.json` after selecting bare EraPack id `heian` — that wardrobe JSON is a manual authoring reference with **no runtime loader**. Do not invent pack IDs; do not advertise unsupported EraPack `id@version` selection; do not dump discovery catalogs into provider prompts.
+**Capability discovery (optional; before bulk-loading packs):** when packs or specialist guides may apply, start with [`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](docs/CREATIVE_CAPABILITY_DISCOVERY.md) or `aipf capabilities --summary`. Identify relevant families (EraPack / StylePack / ArtMethod / TransformationPack / portable skill / manual authoring reference), then load only those resources. Discovery is not required merely because the engine is installed. For Heian garment relationship briefs, use `aipf capabilities --heian-garment` or open `references/wardrobe/heian_court_garment_layering.json` after selecting bare EraPack id `heian` — that wardrobe JSON is a manual authoring reference with **no runtime loader**. Do not invent pack IDs; do not advertise unsupported EraPack `id@version` selection; do not dump discovery catalogs into provider prompts.
 
 Evidence claim loading is routed by historical packs and art method, then filtered by meaningful trigger/context matching. Generic stopwords must never activate claims.
 
@@ -63,7 +85,7 @@ Distinguish original appearance from present survival state. Examples include an
 
 Allowed roles: `identity`, `pose`, `outfit`, `hairstyle`, `artifact`, `style`, `environment`, `layout`, `palette`.
 
-A role is a permission boundary. Outfit does not import identity; layout does not alter identity; style does not import unrelated objects.
+A role is a permission boundary. Outfit does not import identity; layout does not alter identity; style does not import unrelated objects. Distinguish **required identity or object invariants**, **authorized changes**, and **flexible** pose, expression, lighting, camera, and presentation. Do not call a change “wardrobe-only” if presentation adaptation is also authorized. A text-only character description does not establish actual reference-image identity continuity.
 
 ## Identity and body
 
