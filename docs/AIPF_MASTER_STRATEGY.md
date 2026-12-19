@@ -1,7 +1,7 @@
 # AIPF Master Product Strategy
 
 **Authorization:** `AIPF-MASTER-STRATEGY-AND-ECOSYSTEM-CONSOLIDATION-01`  
-**Documentation alignment candidate:** `AIPF-MINIMAL-PATH-AND-STRATEGY-DOCUMENTATION-AMENDMENTS-01` (targeted wording only; owner integration required).  
+**Amendment provenance:** Agentic creative-product and Minimal Path wording aligned under later owner-authorized documentation work; original authorization remains controlling.  
 **Status:** Owner-approved durable product direction.  
 **Audience:** Agents, maintainers, and future product planning.  
 **Related:** [Creative Capability & Skill Strategy (CCSE)](AIPF_CREATIVE_CAPABILITY_AND_SKILL_STRATEGY.md) · [Product architecture](AIPF_PRODUCT_ARCHITECTURE.md) · [Development roadmap](AIPF_DEVELOPMENT_ROADMAP.md) · [Creative research workflow](CREATIVE_RESEARCH_WORKFLOW.md) · [Repository governance](REPOSITORY_AND_ASSET_GOVERNANCE.md)

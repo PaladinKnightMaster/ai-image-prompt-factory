@@ -115,7 +115,7 @@ Do not conflate native capability families, discovery entries, knowledge-resourc
 ### K. Package distribution, product releases, and governance
 
 **Implemented:** Wheel/sdist packaging; knowledge packaging portability; CI; Pages deploy of generated website; GitHub Release `v3.4.0` with manually verified published wheel/sdist identities.  
-**Known limitation:** Automated `release.yml` archive validation failed on the tag-triggered run (see [development roadmap](AIPF_DEVELOPMENT_ROADMAP.md) engineering backlog `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01`). Published artifact integrity was verified independently of that workflow failure.  
+**Historical limitation:** Automated `release.yml` archive validation failed on the product `3.4.0` tag-triggered run. Published artifact integrity was verified independently of that workflow failure. Archive-compatibility **implementation** was later completed in PR #88 with non-publishing release-build validation. Live tag-triggered publication remains unverified until the next authorized release.  
 **Not authorized by product release alone:** PyPI or marketplace publication.  
 **Governance:** See [Repository and Asset Governance](REPOSITORY_AND_ASSET_GOVERNANCE.md).
 ---

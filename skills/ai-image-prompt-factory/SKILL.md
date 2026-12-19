@@ -37,7 +37,9 @@ Use the **smallest sufficient workflow**. Minimal Path is existing **direct auth
 
 ## Engine discovery (no absolute paths)
 
-Follow [references/engine-discovery.md](references/engine-discovery.md):
+Probe the engine only when structured validation/compile or capability listing is actually needed. Ordinary direct authoring does **not** require engine discovery, classification, or compilation.
+
+When an engine is needed, follow [references/engine-discovery.md](references/engine-discovery.md):
 
 1. Prefer `aipf` on PATH.
 2. Else `python -m aipf.cli` with the active environment.

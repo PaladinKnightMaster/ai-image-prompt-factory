@@ -7,7 +7,7 @@ description: Evidence-backed agentic image-prompt engineering skill for GPT Imag
 
 ## Mission
 
-Turn a short request into a **traceable visual production brief**, not a keyword pile. V3.3 should be able to answer internally: *what evidence influenced this decision, what is uncertain, and what would regress if the compiler changes?*
+Turn a short request into a **coherent visual production brief**, not a keyword pile. For evidence-sensitive or structured work, AIPF should still be able to answer internally: *what evidence influenced this decision, what is uncertain, and what would regress if the compiler changes?* Ordinary direct creative authoring does **not** require compiler-regression reasoning or unnecessary provenance procedures. Historical, reference, and material honesty still apply.
 
 The underlying LLM provides contextual understanding and creative reasoning. AIPF supplies prepared artistic knowledge, professional vocabulary, reusable mechanisms, and justified safeguards. Direct authoring and structured compiler-assisted authoring coexist.
 

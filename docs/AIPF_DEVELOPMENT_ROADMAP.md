@@ -42,6 +42,7 @@ Re-verify before treating as current release claims:
 - Photographic Direction and Commercial Visual Direction as shared authoring guidance.
 - Provider adapter source refresh to **2.0.1** (offline SDK contract verified; live execution not verified).
 - Classifier and route-contract hygiene (advisory classifier; `loads_map.json` repository-only). Current classifier work is **closed**.
+- Release-automation archive-compatibility repair merged in PR **#88** (`f3981e6136906a764c3f51e88b8ad9b5aefcc922`); non-publishing release-build validation recorded. Live tag-triggered publication remains unverified until the next authorized release.
 - Private creative gallery: 23 accepted cards / 22 rollback epochs (offline; re-verify before cleanup claims).
 
 **Not completed by product 3.4.0:** EXP-019 empirical completion; scientific closure of historical V3.4 Transformation Intelligence; additional public creative-card publication; CR-026; automatic host skill discovery proof; PyPI publication; published-distribution migration to adapter 2.0.1.
@@ -52,17 +53,14 @@ Genuine public Creative Gallery launch of eight owner-authorized artworks is alr
 
 ## Immediate roadmap
 
-Prioritize creative intelligence and user-facing product value. Retain existing engine foundations. Do **not** require completion of the entire engineering backlog before creative development resumes. This documentation candidate does not itself authorize later operations.
+Prioritize creative intelligence and user-facing product value. Retain existing engine foundations. Do **not** require completion of the entire engineering backlog before creative development resumes. These items are parallel-capable; they are not a rigid sequential process.
 
-1. **Minimal Path and strategy documentation alignment** — this candidate (`AIPF-MINIMAL-PATH-AND-STRATEGY-DOCUMENTATION-AMENDMENTS-01`); owner integration decision required before treating as production documentation.
-2. **Optional bounded comparative visual evaluation** — only if separately authorized; prompt-pilot evidence is formative, not image-effectiveness proof.
-3. **Pose and Gesture Intelligence** — next provisional specialist research territory (shared authoring guidance first; native pack not assumed).
-4. **Fashion and Garment Construction** — thereafter, subject to updated evidence.
-5. **Public Quick Start and onboarding** — existing Pages/docs architecture; no new website framework.
-6. **Original creative concept development and artistic synthesis** — Track A factory purpose, not only constraint compliance.
-7. **Provider maintenance** — separate time-sensitive track (see below).
-8. **Release automation archive-compatibility repair** — remains required before the next product release; does not block ordinary creative research.
-9. **Subsequent product releases** — only after owner authorizes.
+- **Pose and Gesture Intelligence** — next provisional specialist research territory (shared authoring guidance first; native pack not assumed). Fashion and Garment Construction follows, subject to updated evidence.
+- **Public Quick Start and onboarding** — existing Pages/docs architecture; need not wait for completion of all specialist research.
+- **Original creative exploration and artistic synthesis** — continuing Track A factory activities, not only constraint compliance.
+- **Optional bounded comparative visual evaluation** — only if separately authorized. It is **not** a universal prerequisite for future creative research. Prompt-pilot evidence remains formative, not image-effectiveness proof.
+- **Provider maintenance** — separate time-sensitive track (see below).
+- **Subsequent product releases** — only after owner authorizes. Release-automation **implementation** is complete (PR #88). Remaining obligations are live tag-triggered publication verification on the next authorized release, and separate maintenance-release authorization.
 
 Read-only and compatible independent activities may proceed in parallel.
 
@@ -74,7 +72,7 @@ Retain `LIVE_PROVIDER_EXECUTION_NOT_VERIFIED` and `EXECUTOR_RASTER_FORMAT_SIGNAT
 
 | Operation | Status |
 |---|---|
-| `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` | Authorized repair: packaging canary export listing must work in non-Git archives; canary exclusion remains actively asserted; live tag-triggered publication still requires the next authorized release |
+| `AIPF-RELEASE-AUTOMATION-ARCHIVE-COMPATIBILITY-REPAIR-01` | **Implementation complete** (PR #88). Non-publishing release-build validation recorded (`NON_PUBLISHING_RELEASE_BUILD_VALIDATED`). Canary exclusion remains actively asserted. **Live tag-triggered publication** remains unverified until the next authorized release (`LIVE_TAG_TRIGGERED_RELEASE_WORKFLOW_VERIFIED` is distinct). Do not reopen completed implementation. |
 
 **Historical failure:** tag-triggered run [48783487601](https://github.com/PaladinKnightMaster/ai-image-prompt-factory/actions/runs/48783487601) failed on `test_sdist_excludes_uninventoried_canary` during non-Git archive validation. That historical run remains failed; repair does not rewrite it.
 
@@ -90,7 +88,7 @@ Retain `LIVE_PROVIDER_EXECUTION_NOT_VERIFIED` and `EXECUTOR_RASTER_FORMAT_SIGNAT
 - New aesthetic directions (evidence-driven; not pack spam)
 - Historical capability development
 - Gallery-to-capability discovery
-- Future product releases (after automation repair)
+- Future product releases (after owner authorization; live tag-triggered workflow still unverified)
 
 Relational Visual Intelligence, EraPack multi-version retention, compiler-route composability, and state-aware material intelligence remain **conditional Track B** work, inactive until demonstrated creative need.
 
