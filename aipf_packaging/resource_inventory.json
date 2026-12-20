@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "description": "Allowlisted public knowledge resources for installed aipf wheels",
   "file_count": 137,
-  "total_bytes": 688981,
+  "total_bytes": 688881,
   "files": [
     {
       "path": "compatibility/compatibility_rules.json",
@@ -491,8 +491,8 @@
     },
     {
       "path": "references/authoring/pose_and_gesture.md",
-      "sha256": "51f7b001e85df428add44a5adc5e7bf2804dd437c1ee7eeac856bb0e64fd7ae0",
-      "size": 16283
+      "sha256": "43bf4a6276550120c45dbcd9cafab677600532939663f24776eecd2edc9680f5",
+      "size": 16183
     },
     {
       "path": "references/authoring/positive_constraints_and_lighting.md",

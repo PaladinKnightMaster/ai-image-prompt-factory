@@ -166,7 +166,7 @@ Create an evening photograph of one adult walking through a covered city arcade.
 Agent note: this scene is historically nonspecific. Label it historically inspired. Do not call it a reconstruction. Historical Creative Modes and wardrobe references still own period, occasion, and garment authority if the user later specifies them.
 
 ```text
-Create a historically inspired interior portrait of one adult scholar seated at a wooden desk, wearing wide-sleeved robes of unspecified period. The figure sits upright, pelvis supported by the chair, torso quiet, head slightly lowered toward an open manuscript. Wide sleeves fall from relaxed arms; one hand steadies the page, the other rests near the book without covering the text. Gaze stays on the manuscript. Keep sleeve space, desk contact, and composed attention readable.
+Create a historically inspired interior portrait of one adult scholar seated at a wooden desk, wearing wide-sleeved robes of unspecified period. The figure sits upright, head slightly lowered toward an open manuscript. Wide sleeves hang naturally from relaxed arms. One hand steadies the page; the other rests near the book without covering the text. Gaze stays on the manuscript.
 ```
 
 ### Example D — Intended interaction versus independent staging

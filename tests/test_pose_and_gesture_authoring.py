@@ -79,6 +79,9 @@ def test_provider_examples_use_observable_language():
     scholar = fences[2].lower()
     assert "historically inspired" in scholar
     assert "unspecified period" in scholar
+    assert "pelvis supported" not in scholar
+    assert "keep sleeve space" not in scholar
+    assert "wide sleeves hang naturally" in scholar
 
 
 def test_discovery_index_lists_pose_and_gesture():
