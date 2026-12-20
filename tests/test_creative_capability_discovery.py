@@ -150,6 +150,7 @@ def test_manual_index_packaged_when_allowlisted():
     assert "references/authoring/positive_constraints_and_lighting.md" in paths
     assert "references/authoring/multistage_artifact_transform.md" in paths
     assert "references/authoring/selective_character_preservation.md" in paths
+    assert "references/authoring/pose_and_gesture.md" in paths
     assert "references/authoring/historical_creative_modes.md" in paths
     assert "references/authoring/nephrite_carved_relief.md" in paths
 
