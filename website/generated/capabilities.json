@@ -8,9 +8,9 @@
     "ArtMethod": 12,
     "TransformationPack": 4,
     "native_runtime": 31,
-    "manual_index": 11,
+    "manual_index": 12,
     "skills": 2,
-    "discovery_entries": 42
+    "discovery_entries": 43
   },
   "native": [
     {
@@ -248,6 +248,12 @@
       "title": "Commercial visual direction (product authority, packaging, construction, typography, campaigns)",
       "classification": "SHARED_AUTHORING_GUIDANCE",
       "path": "references/authoring/commercial_visual_direction.md"
+    },
+    {
+      "id": "pose-and-gesture",
+      "title": "Pose and gesture (support, movement, hands, garment response, interpersonal staging)",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "path": "references/authoring/pose_and_gesture.md"
     },
     {
       "id": "historical-creative-modes",

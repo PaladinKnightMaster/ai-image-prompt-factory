@@ -165,8 +165,8 @@ same packaged path.
   Discovery entries must not advertise paths missing from the corresponding
   installed inventory.   Shared authoring Markdown for lighting, Selective
   Visual Hierarchy, multistage artifact-transform guidance, selective
-  character-preservation guidance, photographic direction, and commercial visual
-  direction (plus nephrite notes, historical creative-mode
-  notes, and related examples) is inventoried for wheel resolution.
+  character-preservation guidance, photographic direction, commercial visual
+  direction, and pose and gesture guidance (plus nephrite notes, historical
+  creative-mode notes, and related examples) is inventoried for wheel resolution.
 
 Focused tests: `tests/test_creative_capability_discovery.py`.
