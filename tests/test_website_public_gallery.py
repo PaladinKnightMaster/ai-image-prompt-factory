@@ -53,6 +53,14 @@ def test_pg02_pg03_creative_gallery_and_prompt_library(tmp_path: Path):
     assert "data-prompt-viewer" in html
     assert "pub-demo-ink-threshold-01" not in html
     assert "PUBLIC_CREATIVE_ASSET_LICENSING" in html
+    assert "https://github.com/PaladinKnightMaster/ai-image-prompt-factory/blob/main/docs/PUBLIC_CREATIVE_ASSET_LICENSING.md" in html
+    assert 'href="../docs/PUBLIC_CREATIVE_ASSET_LICENSING.md"' not in html
+    assert 'href="../SKILL.md"' not in html
+    assert 'href="../LICENSE"' not in html
+    assert "pip install ai-image-prompt-factory" not in html
+    assert "not published on PyPI" in html
+    assert "docs/QUICK_START.md" in html
+    assert "/ai-image-prompt-factory" in html
     for cid in expected:
         assert cid in html
         assert (out / "assets" / "creative" / f"{cid}.webp").exists()
@@ -74,6 +82,7 @@ def test_pg04_creative_index_launch_census(tmp_path: Path):
     assert caps["counts"]["native_runtime"] == 31
     assert caps["counts"]["discovery_entries"] == 43
     assert len(caps["skills"]) == 2
+    assert caps["docs"]["quick_start"] == "docs/QUICK_START.md"
 
 
 def test_pg05_capability_linkage(tmp_path: Path):

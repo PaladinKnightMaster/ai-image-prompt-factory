@@ -5,11 +5,15 @@
 [![License](https://img.shields.io/github/license/PaladinKnightMaster/ai-image-prompt-factory)](LICENSE)
 [![XERJ Corpus Hub contributor](https://hub.xerj.org/contributors/PaladinKnightMaster/badge.svg)](https://hub.xerj.org/contributors/PaladinKnightMaster)
 
-**[View the public benchmark gallery →](https://paladinknightmaster.github.io/ai-image-prompt-factory/)**
+**[Public gallery and Quick Start →](https://paladinknightmaster.github.io/ai-image-prompt-factory/)**
+
+AIPF is an **agentic creative intelligence factory and reusable image-authoring skill**. It helps develop sophisticated, coherent, research-informed image-generation prompts through artistic knowledge, concept development, style and method intelligence, historical and material understanding, photography and composition, pose and garment expression, and reusable creative mechanisms. Start with [docs/QUICK_START.md](docs/QUICK_START.md). You do not need the compiler or capability taxonomies to begin.
+
+The underlying language model contributes contextual understanding and creative reasoning. AIPF contributes reusable specialist intelligence and appropriate creative workflows. AIPF produces a provider-ready prompt; image generation happens in a separately available tool. Host automatic skill discovery is not verified. Generated-image effectiveness is not established. AIPF is not published on PyPI.
 
 **V3.4** consolidates post-V3.3 creative intelligence on a stable product label: capability discovery, native StylePack foundation, PromptRecipe workflows, and Agent Skills installation (including wheel-packaged skill sources). See [QUICK_START.md](docs/QUICK_START.md) and [RELEASE_NOTES_V3.4.md](docs/RELEASE_NOTES_V3.4.md). Default creative compiler remains `3.2.0`.
 
-**Empirical Lab** - an installable, agentic GPT Image 2 prompt compiler and controlled visual-research environment combining evidence-backed historical/material reasoning, preregistered prompt experiments, frozen fixtures, reviewer/blind evaluation, execution provenance, replication, transfer testing, and first-party benchmarks.
+**Empirical Lab** remains available as an installable, agentic prompt compiler and controlled visual-research environment combining evidence-backed historical/material reasoning, preregistered prompt experiments, frozen fixtures, reviewer/blind evaluation, execution provenance, replication, transfer testing, and first-party benchmarks.
 
 **Product direction:** AIPF is a research-driven creative image intelligence ecosystem (capabilities, compiler, skills, gallery, and scientific provenance) — see [Master Product Strategy](docs/AIPF_MASTER_STRATEGY.md), [Product Architecture](docs/AIPF_PRODUCT_ARCHITECTURE.md), and [Development Roadmap](docs/AIPF_DEVELOPMENT_ROADMAP.md).
 
@@ -58,11 +62,35 @@ User Request
 - V3.2 corpus intelligence, VisualPattern discipline, evidence-aware compilation, benchmarks, and public/private boundaries remain intact.
 ## Quick start
 
+First-use path for creative users: [`docs/QUICK_START.md`](docs/QUICK_START.md).
+
+Keep four steps distinct: obtain the skill files, install them into the Agent Skills project you will chat in, optionally install the AIPF engine/CLI, then select or invoke the skill in a supported host.
+
+Skill-only access does not require Python or the compiler. Copy `skills/ai-image-prompt-factory/` into that project's `.agents/skills/ai-image-prompt-factory/`, keeping the skill's relative `references/` files.
+
+AIPF is not published on PyPI. Optional engine install from a current source checkout:
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate
-pip install -e .[dev]
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# POSIX: source .venv/bin/activate
+pip install .
+aipf skills install --dry-run
+aipf skills install
+aipf skills status
+```
 
+`aipf skills install` uses the current project by default and copies skills into that project's `.agents/skills/`. If the intended project is elsewhere, use `--project-root`.
+
+Then open a fresh agent chat in that project and invoke `/ai-image-prompt-factory` if the host supports named skill invocation. Automatic host discovery is not verified. Other hosts are not claimed as verified.
+
+Skill install details: [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).  
+V3.4 release notes: [`docs/RELEASE_NOTES_V3.4.md`](docs/RELEASE_NOTES_V3.4.md).
+
+### Developer and research commands
+
+```bash
+pip install -e .[dev]
 python scripts/validate_repo.py
 aipf capabilities --summary
 aipf stylepacks
@@ -76,18 +104,6 @@ aipf prompt-audit path/to/prompt.txt
 
 Creative capability discovery and authoring routing:
 [`docs/CREATIVE_CAPABILITY_DISCOVERY.md`](docs/CREATIVE_CAPABILITY_DISCOVERY.md).
-
-Agent Skills host installation (no absolute paths):
-
-```bash
-aipf skills install --dry-run
-aipf skills install
-aipf skills status
-```
-
-First-use guide: [`docs/QUICK_START.md`](docs/QUICK_START.md).  
-Skill install details: [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).  
-V3.4 release notes: [`docs/RELEASE_NOTES_V3.4.md`](docs/RELEASE_NOTES_V3.4.md).
 
 Compile a case:
 

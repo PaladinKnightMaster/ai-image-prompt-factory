@@ -35,6 +35,11 @@ DEFAULT_CREATIVE = ROOT / "website" / "data" / "creative_cards.public.json"
 PUBLIC_STATUSES = {"publishable", "first_party", "generated_by_project"}
 AUTHORIZED = "OWNER_PUBLIC_AUTHORIZED"
 GROUPS = ["golden", "public", "experimental", "regression"]
+GITHUB_BLOB = "https://github.com/PaladinKnightMaster/ai-image-prompt-factory/blob/main"
+
+
+def gh_blob(path: str) -> str:
+    return f"{GITHUB_BLOB}/{path.lstrip('/')}"
 
 
 def _read(path: Path):
@@ -174,7 +179,7 @@ def capability_records() -> dict:
         "skills": skills,
         "docs": {
             "discovery": "docs/CREATIVE_CAPABILITY_DISCOVERY.md",
-            "quick_start": "SKILL.md",
+            "quick_start": "docs/QUICK_START.md",
             "public_gallery_policy": "docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md",
         },
     }
@@ -405,8 +410,8 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
 {_nav("creative")}
 {mode_banner}
 <div class="eyebrow">Public creative product · AIPF v{html.escape(str(caps.get("product_version") or "3.4.0"))}</div>
-<h1>Creative Factory Gallery</h1>
-<p class="lede">Browse authorized creative examples, copy approved prompts, discover capabilities and skills, and keep the research benchmark lab intact. Private corpora are never published by the default site build.</p>
+<h1>AI Image Prompt Factory</h1>
+<p class="lede">AIPF is an agentic creative intelligence factory and reusable image-authoring skill. It helps turn an ordinary creative request into a coherent, research-informed image-generation prompt. Start with the <a href="#docs" data-nav="docs">Quick Start</a>, then browse authorized examples. AIPF produces a prompt; image generation happens in a separately available tool. Private corpora are never published by the default site build.</p>
 </header>
 <main>
 <section id="creative" class="section active" aria-label="Creative Gallery">
@@ -449,25 +454,62 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
 </section>
 
 <section id="docs" class="section" aria-label="Documentation">
-  <h2>Documentation and Quick Start</h2>
+  <h2>Quick Start</h2>
   <div class="panel">
+    <p>Describe the picture you want in ordinary language. AIPF helps develop a usable image-generation prompt. You do not need SemanticSpec, capability taxonomies, or compiler internals to begin. Ordinary authoring understands the request, retrieves specialist knowledge only when needed, writes a coherent prompt, and checks for contradictions.</p>
+    <h3>1. Keep four steps distinct</h3>
     <ul>
-      <li><a href="../SKILL.md">Root skill / quick start</a> (<code>skills/ai-image-prompt-factory</code> in repository)</li>
-      <li><a href="../docs/CREATIVE_CAPABILITY_DISCOVERY.md">Creative capability discovery</a></li>
-      <li><a href="../docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md">Public gallery and prompt library policy</a></li>
-      <li><a href="../docs/PUBLIC_CREATIVE_ASSET_LICENSING.md">Public creative asset licensing notice</a></li>
-      <li><a href="../docs/PROMPT_RECIPE.md">PromptRecipe</a></li>
+      <li><strong>Obtain the skill files</strong> from <code>skills/ai-image-prompt-factory/</code>, or from packaged skill sources after a supported install.</li>
+      <li><strong>Install the skill into the project you will chat in</strong>, typically that project's <code>.agents/skills/</code> directory.</li>
+      <li><strong>Optional:</strong> install the AIPF engine and CLI if you want the <code>aipf</code> installer or structured compile. Python 3.10+ is needed only for this step.</li>
+      <li><strong>Select or invoke the skill</strong> in a supported host. Prefer <code>/ai-image-prompt-factory</code>.</li>
+    </ul>
+    <p>An Agent Skills-compatible host is needed for skill invocation. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified. A separately available image-generation tool is needed only if you want a picture. AIPF does not generate images as part of ordinary skill use.</p>
+    <h3>2. Skill-only access</h3>
+    <p>Python and the compiler are not required for ordinary authoring. Copy <code>skills/ai-image-prompt-factory/</code> into the project you will chat in as <code>.agents/skills/ai-image-prompt-factory/</code>, keeping the skill's relative <code>references/</code> files.</p>
+    <h3>3. Optional engine install from current source</h3>
+    <p>AIPF is not published on PyPI. <code>pip install</code> also does not register Agent Skills with a host.</p>
+    <pre>git clone https://github.com/PaladinKnightMaster/ai-image-prompt-factory.git
+cd ai-image-prompt-factory
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# POSIX: source .venv/bin/activate
+pip install .
+aipf skills install --dry-run
+aipf skills install
+aipf skills status</pre>
+    <p><code>aipf skills install</code> uses the current project by default. If the intended project is elsewhere, pass <code>--project-root</code>.</p>
+    <p class="meta">The published <a href="https://github.com/PaladinKnightMaster/ai-image-prompt-factory/releases/tag/v3.4.0">v3.4.0 GitHub Release wheel</a> is a real artifact, but it is older than current <code>main</code>. Prefer current source for the latest skill text and authoring guidance.</p>
+    <h3>4. Invoke the skill where supported</h3>
+    <p>Open a fresh agent chat in the project where the skill was installed. Prefer named invocation: <code>/ai-image-prompt-factory</code>. Automatic host discovery is not verified. If the skill does not appear, select or name it explicitly.</p>
+    <h3>5. Start with a simple request</h3>
+    <pre>A quiet cafe corner with one ceramic cup and morning sidelight.
+No historical costume, no noir styling.</pre>
+    <p>Expect a provider-ready prompt. Copy it into a separately available image-generation tool. Ask for historical, photographic, pose, or material direction when you want more specialist authoring. Structured recipes and compilation are optional.</p>
+    <p class="meta">These public notes are onboarding guidance, not independently tested live-agent output and not a claim of generated-image effectiveness. Full first-use text, authored demonstrations, and gallery learning notes: <a href="{html.escape(gh_blob("docs/QUICK_START.md"))}">docs/QUICK_START.md</a>.</p>
+  </div>
+  <div class="panel">
+    <h3>Documentation</h3>
+    <ul>
+      <li><a href="{html.escape(gh_blob("docs/QUICK_START.md"))}">Quick Start</a></li>
+      <li><a href="{html.escape(gh_blob("skills/ai-image-prompt-factory/SKILL.md"))}">General skill entry point</a> (<code>skills/ai-image-prompt-factory</code>)</li>
+      <li><a href="{html.escape(gh_blob("docs/AGENT_SKILL_INSTALLATION.md"))}">Agent skill installation</a></li>
+      <li><a href="{html.escape(gh_blob("docs/CREATIVE_CAPABILITY_DISCOVERY.md"))}">Creative capability discovery</a></li>
+      <li><a href="{html.escape(gh_blob("docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md"))}">Public gallery and prompt library policy</a></li>
+      <li><a href="{html.escape(gh_blob("docs/PUBLIC_CREATIVE_ASSET_LICENSING.md"))}">Public creative asset licensing notice</a></li>
+      <li><a href="{html.escape(gh_blob("docs/PROMPT_RECIPE.md"))}">PromptRecipe</a> (optional structured authoring)</li>
+      <li><a href="{html.escape(gh_blob("SKILL.md"))}">In-checkout runtime contract</a></li>
       <li><a href="creative_index.json">Machine-readable public creative index</a></li>
       <li><a href="cases.json">Research cases JSON</a></li>
       <li><a href="capabilities.json">Capabilities JSON</a></li>
     </ul>
-    <p class="meta">Host skill discovery is not claimed by this website. Installable skills: <code>ai-image-prompt-factory</code>, <code>aipf-fairytale-noir@0.1.3</code>.</p>
+    <p class="meta">Host skill discovery is not claimed by this website. Installable skills: <code>ai-image-prompt-factory</code>, <code>aipf-fairytale-noir@0.1.3</code>. GitHub Pages publishes only <code>website/generated</code>, so documentation links point at the public repository.</p>
   </div>
 </section>
 </main>
 <footer>
   <p>AI Image Prompt Factory v{html.escape(str(caps.get("product_version") or "3.4.0"))}. Default public build fails closed for unauthorized creative records. Internal source corpora are never copied by this generator.</p>
-  <p class="meta">Software/docs/recipes: MIT (<a href="../LICENSE">LICENSE</a>). Creative Gallery artworks: public display only — no blanket artwork reuse license. Approved prompts may be copied/adapted for image creation to the extent the owner can grant. See <a href="../docs/PUBLIC_CREATIVE_ASSET_LICENSING.md">public creative asset licensing</a>.</p>
+  <p class="meta">Software/docs/recipes: MIT (<a href="{html.escape(gh_blob("LICENSE"))}">LICENSE</a>). Creative Gallery artworks: public display only — no blanket artwork reuse license. Approved prompts may be copied/adapted for image creation to the extent the owner can grant. See <a href="{html.escape(gh_blob("docs/PUBLIC_CREATIVE_ASSET_LICENSING.md"))}">public creative asset licensing</a>.</p>
 </footer>
 <script>{PROMPT_VIEWER_JS}</script>
 <script>

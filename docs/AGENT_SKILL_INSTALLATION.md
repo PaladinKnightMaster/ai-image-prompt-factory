@@ -43,7 +43,7 @@ aipf skills install --project-root .
 aipf skills status --project-root .
 ```
 
-Wheel-only users (no checkout) can run the same commands after `pip install ai-image-prompt-factory`; the installer reads packaged `_skills`. Optional override:
+Wheel-only users (no checkout) can run the same commands after installing a published GitHub Release wheel or another supported local package. AIPF is **not** published on PyPI; do not use `pip install ai-image-prompt-factory`. The installer reads packaged `_skills`. Optional override:
 
 ```bash
 aipf skills install --project-root . --source-root /path/to/checkout

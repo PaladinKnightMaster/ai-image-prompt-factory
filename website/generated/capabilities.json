@@ -291,7 +291,7 @@
   ],
   "docs": {
     "discovery": "docs/CREATIVE_CAPABILITY_DISCOVERY.md",
-    "quick_start": "SKILL.md",
+    "quick_start": "docs/QUICK_START.md",
     "public_gallery_policy": "docs/PUBLIC_GALLERY_AND_PROMPT_LIBRARY.md"
   }
 }
