@@ -14,7 +14,7 @@ Outputs land in `website/generated/` and are what Pages deploys.
 2. **Prompt Library** — approved prompts with copy controls  
 3. **Capability Explorer** — registry-backed native packs, manual refs, skills  
 4. **Research Lab** — preserved scientific / benchmark cases  
-5. **Docs / Quick Start** — links to product documentation and JSON indexes  
+5. **Docs / Quick Start** — on-site first-use guidance, GitHub documentation links, and JSON indexes  
 
 Artwork reuse is display-only; software remains MIT. See `docs/PUBLIC_CREATIVE_ASSET_LICENSING.md`.
 

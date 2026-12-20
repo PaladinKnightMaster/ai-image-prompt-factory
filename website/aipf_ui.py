@@ -309,6 +309,8 @@ button{cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink)}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:22px;color:var(--muted);background:rgba(255,255,255,.45)}
 .section{display:none}.section.active{display:block}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px}
+.panel pre{margin:8px 0 12px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;font:13px/1.5 var(--mono)}
+.panel h3{margin:1em 0 .4em;font-size:1.05rem}
 .list{display:grid;gap:10px}.list article{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
 footer{color:var(--muted);font:13px/1.45 var(--sans)}
 .banner-private{border:1px solid #e0b48f;background:var(--warn-bg);border-radius:10px;padding:12px 14px;margin:0 0 14px}
