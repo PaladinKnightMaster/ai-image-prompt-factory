@@ -25,9 +25,18 @@ You do **not** need to learn SemanticSpec, capability taxonomies, compiler inter
 
 ## B. What you need
 
-- A computer with **Python 3.10 or later** if you want the `aipf` installer and engine.
-- An **Agent Skills host** if you want the skill available inside an agent chat. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified.
-- A **separately available image-generation tool** if you want to turn the prompt into a picture. AIPF does not generate images as part of ordinary skill use.
+Keep these four steps distinct:
+
+| Step | What it means | Required to begin? |
+|---|---|---|
+| A. Obtain the skill files | Get `skills/ai-image-prompt-factory/` from the repository, or packaged skill sources from a supported install | Yes, if the skill is not already present |
+| B. Install the skill into a project | Copy those files into the Agent Skills directory of the **project you will chat in**, typically `.agents/skills/` | Yes, for host skill use |
+| C. Install the optional AIPF engine and CLI | Python package that provides `aipf`, including the skill installer and optional compiler | Optional for ordinary authoring; needed only if you want the `aipf` installer or structured compile |
+| D. Select or invoke the skill | In a supported host, name or select `/ai-image-prompt-factory` | Yes, where the host requires explicit selection |
+
+- A computer with **Python 3.10 or later** is needed only for step C.
+- An **Agent Skills-compatible host** is needed for step D. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified.
+- A **separately available image-generation tool** is needed only if you want to turn the prompt into a picture. AIPF does not generate images as part of ordinary skill use.
 
 You can start with a natural-language request. Structured compilation is optional.
 
@@ -35,9 +44,21 @@ You can start with a natural-language request. Structured compilation is optiona
 
 AIPF is **not published on PyPI**. Do not use `pip install ai-image-prompt-factory`.
 
-Python `pip install` also does **not** register Agent Skills with a host. After the engine is available, install the skill into the project where you use the agent.
+Python `pip install` also does **not** register Agent Skills with a host.
 
-### Current repository source (recommended for the latest skill and authoring guidance)
+The **project** is the folder you will open in the agent host. Install the skill into that project's `.agents/skills/` directory, not into an unrelated folder.
+
+### Skill-only access (no Python or compiler required)
+
+1. Obtain the repository, for example by cloning it or downloading the source.
+2. Copy `skills/ai-image-prompt-factory/` into the project you will chat in, as `.agents/skills/ai-image-prompt-factory/`.
+3. Keep the skill's relative `references/` files with that folder.
+
+This path obtains and installs the general skill. It does not install the AIPF engine. Ordinary direct authoring does not require the compiler.
+
+### Optional engine and CLI from current source
+
+Recommended when you want the `aipf` installer, packaged knowledge, or optional structured compile, and the latest skill text:
 
 ```bash
 git clone https://github.com/PaladinKnightMaster/ai-image-prompt-factory.git
@@ -64,7 +85,7 @@ The tagged product release `v3.4.0` publishes a wheel and sdist on [GitHub Relea
 pip install https://github.com/PaladinKnightMaster/ai-image-prompt-factory/releases/download/v3.4.0/ai_image_prompt_factory-3.4.0-py3-none-any.whl
 ```
 
-### Install the Agent Skill into your project
+### Install the Agent Skill with the optional CLI
 
 From the project where you will chat with the agent:
 
@@ -74,9 +95,9 @@ aipf skills install
 aipf skills status
 ```
 
-This copies skills into project-local `.agents/skills/`. On a wheel-only machine, the installer reads packaged skill sources. `--source-root` can point at a checkout when needed.
+These commands use the current project by default. If the intended project is elsewhere, pass `--project-root`.
 
-Manual copy also works: copy `skills/ai-image-prompt-factory/` into that project's `.agents/skills/ai-image-prompt-factory/`, keeping the skill's relative `references/` files.
+This copies skills into that project's `.agents/skills/`. On a wheel-only machine, the installer reads packaged skill sources. `--source-root` can point at a checkout when needed.
 
 Details: [AGENT_SKILL_INSTALLATION.md](AGENT_SKILL_INSTALLATION.md).
 
@@ -161,7 +182,7 @@ No historical costume, no noir styling.
 **AIPF-assisted example prompt**
 
 ```text
-A quiet contemporary cafe corner. One ceramic cup sits on a small wooden table beside a window. Soft morning sidelight from that window is the only motivated light, falling across the cup and a short stretch of tabletop. Keep the scene still and unoccupied: no people, no extra cups, no historical costume, no noir lighting, no rain-night atmosphere, and no decorative clutter. Show the cup's glazed ceramic surface, a faint window reflection in the glaze, and a simple cafe interior beyond, slightly softer than the cup. Natural color, ordinary daylight warmth, photographic but unforced.
+A quiet contemporary cafe corner. One ceramic cup sits on a small wooden table beside a window. Soft morning sidelight from that window falls across the cup and a short stretch of tabletop. The corner is still and unoccupied. No historical costume and no noir styling. Show the cup's glazed ceramic surface, a faint window reflection in the glaze, and a simple cafe interior beyond, slightly softer than the cup. Natural color, ordinary daylight warmth, photographic but unforced.
 ```
 
 **Useful contribution**
@@ -179,7 +200,7 @@ A small boat on a misty river, like an old Chinese ink painting.
 **AIPF-assisted example prompt**
 
 ```text
-An original historically informed Southern Song-informed monochrome ink landscape, presented as the painted silk surface itself rather than a photograph of a scroll. Compose a vertical hanging-scroll field: distant hills dissolved in pale wet washes, a broad middle river of reserved unpainted silk, and a nearer bank with slightly darker dry-brush rocks. Place one small boat on the water as a quiet narrative accent, subordinate to the landscape and the empty silk. Let brush-tip taper, wet-wash feathering, and dry-brush drag describe form. Do not simulate photographic depth of field, softbox lighting, airbrush gradients, or a black watercolor overlay on a photo. Do not invent seals, signatures, calligraphy, or fake aging. This is an original historically informed painting, not a reconstruction of a named museum work.
+An original Southern Song monochrome ink landscape, presented as the painted silk surface itself rather than a photograph of a scroll. Compose a vertical hanging-scroll field: distant hills dissolved in pale wet washes, a broad middle river of reserved unpainted silk, and a nearer bank with slightly darker dry-brush rocks. Place one small boat on the water as a quiet narrative accent, subordinate to the landscape and the empty silk. Let brush-tip taper, wet-wash feathering, and dry-brush drag describe form. Do not simulate photographic depth of field, softbox lighting, airbrush gradients, or a black watercolor overlay on a photo. Do not invent seals, signatures, calligraphy, or fake aging. This is an original historically informed painting, not a reconstruction of a named museum work.
 ```
 
 **Useful contribution**
@@ -197,12 +218,12 @@ A fashion photograph of an adult woman in a dark silk evening gown, looking back
 **AIPF-assisted example prompt**
 
 ```text
-A contemporary fashion editorial photograph of one adult woman in a dark silk evening gown, shown from a three-quarter rear angle in a quiet interior. She is mid-turn: weight settled on the supporting foot, torso rotating enough for the requested look-back to be readable, head turning back over the shoulder without an impossible neck twist. Gaze returns toward the camera as an attention event, not as a required smile or story. The near hand rests lightly on the gown at the hip; the far arm stays quiet. Dark silk shows a restrained directional sheen along the folds created by the turn; do not flatten the cloth into plastic shine. Soft directional key light from the camera-left side reveals the face plane and the gown's construction, with the background kept simpler than the figure. Eye-level medium-full framing, enough length to read the gown and the turn. No extra people, no historical costume unless requested, and no claim that this prompt improves anatomy or hand generation.
+A contemporary fashion editorial photograph of one adult woman in a dark silk evening gown, shown from a three-quarter rear angle in a quiet interior. She is mid-turn: weight settled on the supporting foot, torso rotating enough for the requested look-back to be readable, head turning back over the shoulder without an impossible neck twist. Gaze returns toward the camera as an attention event, not as a required smile or story. The near hand rests lightly on the gown at the hip; the far arm stays quiet. Dark silk shows a restrained directional sheen along the folds created by the turn; do not flatten the cloth into plastic shine. Soft directional key light from the camera-left side reveals the face plane and the gown's construction, with the background kept simpler than the figure. Eye-level medium-full framing, enough length to read the gown and the turn. No extra people and no historical costume.
 ```
 
 **Useful contribution**
 
-The look-back is the load-bearing action. AIPF can coordinate pose, garment response, and camera so the turn, silk, and framing describe one figure rather than a list of unrelated fashion adjectives. The three-quarter rear camera and hip-hand placement are **optional interpretation**. The adult subject, dark silk evening gown, and look-back remain the user's mandatory request.
+The look-back is the load-bearing action. AIPF can coordinate pose, garment response, and camera so the turn, silk, and framing describe one figure rather than a list of unrelated fashion adjectives. The three-quarter rear camera and hip-hand placement are **optional interpretation**. The adult subject, dark silk evening gown, and look-back remain the user's mandatory request. This demonstration does not claim improved anatomy or hand generation.
 
 ## Existing public gallery examples
 

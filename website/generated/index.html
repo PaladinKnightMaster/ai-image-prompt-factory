@@ -1276,13 +1276,17 @@ Material failure checks: avoid orange plastic surface; stone-like diffuse shadin
   <h2>Quick Start</h2>
   <div class="panel">
     <p>Describe the picture you want in ordinary language. AIPF helps develop a usable image-generation prompt. You do not need SemanticSpec, capability taxonomies, or compiler internals to begin. Ordinary authoring understands the request, retrieves specialist knowledge only when needed, writes a coherent prompt, and checks for contradictions.</p>
-    <h3>1. What you need</h3>
+    <h3>1. Keep four steps distinct</h3>
     <ul>
-      <li>Python 3.10+ if you want the <code>aipf</code> installer and engine.</li>
-      <li>An Agent Skills host if you want the skill inside an agent chat. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified.</li>
-      <li>A separately available image-generation tool if you want a picture. AIPF does not generate images as part of ordinary skill use.</li>
+      <li><strong>Obtain the skill files</strong> from <code>skills/ai-image-prompt-factory/</code>, or from packaged skill sources after a supported install.</li>
+      <li><strong>Install the skill into the project you will chat in</strong>, typically that project's <code>.agents/skills/</code> directory.</li>
+      <li><strong>Optional:</strong> install the AIPF engine and CLI if you want the <code>aipf</code> installer or structured compile. Python 3.10+ is needed only for this step.</li>
+      <li><strong>Select or invoke the skill</strong> in a supported host. Prefer <code>/ai-image-prompt-factory</code>.</li>
     </ul>
-    <h3>2. Install from current source</h3>
+    <p>An Agent Skills-compatible host is needed for skill invocation. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified. A separately available image-generation tool is needed only if you want a picture. AIPF does not generate images as part of ordinary skill use.</p>
+    <h3>2. Skill-only access</h3>
+    <p>Python and the compiler are not required for ordinary authoring. Copy <code>skills/ai-image-prompt-factory/</code> into the project you will chat in as <code>.agents/skills/ai-image-prompt-factory/</code>, keeping the skill's relative <code>references/</code> files.</p>
+    <h3>3. Optional engine install from current source</h3>
     <p>AIPF is not published on PyPI. <code>pip install</code> also does not register Agent Skills with a host.</p>
     <pre>git clone https://github.com/PaladinKnightMaster/ai-image-prompt-factory.git
 cd ai-image-prompt-factory
@@ -1293,10 +1297,11 @@ pip install .
 aipf skills install --dry-run
 aipf skills install
 aipf skills status</pre>
+    <p><code>aipf skills install</code> uses the current project by default. If the intended project is elsewhere, pass <code>--project-root</code>.</p>
     <p class="meta">The published <a href="https://github.com/PaladinKnightMaster/ai-image-prompt-factory/releases/tag/v3.4.0">v3.4.0 GitHub Release wheel</a> is a real artifact, but it is older than current <code>main</code>. Prefer current source for the latest skill text and authoring guidance.</p>
-    <h3>3. Invoke the skill where supported</h3>
+    <h3>4. Invoke the skill where supported</h3>
     <p>Open a fresh agent chat in the project where the skill was installed. Prefer named invocation: <code>/ai-image-prompt-factory</code>. Automatic host discovery is not verified. If the skill does not appear, select or name it explicitly.</p>
-    <h3>4. Start with a simple request</h3>
+    <h3>5. Start with a simple request</h3>
     <pre>A quiet cafe corner with one ceramic cup and morning sidelight.
 No historical costume, no noir styling.</pre>
     <p>Expect a provider-ready prompt. Copy it into a separately available image-generation tool. Ask for historical, photographic, pose, or material direction when you want more specialist authoring. Structured recipes and compilation are optional.</p>

@@ -64,7 +64,11 @@ User Request
 
 First-use path for creative users: [`docs/QUICK_START.md`](docs/QUICK_START.md).
 
-AIPF is not published on PyPI. From a current source checkout:
+Keep four steps distinct: obtain the skill files, install them into the Agent Skills project you will chat in, optionally install the AIPF engine/CLI, then select or invoke the skill in a supported host.
+
+Skill-only access does not require Python or the compiler. Copy `skills/ai-image-prompt-factory/` into that project's `.agents/skills/ai-image-prompt-factory/`, keeping the skill's relative `references/` files.
+
+AIPF is not published on PyPI. Optional engine install from a current source checkout:
 
 ```bash
 python -m venv .venv
@@ -76,7 +80,9 @@ aipf skills install
 aipf skills status
 ```
 
-Then open a fresh agent chat in that project and invoke `/ai-image-prompt-factory` if the host supports named skill invocation. Automatic host discovery is not verified.
+`aipf skills install` uses the current project by default and copies skills into that project's `.agents/skills/`. If the intended project is elsewhere, use `--project-root`.
+
+Then open a fresh agent chat in that project and invoke `/ai-image-prompt-factory` if the host supports named skill invocation. Automatic host discovery is not verified. Other hosts are not claimed as verified.
 
 Skill install details: [`docs/AGENT_SKILL_INSTALLATION.md`](docs/AGENT_SKILL_INSTALLATION.md).  
 V3.4 release notes: [`docs/RELEASE_NOTES_V3.4.md`](docs/RELEASE_NOTES_V3.4.md).

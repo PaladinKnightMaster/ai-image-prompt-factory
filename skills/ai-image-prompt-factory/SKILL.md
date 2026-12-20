@@ -88,10 +88,12 @@ When identity or object properties matter, distinguish required invariants, auth
 
 ## Installation note
 
-Canonical source: repository `skills/ai-image-prompt-factory/`. Install into Agent Skills host paths with:
+Canonical source: repository `skills/ai-image-prompt-factory/`. Install into the current Agent Skills project with:
 
 ```bash
-aipf skills install --project
+aipf skills install
 ```
+
+If the intended project is not the current working directory, use `--project-root`.
 
 See repository `docs/AGENT_SKILL_INSTALLATION.md`.
