@@ -180,9 +180,9 @@ def test_capabilities_summary_and_find_include_commercial_visual_direction():
 
     summary = discovery_summary()
     counts = summary["counts"]
-    assert counts["SHARED_AUTHORING_GUIDANCE"] == 6
+    assert counts["SHARED_AUTHORING_GUIDANCE"] == 7
     assert counts["MANUAL_AUTHORING_REFERENCE"] == 4
-    assert summary["total"] == 42
+    assert summary["total"] == 43
     assert counts["EraPack"] == 14
     assert counts["ArtMethod"] == 12
     assert counts["TransformationPack"] == 4

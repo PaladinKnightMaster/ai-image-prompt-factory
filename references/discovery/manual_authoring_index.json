@@ -317,6 +317,47 @@
       "distribution": "packaged_in_resource_inventory"
     },
     {
+      "id": "pose-and-gesture",
+      "classification": "SHARED_AUTHORING_GUIDANCE",
+      "title": "Pose and gesture (support, movement, hands, garment response, interpersonal staging)",
+      "path": "references/authoring/pose_and_gesture.md",
+      "index_path": "references/authoring/pose_and_gesture.md",
+      "version": "1.0.0",
+      "runtime_loader": false,
+      "selection": "Load when pose, movement, gesture, garment interaction, unusual viewpoint reading, or meaningful interpersonal staging needs specialist help. Do not load merely because an image includes a person. Skip ordinary clear portraits, fully specified locked poses, non-figurative work, product-only scenes, and tasks where pose detail would interfere with the actual image priority",
+      "applicable_intentions": [
+        "physically coherent pose, gesture, and transitional movement",
+        "support, contact, and whole-figure coordination",
+        "purposeful or resting hands and object contact",
+        "garment response to pose and movement",
+        "flexible look-back or turning without a mandatory body sequence",
+        "intended multi-subject interaction versus independent shared-scene staging"
+      ],
+      "exclusions": [
+        "PosePack, skeleton schema, gesture engine, or relational runtime",
+        "mandatory pose overlay on every portrait or every image that includes a person",
+        "required shared gaze merely because two figures appear",
+        "universal cultural or emotion-from-gesture rules",
+        "automatic compiler emission"
+      ],
+      "affinity": {
+        "era_packs": [],
+        "style_packs": [],
+        "art_methods": []
+      },
+      "compatibility_notes": [
+        "Complements photographic-direction, selective-character-preservation, selective-visual-hierarchy, historical-creative-modes, and wardrobe references",
+        "Photographic Direction owns viewpoint and dual-subject sharpness; this guide owns body action and intended relationship",
+        "Authoring-layer only; GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTABLISHED"
+      ],
+      "documentation": [
+        "references/authoring/pose_and_gesture.md",
+        "skills/ai-image-prompt-factory/references/authoring-workflow.md"
+      ],
+      "evidence_maturity": "shared_authoring_guidance; justified by research synthesis and HQ review — GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTABLISHED",
+      "distribution": "packaged_in_resource_inventory"
+    },
+    {
       "id": "historical-creative-modes",
       "classification": "MANUAL_AUTHORING_REFERENCE",
       "title": "Historical creative modes (reconstruction vs cinematic vs editorial vs fine art)",
