@@ -64,9 +64,15 @@ User Request
 
 First-use path for creative users: [`docs/QUICK_START.md`](docs/QUICK_START.md).
 
-Keep four steps distinct: obtain the skill files, install them into the Agent Skills project you will chat in, optionally install the AIPF engine/CLI, then select or invoke the skill in a supported host.
+Keep four steps distinct: install the creative skill into the Agent Skills project you will chat in, keep that install project-scoped, optionally install the AIPF engine/CLI, then select or invoke the skill in a supported host.
 
-Skill-only access does not require Python or the compiler. Copy `skills/ai-image-prompt-factory/` into that project's `.agents/skills/ai-image-prompt-factory/`, keeping the skill's relative `references/` files.
+Skill-only access does not require Python or the compiler. Requires Node.js 22.20.0 or later, subject to the installer version in use. From the project you will chat in:
+
+```bash
+npx skills add PaladinKnightMaster/ai-image-prompt-factory/skills/ai-image-prompt-factory -a cursor --copy
+```
+
+This installs the public general creative skill only. It does not install the AIPF Python engine, compiler, or specialist skills. Use the nested path above; do not install from the repository-root shorthand. For a commit-pinned install, see [`docs/QUICK_START.md`](docs/QUICK_START.md). Manual fallback: copy `skills/ai-image-prompt-factory/` into that project's `.agents/skills/ai-image-prompt-factory/`, keeping the skill's relative `references/` files.
 
 AIPF is not published on PyPI. Optional engine install from a current source checkout:
 
@@ -75,12 +81,9 @@ python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # POSIX: source .venv/bin/activate
 pip install .
-aipf skills install --dry-run
-aipf skills install
-aipf skills status
 ```
 
-`aipf skills install` uses the current project by default and copies skills into that project's `.agents/skills/`. If the intended project is elsewhere, use `--project-root`.
+If the engine is already installed, `aipf skills install` can also copy packaged skill sources into the current project's `.agents/skills/`. If the intended project is elsewhere, use `--project-root`.
 
 Then open a fresh agent chat in that project and invoke `/ai-image-prompt-factory` if the host supports named skill invocation. Automatic host discovery is not verified. Other hosts are not claimed as verified.
 
