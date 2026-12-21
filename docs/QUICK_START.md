@@ -29,11 +29,12 @@ Keep these four steps distinct:
 
 | Step | What it means | Required to begin? |
 |---|---|---|
-| A. Obtain the skill files | Get `skills/ai-image-prompt-factory/` from the repository, or packaged skill sources from a supported install | Yes, if the skill is not already present |
-| B. Install the skill into a project | Copy those files into the Agent Skills directory of the **project you will chat in**, typically `.agents/skills/` | Yes, for host skill use |
-| C. Install the optional AIPF engine and CLI | Python package that provides `aipf`, including the skill installer and optional compiler | Optional for ordinary authoring; needed only if you want the `aipf` installer or structured compile |
+| A. Obtain and install the creative skill | Install the public general skill into the **project you will chat in**, typically `.agents/skills/` | Yes, if the skill is not already present |
+| B. Keep the installation project-scoped | Use the project folder you will open in the agent host | Yes, for host skill use |
+| C. Install the optional AIPF engine and CLI | Python package that provides `aipf` and optional structured compile | Optional for ordinary authoring |
 | D. Select or invoke the skill | In a supported host, name or select `/ai-image-prompt-factory` | Yes, where the host requires explicit selection |
 
+- A computer with **Node.js 22.20.0 or later** is needed for the standard Skills CLI installation path, subject to the installer version in use.
 - A computer with **Python 3.10 or later** is needed only for step C.
 - An **Agent Skills-compatible host** is needed for step D. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified.
 - A **separately available image-generation tool** is needed only if you want to turn the prompt into a picture. AIPF does not generate images as part of ordinary skill use.
@@ -48,13 +49,39 @@ Python `pip install` also does **not** register Agent Skills with a host.
 
 The **project** is the folder you will open in the agent host. Install the skill into that project's `.agents/skills/` directory, not into an unrelated folder.
 
-### Skill-only access (no Python or compiler required)
+### Standard creative skill installation (no Python or compiler required)
+
+The recommended public path uses the standard Agent Skills CLI. It installs the **public general creative skill only**. It does **not** install the AIPF Python engine or compiler, specialist skills such as Fairytale Noir, or an offline AIPF package.
+
+Requires **Node.js 22.20.0 or later**, subject to the installer version in use. From the project you will chat in:
+
+```bash
+npx skills add PaladinKnightMaster/ai-image-prompt-factory/skills/ai-image-prompt-factory -a cursor --copy
+```
+
+This current-source command installs `skills/ai-image-prompt-factory/` from the repository default branch into that project's `.agents/skills/ai-image-prompt-factory/`, including the skill's relative `references/` files.
+
+Use the nested skill path shown above. Do **not** install from the repository root shorthand `PaladinKnightMaster/ai-image-prompt-factory`. The repository root contains a different development contract that currently shares the skill name `ai-image-prompt-factory`.
+
+`--copy` is the documented Windows Cursor method. It writes a project-local copy and does not require symlink privileges.
+
+For a reproducible install pinned to an accepted commit:
+
+```bash
+npx skills add https://github.com/PaladinKnightMaster/ai-image-prompt-factory/tree/<commit>/skills/ai-image-prompt-factory -a cursor --copy
+```
+
+Replace `<commit>` with the intended full commit SHA. Do not substitute the published `v3.4.0` tag merely because it is shorter; that tag is older than current `main`.
+
+### Manual skill-only fallback
+
+If the Skills CLI is unavailable:
 
 1. Obtain the repository, for example by cloning it or downloading the source.
 2. Copy `skills/ai-image-prompt-factory/` into the project you will chat in, as `.agents/skills/ai-image-prompt-factory/`.
 3. Keep the skill's relative `references/` files with that folder.
 
-This path obtains and installs the general skill. It does not install the AIPF engine. Ordinary direct authoring does not require the compiler.
+Both skill-only paths install the general skill. Neither installs the AIPF engine. Ordinary direct authoring does not require the compiler.
 
 ### Optional engine and CLI from current source
 
@@ -85,9 +112,9 @@ The tagged product release `v3.4.0` publishes a wheel and sdist on [GitHub Relea
 pip install https://github.com/PaladinKnightMaster/ai-image-prompt-factory/releases/download/v3.4.0/ai_image_prompt_factory-3.4.0-py3-none-any.whl
 ```
 
-### Install the Agent Skill with the optional CLI
+### Optional engine skill installer
 
-From the project where you will chat with the agent:
+If the AIPF engine is already installed, its CLI can also copy packaged skill sources:
 
 ```bash
 aipf skills install --dry-run
@@ -95,7 +122,7 @@ aipf skills install
 aipf skills status
 ```
 
-These commands use the current project by default. If the intended project is elsewhere, pass `--project-root`.
+These commands use the current project by default. If the intended project is elsewhere, pass `--project-root`. Ordinary creative use does not require this installer.
 
 This copies skills into that project's `.agents/skills/`. On a wheel-only machine, the installer reads packaged skill sources. `--source-root` can point at a checkout when needed.
 
@@ -257,12 +284,22 @@ Retain `HOST_DISCOVERY_NOT_VERIFIED` and `GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTA
 
 ## Update or remove the installed skill
 
+If the skill was installed with the standard Skills CLI:
+
+```bash
+npx skills check
+npx skills update ai-image-prompt-factory
+npx skills remove ai-image-prompt-factory
+```
+
+If the skill was installed with the optional AIPF engine installer:
+
 ```bash
 aipf skills install --force
 aipf skills uninstall
 ```
 
-Uninstall removes installer-managed directories only.
+`aipf skills uninstall` removes installer-managed directories only.
 
 ## Where to go next
 

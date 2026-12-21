@@ -29,7 +29,7 @@ Do **not** load all inventoried knowledge resources for every request. Do **not*
 |---|---|---|---|---|
 | Human author | README / this doc / wardrobe indexes | Write recipe JSON or plain brief | `aipf capabilities`, registries, docs | `aipf recipe compile` / `aipf compile` |
 | Repository-aware coding agent | `AGENTS.md` + root `SKILL.md` | User brief in chat | `aipf.discovery` / this doc / registries | Same CLI/API compile path |
-| Cursor / Agent Skills host | `aipf skills install` → `.agents/skills/` entry points | `/ai-image-prompt-factory` or natural brief | Host skill list + `aipf capabilities` | Same CLI compile path when engine available |
+| Cursor / Agent Skills host | Standard Skills CLI nested-path install, or `aipf skills install`, → `.agents/skills/` entry points | `/ai-image-prompt-factory` or natural brief | Host skill list + `aipf capabilities` when the engine is available | Skill-authored prompt; CLI compile path only when engine available |
 | CLI user | `aipf --help` | Spec/recipe file paths | `aipf capabilities`, `aipf stylepacks` | `aipf recipe compile`, `aipf compile` |
 | Public Python API | import `aipf.discovery` / `aipf.styles` | In-memory semantic_spec / recipe | `list_creative_capabilities()`, `list_style_packs()` | `compile_result` / recipe helpers |
 | Installed wheel user | packaged docs + CLI | Same as CLI/API | Same discovery helpers; knowledge via inventory | Same compile path |

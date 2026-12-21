@@ -15,6 +15,32 @@ Make AIPF discoverable to Agent Skills hosts (Cursor / compatible clients) **wit
 
 Python `pip install` does **not** register Agent Skills with Cursor.
 
+## Standard Skills CLI path (creative skill only)
+
+Requires Node.js 22.20.0 or later, subject to the installer version in use. From the project you will chat in:
+
+```bash
+npx skills add PaladinKnightMaster/ai-image-prompt-factory/skills/ai-image-prompt-factory -a cursor --copy
+```
+
+This installs the public general skill `skills/ai-image-prompt-factory/` into the current project's `.agents/skills/`. It does **not** install the AIPF Python engine or compiler, specialist skills such as Fairytale Noir, or an offline AIPF package. The Skills CLI is a third-party installer, not an AIPF-owned npm package.
+
+Use that nested skill path. Do not use the repository-root shorthand `PaladinKnightMaster/ai-image-prompt-factory`; default discovery currently selects the root development contract, which shares the skill name `ai-image-prompt-factory`.
+
+`--copy` is the documented Windows Cursor method. Manual fallback remains: copy `skills/ai-image-prompt-factory/` to `.agents/skills/ai-image-prompt-factory/` and keep the relative `references/` files.
+
+For a reproducible pin, use a nested GitHub tree URL with the intended full commit SHA:
+
+```bash
+npx skills add https://github.com/PaladinKnightMaster/ai-image-prompt-factory/tree/<commit>/skills/ai-image-prompt-factory -a cursor --copy
+```
+
+Do not publish `v3.4.0` as the current skill source merely because the tag is shorter.
+
+Update or remove a Skills CLI install with `npx skills update ai-image-prompt-factory` or `npx skills remove ai-image-prompt-factory`.
+
+See also [QUICK_START.md](QUICK_START.md).
+
 ## Canonical sources
 
 | Skill | Canonical path | Role |
@@ -25,7 +51,9 @@ Python `pip install` does **not** register Agent Skills with Cursor.
 
 Do not edit installed copies under `.agents/skills/` as authoritative sources. Change canonical trees, then reinstall.
 
-## Engine-enabled path (project-local)
+## Optional engine-enabled path (project-local)
+
+The AIPF Python engine is optional for ordinary creative authoring. Use this path only when the engine is already installed and you want the packaged skill installer.
 
 Skill **sources** resolve in this order:
 

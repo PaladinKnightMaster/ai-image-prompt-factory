@@ -1278,26 +1278,25 @@ Material failure checks: avoid orange plastic surface; stone-like diffuse shadin
     <p>Describe the picture you want in ordinary language. AIPF helps develop a usable image-generation prompt. You do not need SemanticSpec, capability taxonomies, or compiler internals to begin. Ordinary authoring understands the request, retrieves specialist knowledge only when needed, writes a coherent prompt, and checks for contradictions.</p>
     <h3>1. Keep four steps distinct</h3>
     <ul>
-      <li><strong>Obtain the skill files</strong> from <code>skills/ai-image-prompt-factory/</code>, or from packaged skill sources after a supported install.</li>
-      <li><strong>Install the skill into the project you will chat in</strong>, typically that project's <code>.agents/skills/</code> directory.</li>
-      <li><strong>Optional:</strong> install the AIPF engine and CLI if you want the <code>aipf</code> installer or structured compile. Python 3.10+ is needed only for this step.</li>
+      <li><strong>Install the creative skill</strong> into the project you will chat in, typically that project's <code>.agents/skills/</code> directory.</li>
+      <li><strong>Keep the installation project-scoped</strong> to the folder you will open in the agent host.</li>
+      <li><strong>Optional:</strong> install the AIPF engine and CLI if you want structured compile. Python 3.10+ is needed only for this step.</li>
       <li><strong>Select or invoke the skill</strong> in a supported host. Prefer <code>/ai-image-prompt-factory</code>.</li>
     </ul>
     <p>An Agent Skills-compatible host is needed for skill invocation. Cursor-style project installation is the documented workflow. Other hosts are not claimed as verified. A separately available image-generation tool is needed only if you want a picture. AIPF does not generate images as part of ordinary skill use.</p>
-    <h3>2. Skill-only access</h3>
-    <p>Python and the compiler are not required for ordinary authoring. Copy <code>skills/ai-image-prompt-factory/</code> into the project you will chat in as <code>.agents/skills/ai-image-prompt-factory/</code>, keeping the skill's relative <code>references/</code> files.</p>
+    <h3>2. Standard creative skill installation</h3>
+    <p>Python and the compiler are not required for ordinary authoring. Requires Node.js 22.20.0 or later, subject to the installer version in use. From the project you will chat in:</p>
+    <pre>npx skills add PaladinKnightMaster/ai-image-prompt-factory/skills/ai-image-prompt-factory -a cursor --copy</pre>
+    <p>This installs the public general creative skill only. It does not install the AIPF Python engine, compiler, specialist skills, or an offline AIPF package. Use the nested skill path above. Do not install from the repository-root shorthand <code>PaladinKnightMaster/ai-image-prompt-factory</code>, which currently selects a different development contract. A commit-pinned install and the manual copy fallback are documented in Quick Start. Manual fallback: copy <code>skills/ai-image-prompt-factory/</code> into the project as <code>.agents/skills/ai-image-prompt-factory/</code>, keeping the skill's relative <code>references/</code> files.</p>
     <h3>3. Optional engine install from current source</h3>
-    <p>AIPF is not published on PyPI. <code>pip install</code> also does not register Agent Skills with a host.</p>
+    <p>AIPF is not published on PyPI. <code>pip install</code> also does not register Agent Skills with a host. The engine is optional for ordinary creative authoring.</p>
     <pre>git clone https://github.com/PaladinKnightMaster/ai-image-prompt-factory.git
 cd ai-image-prompt-factory
 python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # POSIX: source .venv/bin/activate
-pip install .
-aipf skills install --dry-run
-aipf skills install
-aipf skills status</pre>
-    <p><code>aipf skills install</code> uses the current project by default. If the intended project is elsewhere, pass <code>--project-root</code>.</p>
+pip install .</pre>
+    <p>If the engine is already installed, <code>aipf skills install</code> can also copy packaged skill sources into the current project. If the intended project is elsewhere, pass <code>--project-root</code>.</p>
     <p class="meta">The published <a href="https://github.com/PaladinKnightMaster/ai-image-prompt-factory/releases/tag/v3.4.0">v3.4.0 GitHub Release wheel</a> is a real artifact, but it is older than current <code>main</code>. Prefer current source for the latest skill text and authoring guidance.</p>
     <h3>4. Invoke the skill where supported</h3>
     <p>Open a fresh agent chat in the project where the skill was installed. Prefer named invocation: <code>/ai-image-prompt-factory</code>. Automatic host discovery is not verified. If the skill does not appear, select or name it explicitly.</p>
