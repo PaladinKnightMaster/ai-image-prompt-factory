@@ -1,6 +1,7 @@
 """Public creative gallery / prompt library website checks (PG01–PG09 subset)."""
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -30,7 +31,7 @@ def test_pg02_pg03_creative_gallery_and_prompt_library(tmp_path: Path):
     out = tmp_path / "public"
     _run(["--out", str(out)])
     cards = json.loads((out / "creative_cards.json").read_text(encoding="utf-8"))
-    assert len(cards) == 8
+    assert len(cards) == 9
     assert all(c["publication_authorization_status"] == "OWNER_PUBLIC_AUTHORIZED" for c in cards)
     ids = {c["id"] for c in cards}
     expected = {
@@ -42,9 +43,12 @@ def test_pg02_pg03_creative_gallery_and_prompt_library(tmp_path: Path):
         "cr022-baseline-1x1",
         "cr024-baseline-4x5",
         "cr025-baseline-2x3",
+        "ogc-h1-unpinned-hour",
     }
     assert ids == expected
     assert "pub-demo-ink-threshold-01" not in ids
+    assert "ogc-h2-tidebone-gown" not in ids
+    assert "ogc-h3-same-door-two-weathers" not in ids
     html = (out / "index.html").read_text(encoding="utf-8")
     assert "Creative Gallery" in html
     assert "Prompt Library" in html
@@ -63,7 +67,8 @@ def test_pg02_pg03_creative_gallery_and_prompt_library(tmp_path: Path):
     assert "/ai-image-prompt-factory" in html
     for cid in expected:
         assert cid in html
-        assert (out / "assets" / "creative" / f"{cid}.webp").exists()
+        suffix = ".png" if cid == "ogc-h1-unpinned-hour" else ".webp"
+        assert (out / "assets" / "creative" / f"{cid}{suffix}").exists()
     assert "aipf-lightbox" in html or "data-lightbox-src" in html
 
 
@@ -71,10 +76,12 @@ def test_pg04_creative_index_launch_census(tmp_path: Path):
     out = tmp_path / "public"
     _run(["--out", str(out)])
     index = json.loads((out / "creative_index.json").read_text(encoding="utf-8"))
-    assert len(index["cards"]) == 8
+    assert len(index["cards"]) == 9
     assert all(c["publication_authorization_status"] == "OWNER_PUBLIC_AUTHORIZED" for c in index["cards"])
     assert all(c.get("has_approved_prompt") for c in index["cards"])
-    assert all(c.get("image", "").endswith(".webp") for c in index["cards"])
+    by_id = {c["id"]: c for c in index["cards"]}
+    assert all(by_id[cid].get("image", "").endswith(".webp") for cid in by_id if cid != "ogc-h1-unpinned-hour")
+    assert by_id["ogc-h1-unpinned-hour"].get("image", "").endswith(".png")
     assert not any("demo" in (c.get("id") or "") for c in index["cards"])
     cases = json.loads((out / "cases.json").read_text(encoding="utf-8"))
     assert len(cases) == 29
@@ -147,3 +154,42 @@ def test_pg09_creative_index_machine_readable(tmp_path: Path):
     for card in index["cards"]:
         assert not str(card.get("image") or "").startswith("D:")
         assert "AIPF_Creative_Private" not in str(card)
+
+
+def test_pg10_h1_public_card_disclosures_and_hygiene(tmp_path: Path):
+    out = tmp_path / "public"
+    _run(["--out", str(out)])
+    cards = json.loads((out / "creative_cards.json").read_text(encoding="utf-8"))
+    h1 = next(c for c in cards if c["id"] == "ogc-h1-unpinned-hour")
+    assert h1["publication_authorization_status"] == "OWNER_PUBLIC_AUTHORIZED"
+    assert h1["approved_prompt"]["identity"] == "EXACT_TESTED_PROMPT"
+    assert h1["image"]["sha256"] == "1097689eeab8447d6ced549b82e611720eaa04ebce65fd73a1a248ba0e4ebe89"
+    assert h1["approved_prompt"]["sha256"] == "3662bbc1e3087464ded803a84a159495d19de6d6fd54507fd70a6b53ccc98f55"
+    html = (out / "index.html").read_text(encoding="utf-8")
+    blob = html + (out / "creative_cards.json").read_text(encoding="utf-8") + (out / "creative_index.json").read_text(encoding="utf-8")
+    assert "The Unpinned Hour" in html
+    assert "long loose" in html.lower()
+    assert "recognizable" in html.lower()
+    assert "strict facial" in html.lower() or "strict facial identity preservation is not established" in blob.lower()
+    assert "external" in html.lower() and ("image editor" in html.lower() or "image-editing" in html.lower())
+    assert "UNTESTED VARIANT" in html
+    assert "ogc-h2" not in blob
+    assert "ogc-h3" not in blob
+    assert "Tidebone" not in blob
+    assert "Same Door" not in blob
+    for leak in (
+        "PENDING_OWNER_PUBLICATION_AUTHORIZATION",
+        "AIPF-SYN-F01",
+        "GENERATED_IMAGE_EFFECTIVENESS_NOT_ESTABLISHED",
+        "HOST_DISCOVERY_NOT_VERIFIED",
+        "NETWORK_RESOURCE_PROVENANCE_NOT_FULLY_OBSERVED",
+        "AIPF_Creative_Private",
+        "D:\\",
+        "visualizevalue",
+    ):
+        assert leak not in blob
+    copied = out / "assets" / "creative" / "ogc-h1-unpinned-hour.png"
+    assert copied.exists()
+    assert hashlib.sha256(copied.read_bytes()).hexdigest() == h1["image"]["sha256"]
+    assert hashlib.sha256(h1["approved_prompt"]["text"].encode("utf-8")).hexdigest() == h1["approved_prompt"]["sha256"]
+

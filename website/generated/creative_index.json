@@ -337,6 +337,31 @@
       "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
       "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
       "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
+    },
+    {
+      "id": "ogc-h1-unpinned-hour",
+      "title": "The Unpinned Hour",
+      "categories": [
+        "identity_edit",
+        "hairstyle",
+        "studio_portrait"
+      ],
+      "artistic_style": "studio portrait",
+      "medium_or_method": "photographic_identity_edit",
+      "subject": "adult hairstyle transformation from a reference photo",
+      "historical_context": null,
+      "image": "assets/creative/ogc-h1-unpinned-hour.png",
+      "prompt_identity": "EXACT_TESTED_PROMPT",
+      "has_approved_prompt": true,
+      "recipe_reference": null,
+      "historically_selected_capabilities": [],
+      "modern_related_capabilities": [],
+      "related_skills": [],
+      "prompt_image_correspondence": "OWNER_REVIEWED_EXAMPLE_CORRESPONDENCE",
+      "provider_submission_verification_status": "operator_recorded_edit_request",
+      "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+      "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+      "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD"
     }
   ]
 }
