@@ -13,7 +13,7 @@ Prefer evolving the **existing** GitHub Pages website architecture before propos
 |---|---|
 | Public site | GitHub Pages for this repository |
 | Generator | `website/generate_gallery.py` → `website/generated/` |
-| Creative Gallery | Eight owner-authorized CR artworks (genuine launch collection); synthetic demo removed from launch set |
+| Creative Gallery | Nine owner-authorized artworks (eight genuine-launch CR cards plus H1 The Unpinned Hour); synthetic demo removed from launch set |
 | Prompt Library | Approved prompts for those cards; copy/adapt for image creation as grantable |
 | Research Lab | Preserved scientific / benchmark cases |
 | Private creative gallery | Offline sibling custody; **not** published by Pages |
@@ -90,5 +90,19 @@ Candidate shortlists and detailed eligibility findings belong in **private** evi
 
 Genuine public Creative Gallery + Prompt Library launch is authorized under
 `AIPF-PUBLIC-CREATIVE-GALLERY-AND-PROMPT-LIBRARY-PRODUCTION-INTEGRATION-01`
-using sealed owner decisions and the frozen public asset allowlist. Additional
-artworks require a separate owner publication authorization.
+using sealed owner decisions and the frozen public asset allowlist.
+
+On 2026-12-22 the owner authorized public release of exactly one additional
+original card: **H1 — The Unpinned Hour** (`ogc-h1-unpinned-hour`). That
+approval covers public display of the verified example image, publication of
+the exact tested prompt for visitor copying and adaptation, and the minimal
+production integration needed to release this card. The established
+fail-closed mechanism records H1 as `OWNER_PUBLIC_AUTHORIZED` in
+`website/data/creative_cards.public.json`. See
+[H1 owner publication authorization](H1_OWNER_PUBLICATION_AUTHORIZATION.md).
+
+H2 Tidebone Gown and H3 Same Door, Two Weathers remain private. Further
+artworks still require a separate owner publication authorization. This
+document does not claim exclusive copyright in gallery images. Public image
+display and prompt copy remain governed by
+[PUBLIC_CREATIVE_ASSET_LICENSING.md](PUBLIC_CREATIVE_ASSET_LICENSING.md).

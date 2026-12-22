@@ -10,7 +10,7 @@ Outputs land in `website/generated/` and are what Pages deploys.
 
 ## Sections
 
-1. **Creative Gallery** — eight owner-authorized CR artworks (genuine launch; no synthetic demo in the launch set)  
+1. **Creative Gallery** — nine owner-authorized artworks (eight genuine-launch CR cards plus H1 The Unpinned Hour; no synthetic demo in the launch set)  
 2. **Prompt Library** — approved prompts with copy controls  
 3. **Capability Explorer** — registry-backed native packs, manual refs, skills  
 4. **Research Lab** — preserved scientific / benchmark cases  

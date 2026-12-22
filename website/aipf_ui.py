@@ -239,6 +239,7 @@ def prompt_viewer_html(*, prompt_text: str, prompt_identity: str, heading: str =
         "HISTORICAL_SOURCE_PROMPT": "Historical source prompt",
         "ADAPTED_PROMPT_CANDIDATE": "Adapted prompt candidate",
         "SYNTHETIC_PUBLIC_FIXTURE": "Synthetic demonstration prompt",
+        "EXACT_TESTED_PROMPT": "Exact tested prompt",
     }.get(prompt_identity or "", label)
     words = len(prompt_text.split()) if prompt_text.strip() else 0
     return f"""
@@ -314,6 +315,11 @@ button{cursor:pointer;background:var(--ink);color:#fff;border-color:var(--ink)}
 .list{display:grid;gap:10px}.list article{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
 footer{color:var(--muted);font:13px/1.45 var(--sans)}
 .banner-private{border:1px solid #e0b48f;background:var(--warn-bg);border-radius:10px;padding:12px 14px;margin:0 0 14px}
+.suitability{border:1px solid #e0b48f;background:var(--warn-bg);border-radius:8px;padding:10px 12px;font:14px/1.45 var(--sans)}
+.visitor-note{font:14px/1.5 var(--sans)}
+.untested-label{color:var(--warn);font-weight:650}
+.visitor-block{display:flex;flex-direction:column;gap:8px}
+.visitor-block pre{margin:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
 .aipf-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(14,16,20,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;gap:12px}
 .aipf-lightbox[hidden]{display:none!important}
 .aipf-lightbox img{max-width:min(96vw,1400px);max-height:82vh;object-fit:contain;background:#000}

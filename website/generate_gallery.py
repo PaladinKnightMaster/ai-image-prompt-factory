@@ -120,7 +120,10 @@ def load_creative_cards(path: Path, *, require_authorized: bool) -> list[dict]:
             continue
         img = (card.get("image") or {}).get("path")
         if img:
-            img_path = ROOT / img if not Path(img).is_absolute() else Path(img)
+            img_ref = Path(img)
+            if img_ref.is_absolute() or img_ref.drive or str(img).startswith(("\\\\", "/")):
+                raise ValueError(f"creative card image path must be repository-relative: {card.get('id')} -> {img}")
+            img_path = ROOT / img
             if require_authorized and not img_path.exists():
                 raise ValueError(f"authorized creative card missing image: {card.get('id')} -> {img}")
         accepted.append(card)
@@ -195,7 +198,7 @@ def _copy_public_images(cards: list[dict], out: Path) -> dict[str, str]:
         img = (card.get("image") or {}).get("path")
         if not img:
             continue
-        src = Path(img) if Path(img).is_absolute() else ROOT / img
+        src = ROOT / img
         if not src.exists():
             continue
         dest_name = f"{card['id']}{src.suffix.lower() or '.img'}"
@@ -268,6 +271,48 @@ def _card_aspect_class(card: dict) -> str:
     return card_aspect_class(card)
 
 
+def _visitor_experience_html(card: dict) -> tuple[str, str, bool, str]:
+    """Optional visitor-facing notes. Absent on ordinary public cards."""
+    visitor = card.get("visitor_experience") or {}
+    if not visitor:
+        return "", "Prompt", False, ""
+    before_bits = ['<div class="visitor-block">']
+    suitability = (visitor.get("source_photo_suitability") or "").strip()
+    if suitability:
+        before_bits.append(
+            '<div class="suitability" data-source-photo-suitability="1">'
+            f"<b>Source-photo suitability.</b> {html.escape(suitability)}</div>"
+        )
+    for key, label in (
+        ("personalize", "Personalize"),
+        ("understand", "Understand"),
+    ):
+        text = (visitor.get(key) or "").strip()
+        if text:
+            before_bits.append(
+                f'<p class="visitor-note"><b>{html.escape(label)}.</b> {html.escape(text)}</p>'
+            )
+    before_bits.append("</div>")
+    after_bits = ['<div class="visitor-block">']
+    remix = [str(x).strip() for x in (visitor.get("untested_remix") or []) if str(x).strip()]
+    variant = (visitor.get("untested_variant_prompt") or "").strip()
+    if remix or variant:
+        after_bits.append('<p class="untested-label">UNTESTED VARIANT — not used to make this example image</p>')
+        if remix:
+            items = "".join(f"<li>{html.escape(item)}</li>" for item in remix)
+            after_bits.append(f'<ul class="visitor-note">{items}</ul>')
+        if variant:
+            after_bits.append(
+                '<p class="visitor-note">A shorter Quick Copy also exists. It is an untested editorial variant '
+                "and did not produce this image.</p>"
+            )
+            after_bits.append(f'<pre class="visitor-note">{html.escape(variant)}</pre>')
+    after_bits.append("</div>")
+    heading = visitor.get("prompt_heading") or "Exact tested prompt"
+    hide_engineering = bool(visitor.get("hide_engineering_on_card", True))
+    return "".join(before_bits), heading, hide_engineering, "".join(after_bits)
+
+
 def render_html(research, creative, caps, image_map, *, private_mode: bool) -> str:
     creative_cards = []
     for c in creative:
@@ -319,6 +364,15 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
         )
         principle_html = f'<p class="meta"><b>Aesthetic principle:</b> {html.escape(principle)}</p>' if principle else ""
         subj_html = f'<p class="meta"><b>Subject:</b> {html.escape(subj)}</p>' if subj else ""
+        visitor_html, prompt_heading, hide_engineering, visitor_after_html = _visitor_experience_html(c)
+        eng_meta = (
+            ""
+            if hide_engineering
+            else (
+                f'<div class="meta">Correspondence: {html.escape(str(c.get("prompt_image_correspondence") or "—"))} · '
+                f'Provider verification: {html.escape(str(c.get("provider_submission_verification_status") or "—"))}</div>'
+            )
+        )
         creative_cards.append(
             f'''<article class="card {aspect}" {data_attrs} data-card-id="{html.escape(c["id"])}">
   {media}
@@ -328,8 +382,10 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
     <p>{html.escape(desc)}</p>
     {principle_html}{subj_html}
     <div class="chips">{chip_html(chip_labels)}</div>
-    <div class="meta">Correspondence: {html.escape(str(c.get("prompt_image_correspondence") or "—"))} · Provider verification: {html.escape(str(c.get("provider_submission_verification_status") or "—"))}</div>
-    {prompt_viewer_html(prompt_text=prompt, prompt_identity=prompt_id, heading="Prompt")}
+    {eng_meta}
+    {visitor_html}
+    {prompt_viewer_html(prompt_text=prompt, prompt_identity=prompt_id, heading=prompt_heading)}
+    {visitor_after_html}
     <details class="tech"><summary>Recipe &amp; capabilities</summary>
       <p><b>Historical capabilities:</b> {html.escape(hist_caps)}</p>
       <p><b>Modern related (discovery only):</b> {html.escape(modern)}</p>

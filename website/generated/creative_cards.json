@@ -629,5 +629,68 @@
       "Provider effective prompt unknown/not captured where recorded",
       "Model identity may be unknown where recorded"
     ]
+  },
+  {
+    "id": "ogc-h1-unpinned-hour",
+    "title": "The Unpinned Hour",
+    "short_description": "Keep a recognizable adult face and change the hairstyle into a new, readable silhouette. The example turns long loose hair into shoulder-length loose waves in a clean studio portrait.",
+    "image": {
+      "path": "website/assets/creative/ogc-h1-unpinned-hour.png",
+      "alt": "Example image for The Unpinned Hour: studio portrait with shoulder-length loose waves",
+      "sha256": "1097689eeab8447d6ced549b82e611720eaa04ebce65fd73a1a248ba0e4ebe89"
+    },
+    "categories": [
+      "identity_edit",
+      "hairstyle",
+      "studio_portrait"
+    ],
+    "artistic_style": "studio portrait",
+    "medium_or_method": "photographic_identity_edit",
+    "subject": "adult hairstyle transformation from a reference photo",
+    "historical_context": null,
+    "composition": "4:5 contain",
+    "lighting": "soft studio key with rim",
+    "aspect_ratio": "4:5 contain",
+    "approved_prompt": {
+      "identity": "EXACT_TESTED_PROMPT",
+      "text": "Edit the supplied identity-reference image of one adult. The reference supplies facial identity only.\n\nCreate a vertical 4:5 studio portrait of this adult. Keep the person's recognizable facial identity, adult age presentation, and distinctive features. Identity remains protected while the chosen studio pose, wardrobe, and lighting may change. The identity photo does not lock hairstyle and must not be assumed to already depict pinned hair. Change the hairstyle to released shoulder-length waves with real weight and a clear new silhouette that is visibly different from the identity photo's current long loose hair. Wardrobe is a simple dark top or open collar that does not compete with the hair. Pose: three-quarter stance, weight on the back foot, shoulders dropped, one hand lightly finishing a lock near the temple, optional leftover pins in the other hand, calm gaze to camera. Light with a soft front-side key and a subtle rim so the new hair separates from a clean dark or neutral background. Keep ordinary skin texture. Do not copy the original hairstyle from the identity photo. Do not add a second person, salon branding, logos, or text.",
+      "sha256": "3662bbc1e3087464ded803a84a159495d19de6d6fd54507fd70a6b53ccc98f55"
+    },
+    "recipe_reference": null,
+    "historical_compiler_identity": null,
+    "historically_selected_capabilities": [],
+    "output_classification": "AIPF_ORIGINAL_PUBLIC_GALLERY_CARD",
+    "prompt_image_correspondence": "OWNER_REVIEWED_EXAMPLE_CORRESPONDENCE",
+    "provider_submission_verification_status": "operator_recorded_edit_request",
+    "modern_related_capabilities": [],
+    "related_skills": [],
+    "rights_and_reuse": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; recipes/software under repository MIT; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+    "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+    "known_limitations": [
+      "Strict facial identity preservation is not established.",
+      "The tested prompt assumes the source photo currently has long loose hair.",
+      "Exact tested prompt is not guaranteed to work with arbitrary user photographs.",
+      "AIPF does not upload or process selfies; an external image editor is required."
+    ],
+    "provenance_summary": [
+      "AI-generated creative artwork",
+      "Exact tested prompt bound to the example image",
+      "Synthetic adult example portrait with long loose source hair",
+      "An external reference-image editing tool is required"
+    ],
+    "visitor_experience": {
+      "prompt_heading": "Exact tested prompt",
+      "hide_engineering_on_card": true,
+      "source_photo_suitability": "This example was made from a synthetic adult identity portrait whose current hair was long and loose, not pinned up. The exact tested prompt below is the text used for this image. Visitors are invited to supply one clear adult face photo for identity only and to ask an external image editor to change the hairstyle. If your selfie already has short, pinned, covered, or otherwise different hair, parts of this prompt that describe the source as long loose hair may need adaptation. Those adaptations have not been visually tested. This exact tested prompt is not guaranteed to work with arbitrary photographs.",
+      "personalize": "Supply one clear adult face photo. The photo is for identity only; it does not lock hair, clothes, pose, or lighting. This gallery does not upload or process selfies. Use a separately available image-editing tool that accepts a reference photograph. A text-only generator is not the tested path.",
+      "understand": "The sample face stayed recognizably similar, but strict facial preservation was not established. One successful sample does not prove the same result for every photo or every try.",
+      "untested_remix": [
+        "Hair-only change that keeps the original clothes, pose, and background.",
+        "Different new silhouettes: chin-length bob, undone braid, or close crop.",
+        "Optional leftover pins as a release cue.",
+        "Hallway homecoming lighting, instead of a clean studio wall."
+      ],
+      "untested_variant_prompt": "Create a vertical 4:5 studio portrait of one adult. Keep the person's recognizable facial identity, adult age presentation, and distinctive features. Transform only the hairstyle: previously tightly pinned hair is now released into shoulder-length waves with real weight and a clear new silhouette. Wardrobe is a simple dark top or open collar that does not compete with the hair. Pose: three-quarter stance, weight on the back foot, shoulders dropped, one hand lightly finishing a lock near the temple, optional leftover pins in the other hand, calm gaze to camera. Light with a soft front-side key and a subtle rim so the new hair separates from a clean dark or neutral background. Keep ordinary skin texture. Do not copy the original hairstyle from any identity photo. Do not add a second person, salon branding, logos, or text."
+    }
   }
 ]

@@ -254,7 +254,7 @@ The look-back is the load-bearing action. AIPF can coordinate pose, garment resp
 
 ## Existing public gallery examples
 
-The public site currently shows eight owner-authorized artworks. Their images are gallery display only. Their approved prompts are already public and may be copied or adapted for image creation to the extent the owner can grant.
+The public site currently shows nine owner-authorized artworks. Their images are gallery display only. Their approved prompts are already public and may be copied or adapted for image creation to the extent the owner can grant.
 
 These notes explain what a user can learn from the existing cards. They do not add new gallery admissions, and they do not claim visual effectiveness.
 
@@ -268,6 +268,7 @@ These notes explain what a user can learn from the existing cards. They do not a
 | [The Moth at the Veil](https://paladinknightmaster.github.io/ai-image-prompt-factory/#creative) | Fragile luminosity at the boundary of visibility and concealment | Wing membrane kept distinct from silk gauze | Separate two translucent materials instead of blending them into one glow. |
 | [Cast Quietude](https://paladinknightmaster.github.io/ai-image-prompt-factory/#creative) | Human presence translated into a contemporary cast-bronze bust | Continuous copper-alloy objecthood, bust termination, mount | A sculpture prompt should describe metal objecthood, not living skin with a bronze tint. |
 | [The Illuminated Silence](https://paladinknightmaster.github.io/ai-image-prompt-factory/#creative) | Narrative presence held inside a Gothic illuminated folio | Pigment, gold, and book-page objecthood | The page is the artwork. Do not turn it into a cinematic scene photographed from a manuscript. |
+| [The Unpinned Hour](https://paladinknightmaster.github.io/ai-image-prompt-factory/#creative) | Keep a recognizable adult face while changing the hairstyle into a new readable silhouette | Identity-only reference photo plus an exact tested hairstyle-edit prompt | The example used a synthetic adult portrait with long loose source hair. Facial identity stayed recognizable but imperfect. Use an external image editor that accepts a photo reference. Hairstyle variations other than the tested shoulder-length waves remain untested. |
 
 Fairytale Noir labels on some cards are exploratory author-descriptive emphasis unless a native StylePack is explicitly selected. Historical production capabilities on a card describe how that artwork was made; they are not a requirement that every new request use the same packs.
 
