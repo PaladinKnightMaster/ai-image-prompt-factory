@@ -18,6 +18,11 @@ build/
 # Owner-authorized public Creative Gallery artworks (exact frozen allowlist binaries).
 !website/assets/creative/**
 !website/generated/assets/creative/**
+# Owner-authorized Hairstyle Salon preview derivatives only. Full-resolution originals stay private.
+!website/assets/salon/previews/
+!website/assets/salon/previews/**
+!website/generated/assets/salon/
+!website/generated/assets/salon/**
 # Build-time derived knowledge copy; canonical trees remain at repository root.
 src/aipf/_knowledge/
 # Build-time derived Agent Skills copy; canonical sources remain under skills/.

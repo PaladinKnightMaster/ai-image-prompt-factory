@@ -305,6 +305,8 @@ def check_v32_artifacts(errors):
         # Owner-authorized Creative Gallery artworks (exact frozen allowlist binaries).
         if posix.startswith('website/assets/creative/'):
             continue
+        if posix.startswith('website/assets/salon/previews/'):
+            continue
         if posix.startswith('cases/') and rel.name.startswith('output'):
             continue
         # Offline synthetic raster fixtures for executor format-signature tests only.

@@ -29,6 +29,13 @@ from aipf_ui import (  # noqa: E402
     prompt_viewer_html,
     short_subject,
 )
+from salon_release import (  # noqa: E402
+    DEFAULT_SALON,
+    clear_salon_outputs,
+    emit_salon,
+    load_salon_collection,
+    salon_discovery_html,
+)
 
 DEFAULT_OUT = ROOT / "website" / "generated"
 DEFAULT_CREATIVE = ROOT / "website" / "data" / "creative_cards.public.json"
@@ -313,7 +320,7 @@ def _visitor_experience_html(card: dict) -> tuple[str, str, bool, str]:
     return "".join(before_bits), heading, hide_engineering, "".join(after_bits)
 
 
-def render_html(research, creative, caps, image_map, *, private_mode: bool) -> str:
+def render_html(research, creative, caps, image_map, *, private_mode: bool, salon_discovery_block: str = "") -> str:
     creative_cards = []
     for c in creative:
         aspect = _card_aspect_class(c)
@@ -473,7 +480,7 @@ def render_html(research, creative, caps, image_map, *, private_mode: bool) -> s
 <section id="creative" class="section active" aria-label="Creative Gallery">
   <h2>Creative Gallery</h2>
   <p class="meta">Image-led authorized creative cards. Historical production capabilities stay distinct from modern related discovery links.</p>
-  <div class="toolbar">
+{salon_discovery_block}  <div class="toolbar">
     <input type="search" id="q" placeholder="Search titles and descriptions" aria-label="Search creative cards">
     <select id="f-style" aria-label="Filter style"><option value="">All styles</option></select>
     <select id="f-medium" aria-label="Filter medium"><option value="">All media</option></select>
@@ -645,7 +652,14 @@ for (const id of ['r-group','r-era','r-method']) {{
 """
 
 
-def build(out: Path, creative_path: Path, *, require_authorized: bool, private_mode: bool) -> dict:
+def build(
+    out: Path,
+    creative_path: Path,
+    *,
+    require_authorized: bool,
+    private_mode: bool,
+    salon_path: Path | None = None,
+) -> dict:
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     research = research_records()
@@ -653,12 +667,29 @@ def build(out: Path, creative_path: Path, *, require_authorized: bool, private_m
     caps = capability_records()
     image_map = _copy_public_images(creative, out)
     index = public_creative_index(creative, image_map)
+    salon = load_salon_collection(salon_path or DEFAULT_SALON, require_authorized=require_authorized)
+    salon_discovery_block = ""
+    if salon:
+        emit_salon(out, salon, private_mode=private_mode)
+        salon_discovery_block = "  " + salon_discovery_html(salon) + "\n"
+    else:
+        clear_salon_outputs(out)
 
     (out / "cases.json").write_text(json.dumps(research, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "capabilities.json").write_text(json.dumps(caps, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "creative_cards.json").write_text(json.dumps(creative, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "creative_index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (out / "index.html").write_text(render_html(research, creative, caps, image_map, private_mode=private_mode), encoding="utf-8")
+    (out / "index.html").write_text(
+        render_html(
+            research,
+            creative,
+            caps,
+            image_map,
+            private_mode=private_mode,
+            salon_discovery_block=salon_discovery_block,
+        ),
+        encoding="utf-8",
+    )
 
     # Boundary self-check for default public outputs
     blob = "\n".join(
@@ -679,6 +710,7 @@ def build(out: Path, creative_path: Path, *, require_authorized: bool, private_m
         "capabilities": caps["counts"],
         "private_mode": private_mode,
         "require_authorized": require_authorized,
+        "salon_included": bool(salon),
     }
 
 
@@ -686,6 +718,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Generate AIPF public website outputs")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory (default: website/generated)")
     parser.add_argument("--creative-cards", type=Path, default=DEFAULT_CREATIVE, help="Creative cards JSON")
+    parser.add_argument("--salon-candidate", type=Path, default=DEFAULT_SALON, help="Hairstyle Salon candidate JSON")
     parser.add_argument(
         "--include-unauthorized",
         action="store_true",
@@ -710,6 +743,7 @@ def main(argv: list[str] | None = None) -> int:
         args.creative_cards,
         require_authorized=require_authorized,
         private_mode=args.private_mode or args.include_unauthorized,
+        salon_path=args.salon_candidate,
     )
     print(json.dumps(summary, indent=2))
     return 0
