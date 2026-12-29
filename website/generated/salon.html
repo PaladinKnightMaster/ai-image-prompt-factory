@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hairstyle Salon · AI Image Prompt Factory</title>
+  <link rel="stylesheet" href="salon.css">
+</head>
+<body>
+  <a class="skip" href="#choices">Skip to hairstyle choices</a>
+  <header class="site-header">
+    <nav class="topnav" aria-label="Primary">
+      <a href="index.html#creative">Creative Gallery</a>
+      <a href="index.html#prompts">Prompt Library</a>
+      <a href="index.html#capabilities">Capability Explorer</a>
+      <a href="index.html#research">Research Lab</a>
+      <a href="index.html#docs">Docs / Quick Start</a>
+    </nav>
+    
+    <p class="kicker">Six tested contemporary hairstyles</p>
+    <h1>Hairstyle Salon</h1>
+    <p class="lede">Compare six hairstyle examples, choose one look, then copy its exact tested prompt for an external image editor.</p>
+    <p class="notice">You need a reference photograph and a compatible external image editor. This page does not upload photos or generate images. AIPF supplies the prompt only.</p>
+    <p class="note">The images on this page are compressed previews for viewing. They are not the original generated files.</p>
+    <p class="note">Gallery images are published for display only. Approved prompts may be copied and adapted for image creation to the extent the owner can grant. This is not a blanket license to redistribute gallery artwork. See <a href="https://github.com/PaladinKnightMaster/ai-image-prompt-factory/blob/main/docs/PUBLIC_CREATIVE_ASSET_LICENSING.md">public creative asset licensing</a>.</p>
+  </header>
+  <main>
+    <section id="choices" aria-labelledby="choices-heading">
+      <h2 id="choices-heading" class="sr-only">Six hairstyle choices</h2>
+      <div class="gallery" id="choice-list"></div>
+    </section>
+    <section class="section detail" id="detail" aria-labelledby="detail-heading" hidden>
+      <div class="nav-row">
+        <button class="btn-secondary" type="button" id="prev-look">Previous Look</button>
+        <button class="btn-secondary" type="button" id="next-look">Next Look</button>
+        <a class="btn-secondary" id="back-looks" href="#choices">Back to All Looks</a>
+      </div>
+      <p class="group-label" id="detail-group"></p>
+      <h2 id="detail-heading" tabindex="-1"></h2>
+      <p class="public-name" id="detail-public"></p>
+      <p class="partial-banner" id="detail-partial" hidden></p>
+      <div class="detail-hero">
+        <div class="detail-media">
+          <img id="detail-image" alt="">
+        </div>
+        <div>
+          <p id="detail-description"></p>
+          <ul class="facts" id="detail-facts"></ul>
+          <p class="limit" id="detail-limit"></p>
+          <p class="copy-caution">These examples used one synthetic adult identity, once each. Exact facial preservation is not guaranteed. Your editor makes the image; this page does not.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="copy-prompt">Copy Exact Tested Prompt</button>
+          </div>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="fallback" id="copy-fallback" hidden>
+            <label for="fallback-prompt">Manual copy fallback for the selected hairstyle</label>
+            <textarea id="fallback-prompt" class="fallback-box" readonly></textarea>
+          </div>
+        </div>
+      </div>
+      <details class="provenance">
+        <summary>Show the exact tested prompt</summary>
+        <label class="sr-only" for="prompt-viewer">Exact tested prompt for the selected hairstyle</label>
+        <textarea id="prompt-viewer" class="prompt-box" readonly></textarea>
+      </details>
+    </section>
+    <section class="section" id="reference" aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference photograph</h2>
+      <p>Use one clear adult face photo. The reference supplies intended facial identity. The hairstyle is the intended change.</p>
+      <ul class="plain-list">
+        <li>The tested source had long, dark-brown, loosely arranged hair.</li>
+        <li>Short cuts and layered curls in these prompts are authorized changes from that source. Other starting hair conditions are untested.</li>
+        <li>An updo or chignon needs enough hair in the finished hairstyle. That is a target construction requirement, not proof that the original photo must already be long. Different input lengths remain untested.</li>
+        <li>Other photographs, and exact face matching, remain unverified.</li>
+        <li>This gallery does not accept selfies. Use a separately available image editor that can take a reference photograph.</li>
+      </ul>
+    </section>
+    <section class="section" id="limitations" aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading">What these examples do not prove</h2>
+      <ul class="plain-list">
+        <li>One synthetic identity was used.</li>
+        <li>Each hairstyle has one tested example.</li>
+        <li>Exact facial preservation is not guaranteed.</li>
+        <li>Other photographs and hair conditions are unverified.</li>
+        <li>The external editor performs the image transformation.</li>
+        <li>This page does not upload or process photographs, and it does not generate images.</li>
+        <li>The lower ends of The Weathered Halo extend beyond the example frame. The complete lower hair shape is not shown.</li>
+      </ul>
+    </section>
+    <section class="section" id="camera-notes" aria-labelledby="camera-heading">
+      <h2 id="camera-heading">Camera notes</h2>
+      <p>The six looks do not share one camera angle. The Cut Line, The Set Wave, The Open Face, and The Weathered Halo use a frontal comparison. The Built Crown and The Quiet Knot use an angled view because an updo or chignon is hard to judge from the front.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><a href="index.html#creative">Back to the Creative Gallery</a>. The Unpinned Hour remains a separate published example.</p>
+  </footer>
+  <script src="salon-data.js"></script>
+  <script src="salon.js"></script>
+</body>
+</html>

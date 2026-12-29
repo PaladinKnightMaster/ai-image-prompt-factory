@@ -10,7 +10,7 @@ Outputs land in `website/generated/` and are what Pages deploys.
 
 ## Sections
 
-1. **Creative Gallery** — nine owner-authorized artworks (eight genuine-launch CR cards plus H1 The Unpinned Hour; no synthetic demo in the launch set)  
+1. **Creative Gallery** — nine owner-authorized artworks (eight genuine-launch CR cards plus H1 The Unpinned Hour; no synthetic demo in the launch set), plus the separately authorized six-look Hairstyle Salon collection  
 2. **Prompt Library** — approved prompts with copy controls  
 3. **Capability Explorer** — registry-backed native packs, manual refs, skills  
 4. **Research Lab** — preserved scientific / benchmark cases  
@@ -26,6 +26,8 @@ Default builds read `website/data/creative_cards.public.json` and emit only card
 
 Unauthorized fixtures must not appear in `website/generated`.  
 Do not pass `--include-unauthorized` with `--out website/generated` (refused).
+
+The Hairstyle Salon collection in `website/data/hairstyle_salon.candidate.json` follows the same fail-closed rule. Default public builds emit the Salon only when the collection and every look are `OWNER_PUBLIC_AUTHORIZED`. If authorization is absent, generator-owned Salon outputs are removed from the output directory. Public viewing assets are the optimized WebP previews; full-resolution experimental originals are not published.
 
 Private owner preview (external output only):
 

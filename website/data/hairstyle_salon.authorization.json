@@ -1,0 +1,64 @@
+{
+  "candidate_id": "hairstyle-salon-w1",
+  "collection_title": "Hairstyle Salon",
+  "owner_decision_date": "2026-12-29",
+  "owner_decision": "APPROVE_PUBLIC_RELEASE_OF_SIX_LOOK_HAIRSTYLE_SALON_COLLECTION",
+  "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+  "fields": {
+    "image_publication": "approved",
+    "prompt_publication": "approved",
+    "recipe_metadata_publication": "approved",
+    "rights_confirmation": "approved",
+    "reuse_terms": "approved",
+    "likeness_privacy": "approved",
+    "provenance_limitation_ack": "approved"
+  },
+  "disposition": "none",
+  "owner_notes": "Owner approved public display of the six verified optimized WebP previews, publication of the six exact tested prompts for copying and adaptation to the extent the owner can grant those rights, and publication of the corresponding creative descriptions and collection metadata. Owner acknowledged one synthetic identity, unverified exact facial preservation, untested other reference photographs, and that The Weathered Halo does not demonstrate the complete lower hair shape. Full-resolution experimental PNGs, the private identity fixture, and internal research packages are not authorized for public redistribution. No exclusive copyright or guaranteed image-generation performance is claimed.",
+  "public_viewing_assets": "optimized_webp_previews_only",
+  "reuse_terms": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+  "looks": [
+    {
+      "id": "cut-line",
+      "name": "The Cut Line",
+      "preview_sha256": "4c6cc59ae77683ba334e8e546263614294ab7763a701e86a529db6314d897db8",
+      "original_source_sha256": "638bf8c8d491f8862badd609c8dcdfc92ac62ab9fb334fe5a605cce2f6123841",
+      "prompt_sha256": "c9c6faded9f7bd454afcc57503c184f0e8ebe46c0078c592b1b8336ffe53e981"
+    },
+    {
+      "id": "set-wave",
+      "name": "The Set Wave",
+      "preview_sha256": "a37d97a2888956acbfb1a7e24f3661fccbff6fa994e7b8cea1a2eeaaa0a7e2bb",
+      "original_source_sha256": "e332149034361a84a53c3d37b09765a89aa7e4f2dd0c0ad199fe77f03ff463e3",
+      "prompt_sha256": "a05731925d5376ed1628ad27eda8332fe4eefb935bf38b0a91bdcb4c8455317d"
+    },
+    {
+      "id": "open-face",
+      "name": "The Open Face",
+      "preview_sha256": "3b832ae1394f106fcd360091e9c92738a41f84b6aa7a28f2eb72962abdb3f0db",
+      "original_source_sha256": "27c1cdb53e454681d1cc0ea122f7637f32cb559f23ab6161e152b4f56f371283",
+      "prompt_sha256": "ed79a88fd2642991374413b29d4d78f65fdd37bdbd6fe0700ccd1d4e79a2e5f6"
+    },
+    {
+      "id": "weathered-halo",
+      "name": "The Weathered Halo",
+      "preview_sha256": "c5380e882ca9884c4aba75ee723686db0c4190399c47688447ca6aaa3588180d",
+      "original_source_sha256": "a89f3c379aa7b6cb3ccf93d9000bbb631a05f7aa8c634d17b76907f5537d6648",
+      "prompt_sha256": "4d9d59af5cbcd12de7467774a72c92c41ab9ffce2dd9ac30ff847e767910ee7d"
+    },
+    {
+      "id": "built-crown",
+      "name": "The Built Crown",
+      "preview_sha256": "35baa46b275ef84790b7d22d2ed64e1af93ad6a2637771b16ed2bc90487ce9d1",
+      "original_source_sha256": "16b6b5beba6de4a653fce6de34379586a3db57cd553e9ee87b469b8324e87a29",
+      "prompt_sha256": "31203d379f108ea7dbe8add80a73259854b3545fa2f6c64876b3ab2954f2d28e"
+    },
+    {
+      "id": "quiet-knot",
+      "name": "The Quiet Knot",
+      "preview_sha256": "652c3212374c7afb61ea7f9a3ea30f4deca65493a07bea363d4f6e2c3b09902c",
+      "original_source_sha256": "6f2a8efa01c423f0a91eaa87f8ff84b14cc502d982a29e9508ff5498c795914c",
+      "prompt_sha256": "ae434ea03dd044d9a714fe2729a44143e7eae65e27b8f7a93c9246d7e8a0fed1"
+    }
+  ]
+}
