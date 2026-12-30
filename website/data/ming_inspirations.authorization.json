@@ -1,0 +1,55 @@
+{
+  "candidate_id": "ming-inspirations-three-work-01",
+  "collection_title": "Ming Inspirations — Craft, Character & Couture",
+  "owner_decision_date": "2026-12-30",
+  "owner_decision": "APPROVE_PUBLIC_RELEASE_OF_MING_INSPIRATIONS_THREE_WORK_COLLECTION",
+  "publication_authorization_status": "OWNER_PUBLIC_AUTHORIZED",
+  "fields": {
+    "image_publication": "approved",
+    "prompt_publication": "approved",
+    "recipe_metadata_publication": "approved",
+    "rights_confirmation": "approved",
+    "reuse_terms": "approved",
+    "likeness_privacy": "approved",
+    "provenance_limitation_ack": "approved"
+  },
+  "disposition": "none",
+  "owner_notes": "Owner accepted the three private prototypes and approved public display of optimized viewing derivatives, publication of the three exact frozen prompts for copying and adaptation to the extent the owner can grant those rights, and publication of original creative descriptions and source-qualified research inspiration. Full-resolution experimental PNGs, the private synthetic identity fixture, unauthorized museum photographs, film stills, private owner-authored sources, and internal research packages are not authorized for public redistribution. No exclusive copyright or guaranteed rendering performance is claimed.",
+  "public_viewing_assets": "optimized_webp_previews_only",
+  "reuse_terms": "PUBLIC_GALLERY_DISPLAY_ONLY; prompts may be copied/adapted for image creation to the extent the owner can grant; see docs/PUBLIC_CREATIVE_ASSET_LICENSING.md",
+  "works": [
+    {
+      "id": "quiet-splendor",
+      "name": "The Quiet Splendor",
+      "preview_sha256": "38f3e893cbd3459cd1545655cf780e6078e5cdcec38f86ff6b6e4e554b324fdb",
+      "original_source_sha256": "26780ea18ead7e3aaa7bb7ddc0502521b0fa005c7c5398e7f02edd1bd48ee857",
+      "prompt_sha256": "4c41d1494c88c03f51cc3779a67f933fa27bea6dc7b16c2235ddca02ee979eab",
+      "original_dimensions": [1024, 1280],
+      "preview_dimensions": [720, 900],
+      "original_bytes": 1899393,
+      "preview_bytes": 63866
+    },
+    {
+      "id": "ink-between-seasons",
+      "name": "The Ink Between Seasons",
+      "preview_sha256": "289978813bd7765b8750ec0bd435cbae9c674b531258c6493bb0346fa0597403",
+      "original_source_sha256": "e6f51cd5dbb1f5fbd5a9562e71ce8a15415283d236b33805e144fc72dc1f9a76",
+      "prompt_sha256": "818df9d41059e7a7de4f3ed239f20a19d18ef2d3ce71f4049be3aac912998a0d",
+      "original_dimensions": [1024, 1280],
+      "preview_dimensions": [720, 900],
+      "original_bytes": 2186427,
+      "preview_bytes": 74236
+    },
+    {
+      "id": "architecture-of-gold",
+      "name": "The Architecture of Gold",
+      "preview_sha256": "4fbb06e6edbce61a260936b4605f37f97d09f5d48865a9d824fe6aecd236770f",
+      "original_source_sha256": "b4257e8a0a72f62f5cb822f8c015f3ae0b14ee7c81e254a5cdd27bef9159d3b3",
+      "prompt_sha256": "f1dd7cfa5f8dae75eeeb04c275380f4211f7c9d33f361f4bdc6135e5be4a8d35",
+      "original_dimensions": [1024, 1280],
+      "preview_dimensions": [720, 900],
+      "original_bytes": 1924550,
+      "preview_bytes": 54874
+    }
+  ]
+}

@@ -100,6 +100,8 @@ def test_public_repo_contains_no_raw_internal_images():
         Path('website') / 'generated' / 'assets' / 'creative',
         Path('website') / 'assets' / 'salon' / 'previews',
         Path('website') / 'generated' / 'assets' / 'salon' / 'previews',
+        Path('website') / 'assets' / 'ming-inspirations' / 'previews',
+        Path('website') / 'generated' / 'assets' / 'ming-inspirations' / 'previews',
         Path('cases'),
         # Offline synthetic fixtures for provider executor format-signature tests only.
         Path('tests') / 'fixtures' / 'raster',

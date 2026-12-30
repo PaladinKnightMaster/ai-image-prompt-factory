@@ -307,6 +307,8 @@ def check_v32_artifacts(errors):
             continue
         if posix.startswith('website/assets/salon/previews/'):
             continue
+        if posix.startswith('website/assets/ming-inspirations/previews/'):
+            continue
         if posix.startswith('cases/') and rel.name.startswith('output'):
             continue
         # Offline synthetic raster fixtures for executor format-signature tests only.

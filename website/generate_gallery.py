@@ -36,6 +36,13 @@ from salon_release import (  # noqa: E402
     load_salon_collection,
     salon_discovery_html,
 )
+from ming_inspirations_release import (  # noqa: E402
+    DEFAULT_COLLECTION as DEFAULT_MING,
+    clear_collection_outputs,
+    discovery_html as ming_discovery_html,
+    emit_collection,
+    load_collection,
+)
 
 DEFAULT_OUT = ROOT / "website" / "generated"
 DEFAULT_CREATIVE = ROOT / "website" / "data" / "creative_cards.public.json"
@@ -659,6 +666,7 @@ def build(
     require_authorized: bool,
     private_mode: bool,
     salon_path: Path | None = None,
+    ming_path: Path | None = None,
 ) -> dict:
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -668,12 +676,18 @@ def build(
     image_map = _copy_public_images(creative, out)
     index = public_creative_index(creative, image_map)
     salon = load_salon_collection(salon_path or DEFAULT_SALON, require_authorized=require_authorized)
+    ming = load_collection(ming_path or DEFAULT_MING, require_authorized=require_authorized)
     salon_discovery_block = ""
     if salon:
         emit_salon(out, salon, private_mode=private_mode)
-        salon_discovery_block = "  " + salon_discovery_html(salon) + "\n"
+        salon_discovery_block += "  " + salon_discovery_html(salon) + "\n"
     else:
         clear_salon_outputs(out)
+    if ming:
+        emit_collection(out, ming, private_mode=private_mode)
+        salon_discovery_block += "  " + ming_discovery_html(ming) + "\n"
+    else:
+        clear_collection_outputs(out)
 
     (out / "cases.json").write_text(json.dumps(research, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out / "capabilities.json").write_text(json.dumps(caps, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -711,6 +725,7 @@ def build(
         "private_mode": private_mode,
         "require_authorized": require_authorized,
         "salon_included": bool(salon),
+        "ming_inspirations_included": bool(ming),
     }
 
 
@@ -719,6 +734,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="Output directory (default: website/generated)")
     parser.add_argument("--creative-cards", type=Path, default=DEFAULT_CREATIVE, help="Creative cards JSON")
     parser.add_argument("--salon-candidate", type=Path, default=DEFAULT_SALON, help="Hairstyle Salon candidate JSON")
+    parser.add_argument("--ming-candidate", type=Path, default=DEFAULT_MING, help="Ming Inspirations candidate JSON")
     parser.add_argument(
         "--include-unauthorized",
         action="store_true",
@@ -744,6 +760,7 @@ def main(argv: list[str] | None = None) -> int:
         require_authorized=require_authorized,
         private_mode=args.private_mode or args.include_unauthorized,
         salon_path=args.salon_candidate,
+        ming_path=args.ming_candidate,
     )
     print(json.dumps(summary, indent=2))
     return 0

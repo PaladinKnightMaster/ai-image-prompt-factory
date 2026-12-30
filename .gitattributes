@@ -8,3 +8,5 @@ experiments/amendments/EXP-019.v1.1.1.DEGRADED-HOST-PROVENANCE-01.md text eol=lf
 tests/fixtures/g3_hardening/*.txt text eol=lf
 website/assets/salon/prompts/*.txt text eol=lf
 website/generated/assets/salon/prompts/*.txt text eol=lf
+website/assets/ming-inspirations/prompts/*.txt -text
+website/generated/assets/ming-inspirations/prompts/*.txt -text
