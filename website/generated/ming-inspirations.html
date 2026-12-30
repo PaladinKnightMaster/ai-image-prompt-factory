@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ming Inspirations — Craft, Character &amp; Couture · AI Image Prompt Factory</title>
+  <link rel="stylesheet" href="ming-inspirations.css">
+</head>
+<body>
+  <a class="skip" href="#choices">Skip to the three works</a>
+  <header class="site-header">
+    <nav class="topnav" aria-label="Primary">
+      <a href="index.html#creative">Creative Gallery</a>
+      <a href="index.html#prompts">Prompt Library</a>
+      <a href="index.html#capabilities">Capability Explorer</a>
+      <a href="index.html#research">Research Lab</a>
+      <a href="index.html#docs">Docs / Quick Start</a>
+    </nav>
+    
+    <p class="kicker">Three accepted creative directions</p>
+    <h1>Ming Inspirations — Craft, Character &amp; Couture</h1>
+    <p class="lede">Compare three Ming-inspired works, choose one direction, then copy its exact tested prompt for an external image editor.</p>
+    <p class="notice">You need a reference photograph and a compatible external image editor. This page does not upload photos or generate images. AIPF supplies the prompt only.</p>
+    <p class="note">The images on this page are compressed previews for viewing. They are not the original generated files.</p>
+    <p class="note">Gallery images are published for display only. Approved prompts may be copied and adapted for image creation to the extent the owner can grant. This is not a blanket license to redistribute gallery artwork. See <a href="https://github.com/PaladinKnightMaster/ai-image-prompt-factory/blob/main/docs/PUBLIC_CREATIVE_ASSET_LICENSING.md">public creative asset licensing</a>.</p>
+  </header>
+  <main>
+    <section class="section" id="compare" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Compare creative directions</h2>
+      <p>These three works use different creative approaches. They are not interchangeable historical reconstructions.</p>
+      <div class="table-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th>Work</th><th>Direction</th><th>What the example emphasizes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The Quiet Splendor</td><td>Historical Inspiration</td><td>A formal interior portrait built around a research-informed metal-thread hair covering, coordinated ornament construction, and quiet festive appearance.</td></tr><tr><td>The Ink Between Seasons</td><td>Cinematic Interpretation</td><td>A literary painter pauses above unfinished bamboo. Restrained clothing, eyeline, brush action, and a quiet studio support the narrative.</td></tr><tr><td>The Architecture of Gold</td><td>Original Creative Fusion</td><td>Historical openwork construction is translated into contemporary couture: an asymmetric gold shoulder framework, visible teal textile, restrained fastening, a modern blunt bob, and contemporary tailoring.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="choices" aria-labelledby="choices-heading">
+      <h2 id="choices-heading">Select a work</h2>
+      <div class="gallery" id="choice-list"></div>
+    </section>
+    <section class="section detail" id="detail" aria-labelledby="detail-heading" hidden>
+      <div class="nav-row">
+        <button class="btn-secondary" type="button" id="prev-work">Previous Work</button>
+        <button class="btn-secondary" type="button" id="next-work">Next Work</button>
+        <a class="btn-secondary" id="back-works" href="#choices">Back to All Works</a>
+      </div>
+      <p class="group-label" id="detail-category"></p>
+      <h2 id="detail-heading" tabindex="-1"></h2>
+      <p class="public-name" id="detail-chinese"></p>
+      <div class="detail-hero">
+        <div class="detail-media">
+          <img id="detail-image" alt="">
+        </div>
+        <div>
+          <h3>Understand the inspiration</h3>
+          <p id="detail-description"></p>
+          <p id="detail-inspiration"></p>
+          <p class="limit" id="detail-limit"></p>
+          <p class="copy-caution">These examples used one synthetic adult identity, once each. Exact facial preservation is not guaranteed. Your editor makes the image; this page does not.</p>
+          <p class="note">The prompt below is the exact text used to produce the displayed example. Any change you make is an untested adaptation.</p>
+          <div class="actions">
+            <button class="btn" type="button" id="copy-prompt">Copy Exact Tested Prompt</button>
+          </div>
+          <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="fallback" id="copy-fallback" hidden>
+            <label for="fallback-prompt">Manual copy fallback for the selected work</label>
+            <textarea id="fallback-prompt" class="fallback-box" readonly></textarea>
+          </div>
+          <label for="prompt-viewer">Exact tested prompt for the selected work</label>
+          <textarea id="prompt-viewer" class="prompt-box" readonly></textarea>
+          <p class="note">The linked prompt file preserves the exact tested bytes. Use that file if you need the original line endings.</p>
+          <p><a id="prompt-file-link" href="#">Open the exact tested prompt file</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="research" aria-labelledby="research-heading">
+      <h2 id="research-heading">Research inspiration</h2>
+      <p>Historical evidence, cinematic interpretation, and original artistic invention are kept separate. Linked museum and scholarly pages are sources of description, not redistributed images.</p>
+      <h3>Historical evidence</h3>
+      <ul class="plain-list">
+        <li><a href="https://www.shanghaimuseum.net/mu/frontend/pg/m/article/id/RI00004037">Shanghai Museum: Jiangnan craft exhibition notes</a> describe metal-thread hair-covering construction and attached ornaments. Some specialist ornament names remain unsettled in the sources.</li>
+        <li><a href="https://www.metmuseum.org/art/collection/search/36082">Metropolitan Museum of Art: Portrait of the wife of Yizhai</a> is a formal commemorative portrait type, not a daily-life reconstruction.</li>
+        <li><a href="https://doi.org/10.1080/1362704X.2021.1972631">Li, Liang, and Zhang, Fashion Theory (2021)</a> discuss Ming women’s headdress as formal dress and consumption.</li>
+        <li><a href="https://www.wxmuseum.cn/News/Details/35767c18-0771-44fe-b0a1-249573753ec9">Wuxi Museum: Ming hairpins and head ornaments</a> describe festive formal sets and covering practice.</li>
+      </ul>
+      <h3>Cinematic interpretation</h3>
+      <ul class="plain-list">
+        <li><a href="https://www.jiemian.com/article/1365979.html">Jiemian interview with costume designer Liang Tingting</a> discusses muted literary-woman styling in a late-Ming screen setting. That interview is cinematic context, not historical proof.</li>
+        <li>The Ink Between Seasons does not reproduce a film character and does not include production imagery.</li>
+      </ul>
+      <h3>Original artistic invention</h3>
+      <ul class="plain-list">
+        <li>The Architecture of Gold transfers covering-and-ornament construction grammar onto a fictional contemporary garment. It is not a claim that a Ming jacket used this exact construction.</li>
+      </ul>
+    </section>
+    <section class="section" id="reference" aria-labelledby="reference-heading">
+      <h2 id="reference-heading">Reference photograph and editor requirements</h2>
+      <p>Use one clear adult face photo. The reference supplies intended facial identity. Hair, wardrobe, pose, and setting are intended changes.</p>
+      <ul class="plain-list">
+        <li>The tested source had long, dark-brown hair. Other starting hair conditions are untested.</li>
+        <li>Exact face matching remains unverified.</li>
+        <li>This gallery does not accept selfies. Use a separately available image editor that can take a reference photograph.</li>
+        <li>Copying a prompt does not guarantee the same image. Visitor adaptations are untested.</li>
+      </ul>
+    </section>
+    <section class="section" id="limitations" aria-labelledby="limitations-heading">
+      <h2 id="limitations-heading">What these examples do not prove</h2>
+      <ul class="plain-list">
+        <li>One synthetic identity was used.</li>
+        <li>Each work has one tested example.</li>
+        <li>Historical authenticity is not established.</li>
+        <li>Exact facial preservation is not guaranteed.</li>
+        <li>Physical garment feasibility is not established.</li>
+        <li>The external editor performs the image transformation.</li>
+        <li>This page does not upload or process photographs, and it does not generate images.</li>
+        <li>No exclusive copyright or guaranteed rendering performance is claimed.</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p><a href="index.html#creative">Back to the Creative Gallery</a>. The Hairstyle Salon and The Unpinned Hour remain separate published examples.</p>
+  </footer>
+  <script src="ming-inspirations-data.js"></script>
+  <script src="ming-inspirations.js"></script>
+</body>
+</html>

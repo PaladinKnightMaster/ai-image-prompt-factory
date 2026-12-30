@@ -10,7 +10,7 @@ Outputs land in `website/generated/` and are what Pages deploys.
 
 ## Sections
 
-1. **Creative Gallery** — nine owner-authorized artworks (eight genuine-launch CR cards plus H1 The Unpinned Hour; no synthetic demo in the launch set), plus the separately authorized six-look Hairstyle Salon collection  
+1. **Creative Gallery** — nine owner-authorized artworks (eight genuine-launch CR cards plus H1 The Unpinned Hour; no synthetic demo in the launch set), plus the separately authorized six-look Hairstyle Salon collection and the Ming Inspirations three-work collection  
 2. **Prompt Library** — approved prompts with copy controls  
 3. **Capability Explorer** — registry-backed native packs, manual refs, skills  
 4. **Research Lab** — preserved scientific / benchmark cases  
@@ -28,6 +28,8 @@ Unauthorized fixtures must not appear in `website/generated`.
 Do not pass `--include-unauthorized` with `--out website/generated` (refused).
 
 The Hairstyle Salon collection in `website/data/hairstyle_salon.candidate.json` follows the same fail-closed rule. Default public builds emit the Salon only when the collection and every look are `OWNER_PUBLIC_AUTHORIZED`. If authorization is absent, generator-owned Salon outputs are removed from the output directory. Public viewing assets are the optimized WebP previews; full-resolution experimental originals are not published.
+
+The Ming Inspirations collection in `website/data/ming_inspirations.candidate.json` follows the same fail-closed rule. Default public builds emit the collection only when the collection and every work are `OWNER_PUBLIC_AUTHORIZED` and the recorded authorization hashes match. If authorization is absent, generator-owned collection outputs are removed from the output directory. Public viewing assets are the optimized WebP previews; full-resolution experimental originals and the private identity fixture are not published.
 
 Private owner preview (external output only):
 
